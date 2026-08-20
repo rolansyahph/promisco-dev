@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: account_activity_based_costing (1 views) -->
+
+        <record id="view_account_analytic_account_form" model="ir.ui.view">
+            <field name="name">view.account.analytic.account.form</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="account_budget.view_account_analytic_account_form_inherit_budget"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                                <field name="start_date"/>
+                                <field name="end_date" required="1"/>
+                            </xpath>
+                            <xpath expr="//page[1]" position="before">
+                                <page name="activity_based_costing" string="Activity Based Costing">
+                                    <group name="accounting_budget" col="3">
+                                        <group string="Hours">
+                                            <field name="expected_hours"/>
+                                            <field name="consumed_hours"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="hours_left" options="{'load_defaults':True}"/>
+                                        </group>
+                                    </group>
+                                    <group name="account_budget" col="3">
+                                        <group string="Expected">
+                                            <field name="expected_turnover"/>
+                                            <field name="expected_costs"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="expected_contribution" options="{'load_defaults':True}"/>
+                                            <field name="expected_contribution_perc"/>
+                                        </group>
+                                        <group string="Realized">
+                                            <field name="realized_turnover"/>
+                                            <field name="realized_costs"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="contribution" options="{'load_defaults':True}"/>
+                                            <field name="contribution_perc"/>
+                                        </group>
+                                        <group string="Budget">
+                                            <field name="budget_result_turnover" options="{'load_defaults':True}"/>
+                                            <field name="budget_result_cost" options="{'load_defaults':True}"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="budget_result_contribution" options="{'load_defaults':True}"/>
+                                            <!--<field name="budget_result_contribution_perc"/>-->
+                                        </group>
+                                    </group>
+                                </page>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

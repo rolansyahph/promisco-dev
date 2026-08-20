@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_idea_junction_user,Idea Junction Base User,model_idea_junction,base.group_user,1,1,1,1
+access_idea_config_user,Idea Config Base User,model_idea_config,base.group_user,1,1,1,1
+access_idea_junction_deptmngr,Idea Junction DeptMngr,model_idea_junction,idea_junction.group_dept_manager,1,1,1,1
+access_idea_config_deptmngr,Idea Config DeptMngr,model_idea_config,idea_junction.group_dept_manager,1,1,1,1
+access_idea_comment_lines_user,Idea Comment lines Base User,model_idea_comment_lines,base.group_user,1,1,1,1

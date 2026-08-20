@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="action_report_profit_loss"
+            model="fits.profit.loss"
+            string="Profit and Loss"
+            report_type="qweb-pdf"
+            name="fits_get_accounting_report_pnl_new.profit_loss_report"
+            file="fits_get_accounting_report_pnl_new.profit_loss_report"
+            attachment_use="False"
+        />
+
+        <template id="profit_loss_report">
+            <t t-call="report.html_container">
+                <t t-call="report.internal_layout">
+                    <div class="page">
+                        <h2 class="text-center">Profit and Loss</h2>
+                        <div class="row mb32">
+                            <div class="col-xs-4">
+                                <strong>Date From:</strong>
+                                <p t-esc="data['js_data']['date_from']"/>
+                            </div>
+                            <div class="col-xs-4">
+                                <strong>Date To:</strong>
+                                <p t-esc="data['js_data']['date_to']"/>
+                            </div>
+                            <div class="col-xs-4">
+                                <strong>Target Moves:</strong>
+                                <p t-esc="data['js_data']['target_moves']"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-condensed">
+                            <thead>
+                                <tr>
+                                    <th>Account Code</th>
+                                    <th>Account Name</th>
+                                    <th t-foreach="data['js_data']['months']" t-as="month" class="text-right"><t t-esc="month"/></th>
+                                    <th class="text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Income Section -->
+                                <tr style="background-color: #4472C4; color: white;">
+                                    <td colspan="2"><strong>INCOME</strong></td>
+                                    <td t-foreach="data['js_data']['months']" t-as="month"></td>
+                                    <td></td>
+                                </tr>
+
+                                <t t-foreach="data['js_data']['income_accounts']" t-as="account">
+                                    <tr>
+                                        <td><t t-esc="account['code']"/></td>
+                                        <td><t t-esc="account['name']"/></td>
+                                        <td t-foreach="data['js_data']['months']" t-as="month" class="text-right">
+                                            <t t-esc="account['monthly_balances'].get(month, 0.0)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="account['total_balance']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <tr style="background-color: #D9E1F2;">
+                                    <td colspan="2"><strong>Total Income</strong></td>
+                                    <td t-foreach="data['js_data']['months']" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-esc="data['js_data']['income_totals'].get(month, 0.0)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="data['js_data']['income_total']"/></strong>
+                                    </td>
+                                </tr>
+
+                                <!-- Expense Section -->
+                                <tr style="background-color: #4472C4; color: white;">
+                                    <td colspan="2"><strong>EXPENSES</strong></td>
+                                    <td t-foreach="data['js_data']['months']" t-as="month"></td>
+                                    <td></td>
+                                </tr>
+
+                                <t t-foreach="data['js_data']['expense_accounts']" t-as="account">
+                                    <tr>
+                                        <td><t t-esc="account['code']"/></td>
+                                        <td><t t-esc="account['name']"/></td>
+                                        <td t-foreach="data['js_data']['months']" t-as="month" class="text-right">
+                                            <t t-esc="account['monthly_balances'].get(month, 0.0)"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <t t-esc="account['total_balance']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <tr style="background-color: #D9E1F2;">
+                                    <td colspan="2"><strong>Total Expenses</strong></td>
+                                    <td t-foreach="data['js_data']['months']" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-esc="data['js_data']['expense_totals'].get(month, 0.0)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="data['js_data']['expense_total']"/></strong>
+                                    </td>
+                                </tr>
+
+                                <!-- Profit Loss Row -->
+                                <tr style="background-color: #FFD966;">
+                                    <td colspan="2"><strong>NET PROFIT (LOSS)</strong></td>
+                                    <td t-foreach="data['js_data']['months']" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-esc="data['js_data']['profit_loss_totals'].get(month, 0.0)"/>
+                                        </strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <strong><t t-esc="data['js_data']['profit_loss_total']"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

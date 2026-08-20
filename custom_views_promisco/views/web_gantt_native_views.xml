@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_gantt_native (1 views) -->
+
+        <record id="eb_gantt_native_assets" model="ir.ui.view">
+            <field name="name">eb_gantt_native assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                
+                                <link rel="stylesheet" href="/web_gantt_native/static/src/css/gantt_native.css"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/lib/twix.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_tool_field.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_item_sorted.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_pager.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_container.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_head.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_item.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_data.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_tool_tip.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_tool_hint.js"/>
+                
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_arrow_draw.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_arrow.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_ghost.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_bar_summary.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_bar_first.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_header.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_scroll.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_info.js"/>
+                
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_res_level.js"/>
+                                <script type="text/javascript" src="/web_gantt_native/static/src/js/gantt_timeline_res_bar.js"/>
+                
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Assets -->
+        <template id="fits_pnl_assets_backend" name="fits_get_accounting_report_pnl_new assets" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" href="/fits_get_accounting_report_pnl_new/static/src/css/fits_profit_loss.css"/>
+                <script type="text/javascript" src="/fits_get_accounting_report_pnl_new/static/src/js/fits_profit_loss.js"></script>
+            </xpath>
+        </template>
+
+        <!-- QWeb Templates are registered in __manifest__.py -->
+
+        <!-- Report for XLSX -->
+        <report
+            id="action_fits_profit_loss_xlsx"
+            model="fits.profit.loss"
+            string="Profit and Loss"
+            report_type="xlsx"
+            name="fits_get_accounting_report_pnl_new.profit_loss_xlsx"
+            file="fits_get_accounting_report_pnl_new.profit_loss_xlsx"
+            attachment_use="False"
+        />
+    </data>
+</odoo>

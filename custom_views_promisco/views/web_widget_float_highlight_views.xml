@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_widget_float_highlight (1 views) -->
+
+        <record id="web_highlight_assets" model="ir.ui.view">
+            <field name="name">Web Highlight Assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <script src="/web_widget_float_highlight/static/src/js/web_highlight.js"/>
+                            <script src="/web_widget_float_highlight/static/src/js/web_pivot_highlight.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

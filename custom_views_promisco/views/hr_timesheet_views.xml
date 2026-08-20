@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: hr_timesheet (8 views) -->
+
+        <record id="inherit_project_form_invoicing_data" model="ir.ui.view">
+            <field name="name">Inherit project form : Invoicing Data</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <button name="toggle_active" position="before">
+                                    <button class="oe_stat_button" name="404" type="action" icon="fa-calendar" string="Timesheets" attrs="{'invisible': [('allow_timesheets', '=', False)]}"/>
+                                </button>
+                                <field name="user_id" position="after">
+                                    <field name="subtask_project_id" groups="base.group_no_one" attrs="{'invisible': [('allow_timesheets', '=', False)]}"/>
+                                </field>
+                                <xpath expr="//div[@name='options_active']" position="inside">
+                                    <div>
+                                        <field name="allow_timesheets" class="oe_inline" string="Allow timesheets"/>
+                                        <label for="allow_timesheets"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="project_task_form_inherited" model="ir.ui.view">
+            <field name="name">project.task.form.inherited</field>
+            <field name="type">form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <button name="toggle_active" position="after">
+                                    <button name="405" type="action" class="oe_stat_button" icon="fa-tasks" attrs="{'invisible' : [('subtask_project_id', '=', False)]}" context="{'project_id': subtask_project_id, 'name': name, 'partner_id': partner_id}">
+                                        <field string="Sub-tasks" name="subtask_count" widget="statinfo"/>
+                                    </button>
+                                </button>
+                                <field name="tag_ids" position="after">
+                                    <field name="progress" widget="progressbar"/>
+                                </field>
+                                <field name="user_id" position="after">
+                                    <field name="planned_hours" widget="float_time"/>
+                                </field>
+                                <field name="partner_id" position="after">
+                                    <field name="parent_id" attrs="{'invisible' : [('parent_id', '=', False)]}"/>
+                                    <field name="child_ids" invisible="1"/>
+                                    <field name="subtask_project_id" invisible="1"/>
+                                </field>
+                                <xpath expr="//notebook/page[@name='description_page']" position="after">
+                                    <page string="Timesheets" attrs="{'invisible': [('project_id', '=', False)]}">
+                                    <field name="timesheet_ids" context="{'default_project_id': project_id}">
+                                        <tree editable="bottom" string="Timesheet Activities" default_order="date">
+                                            <field name="date"/>
+                                            <field name="user_id" required="1"/>
+                                            <field name="name"/>
+                                            <field name="unit_amount" string="Duration" widget="float_time"/>
+                                            <field name="project_id" invisible="1"/>
+                                        </tree>
+                                    </field>
+                                    <group>
+                                     <group class="oe_subtotal_footer oe_right" name="project_hours">
+                                        <field name="effective_hours" widget="float_time"/>
+                                        <field name="children_hours" widget="float_time" attrs="{'invisible' : [('children_hours', '=', 0.0)]}"/>
+                                        <field name="total_hours_spent" widget="float_time" class="oe_subtotal_footer_separator" attrs="{'invisible' : [('children_hours', '=', 0.0)]}"/>
+                                        <field name="remaining_hours" widget="float_time" class="oe_subtotal_footer_separator" readonly="1"/>
+                                     </group>
+                                    </group>
+                                </page>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="project_project_view_form_simplified_inherit_timesheet" model="ir.ui.view">
+            <field name="name">project.project.view.form.simplified.inherit.timesheet</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.project_project_view_form_simplified"/>
+            <field name="arch" type="xml">
+                <group name="options" position="attributes">
+                                    <attribute name="invisible">0</attribute>
+                                </group>
+                                <field name="use_tasks" position="after">
+                                    <field name="allow_timesheets"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_form_inherit_hr_timesheet" model="ir.ui.view">
+            <field name="name">account.analytic.line.form.inherit.hr_timesheet</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_form"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                    <field name="project_id" required="1"/>
+                                    <field name="task_id" domain="[('project_id', '=', project_id)]"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="project_project_timesheet_kanban_inherited" model="ir.ui.view">
+            <field name="name">project.project.timesheet.kanban.inherited</field>
+            <field name="type">kanban</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.view_project_kanban"/>
+            <field name="arch" type="xml">
+                <field name="use_tasks" position="after">
+                                    <field name="allow_timesheets" invisible="1"/>
+                                </field>
+                                <xpath expr="//div[contains(@class, 'o_kanban_manage_reports')]/div[last()]" position="after">
+                                    <div attrs="{'invisible': [('allow_timesheets', '=', False)]}">
+                                        <a name="404" type="action">Timesheets</a>
+                                    </div>
+                                </xpath>
+                                <xpath expr="//div[contains(@class, 'o_project_kanban_box')]/div[last()]" position="before">
+                                    <div attrs="{'invisible': [('allow_timesheets', '=', False)]}" class="o_project_kanban_box">
+                                        <a t-if="record.allow_timesheets.raw_value" name="404" type="action">
+                                            <span class="o_label">Timesheets</span>
+                                        </a>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_department_kanban_inherit" model="ir.ui.view">
+            <field name="name">hr.department.kanban.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.hr_department_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[contains(@class, 'o_kanban_manage_reports')]" position="inside">
+                                    <div class="row">
+                                        <div class="col-xs-12 text-left">
+                                            <a name="407" type="action" context="{ 'search_default_department_id': [active_id], 'default_department_id': active_id}">
+                                            Timesheets
+                                        </a>
+                                        </div>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="project_task_timesheet_kanban_inherited_progress" model="ir.ui.view">
+            <field name="name">project.task.timesheet.kanban.inherited.progress</field>
+            <field name="type">kanban</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_kanban"/>
+            <field name="arch" type="xml">
+                <templates position="before">
+                                    <field name="progress"/>
+                                    <field name="remaining_hours"/>
+                                </templates>
+                                <div class="oe_kanban_bottom_left" position="inside">
+                                   <t t-if="record.progress.raw_value &gt; 80 and record.progress.raw_value &lt; 100">
+                                       <div t-att-class="'oe_kanban_align label label-' + (record.progress.raw_value &gt;= 99 ? 'danger': 'warning')" groups="project.group_time_work_estimation_tasks" title="Remaining hours">
+                                              <field name="remaining_hours" widget="float_time"/>
+                                       </div>
+                                   </t>
+                                </div>
+            </field>
+        </record>
+
+        <record id="project_task_tree_inherited" model="ir.ui.view">
+            <field name="name">project.task.tree.inherited</field>
+            <field name="type">tree</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+                <field name="user_id" position="after">
+                                    <field name="planned_hours"/>
+                                    <field name="remaining_hours" widget="float_time" sum="Remaining Hours" readonly="1"/>
+                                    <field name="total_hours" invisible="1"/>
+                                    <field name="effective_hours" widget="float_time" sum="Spent Hours" invisible="1"/>
+                                </field>
+                                <field name="stage_id" position="after">
+                                    <field name="progress" widget="progressbar"/>
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

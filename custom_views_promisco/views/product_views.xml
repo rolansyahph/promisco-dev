@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: product (5 views) -->
+
+        <record id="website_sale_country_group_form" model="ir.ui.view">
+            <field name="name">website_sale.country_group.form</field>
+            <field name="type">form</field>
+            <field name="model">res.country.group</field>
+            <field name="inherit_id" ref="base.view_country_group_form"/>
+            <field name="arch" type="xml">
+                <group name="country_group" position="after">
+                                    <field name="pricelist_ids"/>
+                                </group>
+            </field>
+        </record>
+
+        <record id="product_product_form" model="ir.ui.view">
+            <field name="name">product.product.form</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <form position="attributes">
+                                    <attribute name="string">Product Variant</attribute>
+                                </form>
+                                <field name="type" position="after">
+                                    <field name="default_code"/>
+                                    <field name="barcode"/>
+                                </field>
+                                <field name="list_price" position="attributes">
+                                   <attribute name="name">lst_price</attribute>
+                                   <attribute name="attrs">{'readonly': [('product_variant_count', '&gt;', 1)]}</attribute>
+                                </field>
+                                <field name="name" position="after">
+                                    <field name="product_tmpl_id" class="oe_inline" readonly="1" invisible="1" attrs="{'required': [('id', '!=', False)]}"/>
+                                </field>
+                                <field name="item_ids" position="replace">
+                                    <field name="pricelist_item_ids" widget="many2many">
+                                        <tree string="Pricelist Items">
+                                            <field name="pricelist_id"/>
+                                            <field name="name" string="Applicable On"/>
+                                            <field name="min_quantity"/>
+                                            <field name="date_start"/>
+                                            <field name="date_end"/>
+                                            <field name="price" string="Price"/>
+                                            <field name="base" invisible="1"/>
+                                            <field name="sequence" invisible="1"/>
+                                            <field name="price_discount" invisible="1"/>
+                                            <field name="applied_on" invisible="1"/>
+                                            <field name="compute_price" invisible="1"/>
+                                        </tree>
+                                    </field>
+                                </field>
+                                <xpath expr="//div[@class='oe_title']" position="inside">
+                                    <field name="attribute_value_ids" widget="many2many_tags" groups="product.group_product_variant"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_product_property_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.product.property.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <group name="sale">
+                                    <field name="property_product_pricelist" groups="product.group_sale_pricelist" attrs="{'invisible': [('is_company','=',False),('parent_id','!=',False)]}"/>
+                                    <div name="parent_pricelists" groups="product.group_sale_pricelist" colspan="2" attrs="{'invisible': ['|',('is_company','=',True),('parent_id','=',False)]}">
+                                        <p>Pricelists are managed on <button name="open_commercial_entity" type="object" string="the parent company" class="oe_link"/></p>
+                                    </div>
+                                </group>
+            </field>
+        </record>
+
+        <record id="general_settings" model="ir.ui.view">
+            <field name="name">General Settings</field>
+            <field name="type">form</field>
+            <field name="model">base.config.settings</field>
+            <field name="inherit_id" ref="base_setup.view_general_configuration"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='company_share_resources']" position="inside">
+                                    <field name="company_share_product" class="oe_inline"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="product_product_search" model="ir.ui.view">
+            <field name="name">product.product.search</field>
+            <field name="type">search</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_search_view"/>
+            <field name="arch" type="xml">
+                <field name="attribute_line_ids" position="replace">
+                                    <field name="attribute_value_ids" groups="product.group_product_variant"/>
+                                    <field name="product_tmpl_id" string="Product Template"/>
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_m2x_options (1 views) -->
+
+        <record id="m2x_options_assets" model="ir.ui.view">
+            <field name="name">m2x options assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <script type="text/javascript" src="/web_m2x_options/static/src/js/form.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

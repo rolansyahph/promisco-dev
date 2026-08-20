@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_kanban (1 views) -->
+
+        <record id="web_kanban_assets" model="ir.ui.view">
+            <field name="name">web_kanban assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/web_kanban/static/src/less/kanban_dashboard.less"/>
+                                <link rel="stylesheet" href="/web_kanban/static/src/less/kanban_view.less"/>
+                
+                                <script type="text/javascript" src="/web_kanban/static/src/js/kanban_record.js"/>
+                                <script type="text/javascript" src="/web_kanban/static/src/js/kanban_relational.js"/>
+                                <script type="text/javascript" src="/web_kanban/static/src/js/kanban_quick_create.js"/>
+                                <script type="text/javascript" src="/web_kanban/static/src/js/kanban_column.js"/>
+                                <script type="text/javascript" src="/web_kanban/static/src/js/kanban_view.js"/>
+                                <script type="text/javascript" src="/web_kanban/static/src/js/kanban_widgets.js"/>
+                                <script type="text/javascript" src="/web_kanban/static/src/js/compatibility.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

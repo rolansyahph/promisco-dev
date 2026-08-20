@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: backend_theme_v10 (4 views) -->
+
+        <record id="res_company_form" model="ir.ui.view">
+            <field name="name">res.company.form</field>
+            <field name="type">form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                                <page name="background" string="Apps Dashboard">
+                                    <group name="dashboard_settings">
+                                        <field name="dashboard_background" widget="image" class="oe_avatar"/>
+                                    </group>
+                                </page>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="res_users_preferences" model="ir.ui.view">
+            <field name="name">res.users.preferences</field>
+            <field name="type">form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[last()]" position="after">
+                                <group name="App Sidebar">
+                                    <field name="sidebar_visible" readonly="0"/>
+                                </group>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="backend_theme" model="ir.ui.view">
+            <field name="name">Backend Theme</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr=".">
+                				<link rel="stylesheet" href="/backend_theme_v10/static/src/less/drawer.less"/>
+                				<link rel="stylesheet" href="/backend_theme_v10/static/src/less/variables.less"/>
+                				<link rel="stylesheet" href="/backend_theme_v10/static/src/less/bootswatch.less"/>
+                				<link rel="stylesheet" href="/backend_theme_v10/static/src/less/style.less"/>
+                				<link rel="stylesheet" href="/backend_theme_v10/static/src/less/sidebar.less"/>
+                				
+                				<script type="application/javascript" src="/backend_theme_v10/static/src/js/sidebar.js"/>
+                				<script type="application/javascript" src="/backend_theme_v10/static/src/js/sidebar-toggle.js"/>
+                			</xpath>
+            </field>
+        </record>
+
+        <record id="apps_sidebar" model="ir.ui.view">
+            <field name="name">Apps Sidebar</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.webclient_bootstrap"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@class='o_main']//div[@class='o_main_content']" position="before">
+                            <div id="app-sidebar" class="app-sidebar-panel">
+                                <div class="app-sidebar navbar-collapse collapse">
+                                    <ul id="sidebar" class="app-sidebar-menu">
+                                        <li class="nav-item" t-as="menu" t-foreach="menu_data['children']">
+                                            <t t-set="debug_param" t-value="''"/>
+                                            <a t-att-href="'/web%s#menu_id=%s&amp;action=%s' % (debug_param, menu['id'], menu['action'] and menu['action'].split(',')[1] or '')" t-att-class="'nav-link nav-toggle' if menu.get('children') else 'nav-link '" t-att-data-menu="menu['id']" t-att-data-menu-xmlid="menu.get('xmlid')" t-att-data-action-model="menu['action'] and menu['action'].split(',')[0] or None" t-att-data-action-id="menu['action'] and menu['action'].split(',')[1] or None">
+                                                <img t-attf-src="/web/image/ir.ui.menu/{{ menu['id'] }}/web_icon_data" t-att-alt="menu['name']" class="app-sidebar-menuitem" t-att-title="menu['name']"/>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,50 @@
+<openerp>
+  <data>
+    <record id="view_expense_code_inherit_form" model="ir.ui.view">
+        <field name="name">expense.code.form.view.inherit</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"></field>
+        <field name="arch" type="xml">
+            <field name="employee_id" position="before">
+            	<field name="kode" invisible= '1'/>
+            	<field name="initial" attrs="{'required': [('type', '!=', 'task')]}"/>
+                <field name="date_expense"/>
+                <field name="type"/>
+                <!--field name="project_id"/-->
+            </field>
+            <xpath expr="//field[@name='expense_line_ids']/tree/field[@name='analytic_account_id']" position="replace">
+                     <field name="analytic_account_id" groups="analytic.group_analytic_accounting"
+                           domain="[('analytic_account_id', '=', 47 )]" 
+                           context="{'default_analytic_account_id': 47}"/>
+            </xpath>
+           <!--xpath expr="//form/sheet/field/tree/field[@name='unit_amount']" position="before">
+                    <field name="employee_id"/>
+          </xpath-->
+
+        </field>
+    </record>
+    
+    <record id="view_expense_aa_inherit_form" model="ir.ui.view">
+        <field name="name">expense.aa.form.view.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_form_view"></field>
+        <field name="arch" type="xml">
+            <field name="analytic_account_id" position="replace">
+                <field name="analytic_account_id" groups="analytic.group_analytic_accounting" required="1"/>
+            </field>
+        </field>
+    </record>
+    
+     <record id="view_expenses_nid_inherit_tree" model="ir.ui.view">
+        <field name="name">expense.nid.view.tree.inherit</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_tree"></field>
+        <field name="arch" type="xml">
+            <field name="employee_id" position="after">
+                <field name="nid"/>
+            </field>
+        </field>
+    </record>
+    
+  </data>
+</openerp>

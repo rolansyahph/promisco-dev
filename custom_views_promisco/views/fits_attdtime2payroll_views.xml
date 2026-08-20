@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fits_attdtime2payroll (10 views) -->
+
+        <record id="hr_contract_koef_form_inherit" model="ir.ui.view">
+            <field name="name">hr.contract.koef.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <field name="wage" position="after">
+                                    <field name="koef_lembur1"/>
+                                    <field name="koef_lembur2"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="inherit_summary_sign_in_info" model="ir.ui.view">
+            <field name="name">Inherit : Summary Sign In Info</field>
+            <field name="type">form</field>
+            <field name="model">hr_timesheet_sheet.sheet</field>
+            <field name="inherit_id" ref="hr_timesheet_sheet.hr_timesheet_sheet_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/sheet/notebook/page[3]/field[@name='period_ids']/tree/field[@name='name']" position="after">
+                            		<field name="first_sign_in" invisible="0"/>
+                        			<field name="last_sign_out" invisible="0"/>	
+                        		</xpath>
+                        		<xpath expr="/form/sheet/notebook/page[3]/field[@name='period_ids']/tree/field[@name='total_attendance']" position="after">
+                        			<field name="attendance_float" invisible="1"/>
+                            		<field name="hadir" invisible="1" sum="Total Hadir"/>
+                            		<field name="site_office" invisible="1" sum="Total Site"/>
+                            		<field name="work_day" invisible="0" sum="Total Workday"/>
+                            		<field name="holiday" invisible="0" sum="Total Holiday"/>
+                            		<field name="no_checkout" invisible="1" sum="Total Checkout"/>
+                            		<field name="lambat" invisible="1" sum="Total T"/>
+                            		<field name="pla" invisible="1" sum="Total PLA"/>
+                        			<field name="hdl" invisible="1" sum="Total HDL"/>
+                					<!-- Penambahan Field Keterlambatan & PLA  -->
+                					<field name="lambat_15" invisible="0"/>
+                					<field name="lambat_lebih_15" invisible="0"/>
+                <!--					<field name="lambat_60" invisible="0"/>-->
+                <!--					<field name="lambat_75" invisible="0"/>-->
+                <!--					<field name="lambat_90" invisible="0"/>-->
+                <!--					<field name="lambat_105" invisible="0"/>-->
+                <!--					<field name="lambat_120" invisible="0"/>-->
+                					<field name="pla_15" invisible="0"/>
+                					<field name="pla_lebih_15" invisible="0"/>
+                <!--					<field name="pla_60" invisible="0"/>-->
+                <!--					<field name="pla_75" invisible="0"/>-->
+                <!--					<field name="pla_90" invisible="0"/>-->
+                <!--					<field name="pla_105" invisible="0"/>-->
+                <!--					<field name="pla_120" invisible="0"/>-->
+                        		</xpath>
+            </field>
+        </record>
+
+        <record id="site_office_analytic_line_form_inherit" model="ir.ui.view">
+            <field name="name">site.office.analytic.line.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_form"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                    <field name="site_office_id"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="timesheet_view_on_payroll" model="ir.ui.view">
+            <field name="name">Timesheet View on Payroll</field>
+            <field name="type">form</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <button name="compute_sheet" position="after">
+                      		<button string="Recompute" name="recompute_timeatt" type="object" states="draft" class="oe_highlight"/>
+                      	</button>
+                      	<button string="Compute Sheet" name="compute_sheet" type="object" states="draft" class="oe_highlight"/>
+                       <xpath expr="/form/sheet/notebook/page[1]/separator[1]" position="before">
+                        <group string="Timesheet &amp; Attendance Input">
+                	        <group>
+                	          <field name="hours_timesheet"/>
+                	          <field name="hours_attendance"/>
+                              <field name="hours_difference"/>
+                              <field name="hari_calendar"/>
+                	          <field name="kehadiran"/>
+                <!--	          <field name="site_office"/>-->
+                <!--			  <field name="site_office_holiday"/>-->
+                			  <field name="new_site_office"/>
+                			  <field name="new_site_office_holiday"/>
+                	         </group>
+                	         <group>
+                			   <field name="workday"/>
+                	           <field name="holiday"/>
+                	           <field name="leave"/>
+                			   <field name="unpaid"/>
+                	           <field name="unapproved"/>
+                	           <field name="terlambat" invisible="1"/>
+                	           <field name="lbh_awal" invisible="1"/>
+                	          <field name="no_checkout"/>
+                	          <field name="half_time"/>
+                	       </group>
+                       </group>
+                	   <group string="Terlambat &amp; PLA">
+                		   <group>
+                			  <field name="lambat_15"/>
+                			  <field name="lambat_lebih_15"/>
+                <!--			  <field name="lambat_60"/>-->
+                <!--			  <field name="lambat_75"/>-->
+                <!--			  <field name="lambat_90"/>-->
+                <!--			  <field name="lambat_105"/>-->
+                <!--			  <field name="lambat_120"/>-->
+                		   </group>
+                		   <group>
+                			  <field name="pla_15"/>
+                			  <field name="pla_lebih_15"/>
+                <!--			  <field name="pla_60"/>-->
+                <!--		      <field name="pla_75"/>-->
+                <!--			  <field name="pla_90"/>-->
+                <!--			  <field name="pla_105"/>-->
+                <!--			  <field name="pla_120"/>-->
+                		   </group>
+                	   </group>
+                	   	<group string="Overtime">
+                		   <group>
+                			  <field name="jumlah_lembur1"/>
+                			  <field name="jumlah_lembur2"/>
+                		   </group>
+                		   <group>
+                
+                		   </group>
+                	   </group>
+                       </xpath>
+            </field>
+        </record>
+
+        <record id="hr_ot_lembur_form_inherit" model="ir.ui.view">
+            <field name="name">hr.ot.lembur.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">hr.overtime</field>
+            <field name="inherit_id" ref="hr_overtime_request.edit_ot_new"/>
+            <field name="arch" type="xml">
+                <field name="number_of_hours" position="after">
+                                    <field name="jumlah_lembur1"/>
+                                    <field name="jumlah_lembur2"/>
+                                    <field name="amount_lembur1" invisible="1"/>
+                                    <field name="amount_lembur2" invisible="1"/>
+                                </field>
+                                <field name="category_id" position="after">
+                                    <!-- <field name="lembur_backup" groups="base.group_hr_manager"/> -->
+                                    <field name="is_current_user_manager" invisible="1"/>
+                                    <field name="lembur_backup" attrs="{'invisible': [('is_current_user_manager', '=', False)]}"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="hr_attendance_form_inherit_month" model="ir.ui.view">
+            <field name="name">hr.attendance.form.inherit.month</field>
+            <field name="type">form</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+            <field name="arch" type="xml">
+                <field name="check_out" position="after">
+                                	  <field name="site_office" invisible="1"/>
+                                      <field name="month_attendance" invisible="1"/>
+                                      <field name="checkin_float" invisible="1"/>
+                                      <field name="checkout_float" invisible="1"/>
+                                      <field name="hari" invisible="1"/>
+                                      <field name="lambat" invisible="0"/>
+                                      <field name="pla" invisible="0"/>
+                                      <field name="no_checkout" invisible="0"/>
+                                    <!-- Penambahan Field Keterlambatan & PLA  -->
+                                      <field name="lambat_15" invisible="0"/>
+                                      <field name="lambat_lebih_15" invisible="0"/>
+                <!--					  <field name="lambat_60" invisible="0"/>-->
+                <!--					  <field name="lambat_75" invisible="0"/>-->
+                <!--					  <field name="lambat_90" invisible="0"/>-->
+                <!--					  <field name="lambat_105" invisible="0"/>-->
+                <!--					  <field name="lambat_120" invisible="0"/>-->
+                                      <field name="pla_15" invisible="0"/>
+                                      <field name="pla_lebih_15" invisible="0"/>
+                <!--					  <field name="pla_60" invisible="0"/>-->
+                <!--					  <field name="pla_75" invisible="0"/>-->
+                <!--					  <field name="pla_90" invisible="0"/>-->
+                <!--					  <field name="pla_105" invisible="0"/>-->
+                <!--					  <field name="pla_120" invisible="0"/>-->
+                                </field>
+            </field>
+        </record>
+
+        <record id="fits_attdtime2payrolle_assets" model="ir.ui.view">
+            <field name="name">fits_attdtime2payrolle assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            
+                            <script type="text/javascript" src="/fits_attdtime2payroll/static/src/js/attendance.js"/>
+                            <script type="text/javascript" src="/fits_attdtime2payroll/static/src/js/kiosk_confirm.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="resource_attendance_calendar_tree_inherit_float" model="ir.ui.view">
+            <field name="name">resource.attendance.calendar.tree.inherit.float</field>
+            <field name="type">tree</field>
+            <field name="model">resource.calendar.attendance</field>
+            <field name="inherit_id" ref="resource.view_resource_calendar_attendance_tree"/>
+            <field name="arch" type="xml">
+                <field name="hour_to" position="after">
+                                      <field name="hours_from_float" invisible="1"/>
+                                      <field name="hours_to_float" invisible="1"/>
+                                      
+                                </field>
+            </field>
+        </record>
+
+        <record id="site_office_analytic_line_tree_inherit" model="ir.ui.view">
+            <field name="name">site.office.analytic.line.tree.inherit</field>
+            <field name="type">tree</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_tree"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                    <field name="site_office_id"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="hr_attendance_tree_inherit_month" model="ir.ui.view">
+            <field name="name">hr.attendance.tree.inherit.month</field>
+            <field name="type">tree</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+            <field name="arch" type="xml">
+                <field name="check_out" position="after">
+                                	  <field name="site_office" invisible="1"/>
+                                      <field name="month_attendance" invisible="1"/>
+                                      <field name="tgl_attendance" invisible="1"/>
+                                      <field name="checkin_float" invisible="1"/>
+                                      <field name="checkout_float" invisible="1"/>
+                                      <field name="hari" invisible="1"/>
+                                      <field name="lambat" invisible="1"/>
+                                      <field name="pla" invisible="1"/>
+                                      <field name="no_checkout" invisible="0"/>
+                                      <field name="hari_kerja" invisible="1"/>
+                                      <field name="hari_libur" invisible="1"/>
+                                    <!-- Penambahan Field Keterlambatan & PLA  -->
+                                      <field name="lambat_15" invisible="0"/>
+                                      <field name="lambat_lebih_15" invisible="0"/>
+                <!--					  <field name="lambat_60" invisible="0"/>-->
+                <!--					  <field name="lambat_75" invisible="0"/>-->
+                <!--					  <field name="lambat_90" invisible="0"/>-->
+                <!--					  <field name="lambat_105" invisible="0"/>-->
+                <!--					  <field name="lambat_120" invisible="0"/>-->
+                                      <field name="pla_15" invisible="0"/>
+                                      <field name="pla_lebih_15" invisible="0"/>
+                <!--					  <field name="pla_60" invisible="0"/>-->
+                <!--					  <field name="pla_75" invisible="0"/>-->
+                <!--					  <field name="pla_90" invisible="0"/>-->
+                <!--					  <field name="pla_105" invisible="0"/>-->
+                <!--					  <field name="pla_120" invisible="0"/>-->
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

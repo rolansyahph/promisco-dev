@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: website_blog (21 views) -->
+
+        <record id="breadcrumb" model="ir.ui.view">
+            <field name="name">Breadcrumb</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_complete"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='title']" position="before">
+                        <div class="container">
+                          <div class="row">
+                            <div class="col-sm-9">
+                                <ol class="breadcrumb">
+                                    <li><a t-attf-href="#{blog_url(tag=None, date_begin=None, date_end=None)}"><span t-field="blog.name"/></a></li>
+                                    <li t-if="tag"><a t-attf-href="#{blog_url(date_begin=None, date_end=None)}"><span t-field="tag.name"/></a></li>
+                                    <li t-if="date"><a t-attf-href="#{blog_url(tag=None)}" t-esc="date"/></li>
+                                    <li class="active"><span t-field="blog_post.name"/></li>
+                                </ol>
+                            </div><div class="col-sm-3">
+                            </div>
+                          </div>
+                        </div>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="allow_blog_post_comment" model="ir.ui.view">
+            <field name="name">Allow blog post comment</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_complete"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@class='o_blog_post_complete o_sharing_links']" position="after">
+                        <section id="comments" class="read_width">
+                            <t t-call="website_mail.message_thread">
+                              <t t-set="object" t-value="blog_post"/>
+                              <t t-set="chatter_mode" t-value="'json'"/>
+                            </t>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="read_next_article" model="ir.ui.view">
+            <field name="name">Read next article</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_complete"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='comments']|//div[@class='o_blog_post_complete o_sharing_links']" position="after">
+                        <t t-if="next_post">
+                            <t t-call="website_blog.blog_cover">
+                                <t t-set="cover_properties" t-value="next_post_cover_properties"/>
+                                <t t-set="additionnal_classes" t-value="'cover_footer'"/>
+                
+                                <div class="blog_title">
+                                    <a class="hidden js_next" t-attf-href="/blog/#{ slug(next_post.blog_id) }/post/#{ slug(next_post) }/#wrap"/>
+                                    <h1 t-field="next_post.name" placeholder="Blog Post Title"/>
+                                    <h2 t-field="next_post.subtitle" placeholder="Subtitle"/>
+                                    <div>
+                                        <t t-if="next_post.author_avatar">
+                                            <span t-field="next_post.author_avatar" t-field-options="{&quot;widget&quot;: &quot;image&quot;, &quot;class&quot;: &quot;img-circle&quot;, &quot;style&quot;:&quot;width: 30px; margin-right: 10px; display:inline&quot;}"/>
+                                        </t>
+                                        <span t-field="next_post.author_id" style="display: inline-block;" t-field-options="{                             &quot;widget&quot;: &quot;contact&quot;,                             &quot;fields&quot;: [&quot;name&quot;]                         }"/>
+                                    </div>
+                                    <p class="mt32">Read Next <span class="fa fa-long-arrow-right"/></p>
+                                </div>
+                            </t>
+                        </t>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="cover_image" model="ir.ui.view">
+            <field name="name">Cover image</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_short"/>
+            <field name="arch" type="xml">
+                <xpath expr="//h2[@t-field='blog_post.name']/.." position="before">
+                        <t t-call="website_blog.blog_cover">
+                            <t t-set="cover_properties" t-value="blog_posts_cover_properties[blog_post_index]"/>
+                            <t t-set="additionnal_classes" t-value="'o_list_cover mt16 mb32'"/>
+                        </t>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="author_avatar" model="ir.ui.view">
+            <field name="name">Author Avatar</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_complete"/>
+            <field name="arch" type="xml">
+                <xpath expr="//p[@name='blog_post_data']" position="after">
+                        <div>
+                            <t t-if="blog_post.author_avatar">
+                                <span t-field="blog_post.author_avatar" class="o_not_editable" t-field-options="{&quot;widget&quot;: &quot;image&quot;, &quot;class&quot;: &quot;img-circle&quot;, &quot;style&quot;:&quot;width: 30px; margin-right: 10px; display:inline&quot;}"/>
+                            </t>
+                            <span t-field="blog_post.author_id" style="display: inline-block;" t-field-options="{                 &quot;widget&quot;: &quot;contact&quot;,                 &quot;fields&quot;: [&quot;name&quot;]             }"/>
+                        </div>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="grid_view" model="ir.ui.view">
+            <field name="name">Grid view</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_short"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='blog_post']" position="attributes">
+                        <attribute name="class" add="col-sm-5 o_grid" separator=" "/>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="blog_editor" model="ir.ui.view">
+            <field name="name">Blog Editor</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_editor"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                        <script type="text/javascript" src="/website_blog/static/src/js/website_blog.editor.js"/>
+                        <script type="text/javascript" src="/website_blog/static/src/js/website.tour.blog.js"/>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="select_to_comment" model="ir.ui.view">
+            <field name="name">Select to comment</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.opt_blog_post_complete_comment"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='blog_content']" position="attributes">
+                        <attribute name="class" add="js_comment" separator=" "/>
+                    </xpath>
+                    <xpath expr="//div[@id='title']//div[contains(@class, 'blog_title')]" position="attributes">
+                        <attribute name="class" add="js_comment" separator=" "/>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="tags" model="ir.ui.view">
+            <field name="name">Tags</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.index_right"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="attributes">
+                        <attribute name="class">col-sm-8</attribute>
+                    </xpath>
+                    <xpath expr="//div[@id='blog_right_column']" position="inside">
+                        <section class="mt32">
+                        <h4>Tags</h4>
+                        <ul class="nav nav-pills nav-stacked">
+                            <t t-foreach="tags" t-as="nav_tag">
+                            <li t-att-class="nav_tag.id in active_tag_ids and 'active' or None" style="display: inline-block;">
+                                <a t-attf-href="#{blog_url(tag=tags_list(active_tag_ids, nav_tag.id))}">
+                                    <span t-field="nav_tag.name"/>
+                                </a>
+                            </li>
+                            </t>
+                        </ul>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="archives" model="ir.ui.view">
+            <field name="name">Archives</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.index_right"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="attributes">
+                        <attribute name="class">col-sm-8</attribute>
+                    </xpath>
+                    <xpath expr="//div[@id='blog_right_column']" position="inside">
+                        <section class="mt32">
+                        <h4>Archives</h4>
+                        <ul class="nav nav-pills nav-stacked">
+                            <t t-foreach="nav_list" t-as="year">
+                                <li t-esc="year"/>
+                                <t t-foreach="nav_list[year]" t-as="months">
+                                    <t t-if="months['date_begin'] == date">
+                                        <li class="active">
+                                            <a t-ignore="True" t-attf-href="#{blog_url(date_begin=False, date_end=False)}"><t t-esc="months['month']"/><span class="pull-right badge" t-esc="months['post_date_count']"/></a>
+                                        </li>
+                                    </t>
+                                    <t t-else="1">
+                                        <li>
+                                            <a t-ignore="True" t-attf-href="#{blog_url(date_begin=months['date_begin'], date_end=months['date_end'])}"><t t-esc="months['month']"/><span class="pull-right badge" t-esc="months['post_date_count']"/></a>
+                                        </li>
+                                    </t>
+                                </t>
+                            </t>
+                        </ul>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="about_us" model="ir.ui.view">
+            <field name="name">About Us</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.index_right"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="attributes">
+                        <attribute name="class">col-sm-8</attribute>
+                    </xpath>
+                    <xpath expr="//div[@id='blog_right_column']" position="inside">
+                        <section class="mt32">
+                        <h4>About us</h4>
+                        <p>
+                            Write a small text here for when <b>new visitors</b> find your website
+                            through your <b>blog entries</b>, referenced in Google.
+                        </p>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="subscription" model="ir.ui.view">
+            <field name="name">Subscription</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.index_right"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="attributes">
+                        <attribute name="class">col-sm-8</attribute>
+                    </xpath>
+                    <xpath expr="//div[@id='blog_right_column']" position="inside">
+                        <section class="mt32">
+                            <h4>Stay updated :</h4>
+                            <t t-if="blog">
+                                <t t-call="website_mail.follow">
+                                    <t t-set="email" t-value="user_id.email"/>
+                                    <t t-set="object" t-value="blog"/>
+                                </t>
+                            </t>
+                            <p class="text-muted mb0 mt16">
+                                Participate on our social stream.
+                            </p>
+                            <h2 class="mt4">
+                                <a t-att-href="website.social_facebook" t-if="website.social_facebook"><i class="fa fa-facebook-square"/></a>
+                                <a t-att-href="website.social_twitter" t-if="website.social_twitter"><i class="fa fa-twitter"/></a>
+                                <a t-att-href="website.social_linkedin" t-if="website.social_linkedin"><i class="fa fa-linkedin"/></a>
+                                <a t-att-href="website.social_youtube" t-if="website.social_youtube"><i class="fa fa-youtube-play"/></a>
+                                <a t-att-href="website.social_googleplus" t-if="website.social_googleplus"><i class="fa fa-google-plus-square"/></a>
+                                <a t-att-href="website.social_github" t-if="website.social_github"><i class="fa fa-github"/></a>
+                                <a t-att-href="'/blog/%s/feed' % (blog.id)"><i class="fa fa-rss-square"/></a>
+                            </h2>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="blog_front_end_assets" model="ir.ui.view">
+            <field name="name">Blog Front-end assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                        <link type="text/less" rel="stylesheet" href="/website_blog/static/src/less/website_blog.less"/>
+                
+                        <script type="text/javascript" src="/website_blog/static/src/js/contentshare.js"/>
+                        <script type="text/javascript" src="/website_blog/static/src/js/website_blog.js"/>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="footer_news_blog_link" model="ir.ui.view">
+            <field name="name">Footer News Blog Link</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.footer_default"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='info']/ul" position="inside">
+                        <li><a t-attf-href="/blog/1">News</a></li>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="status" model="ir.ui.view">
+            <field name="name">Status</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.index_right"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="attributes">
+                        <attribute name="class">col-sm-8</attribute>
+                    </xpath>
+                    <xpath expr="//div[@id='blog_right_column']" position="inside">
+                        <section class="mt32 mb32" groups="website.group_website_designer">
+                        <h4>Status</h4>
+                        <ul class="nav nav-pills nav-stacked">
+                            <t t-set="state" t-value="state_info['state']"/>
+                            <li t-attf-class="#{state == 'published' and 'active' or ''}">
+                                <a t-attf-href="#{state == 'published' and blog_url(state='') or blog_url(state='published')}">Published <span class="pull-right badge" t-esc="state_info['published']"/></a>
+                            </li>
+                            <li t-attf-class="#{state == 'unpublished' and 'active' or ''}">
+                                <a t-attf-href="#{state == 'unpublished' and blog_url(state='') or blog_url(state='unpublished')}">Unpublished <span class="pull-right badge" t-esc="state_info['unpublished']"/></a>
+                            </li>
+                        </ul>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="our_blogs" model="ir.ui.view">
+            <field name="name">Our Blogs</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.index_right"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="attributes">
+                        <attribute name="class">col-sm-8</attribute>
+                    </xpath>
+                    <xpath expr="//div[@id='blog_right_column']" position="inside">
+                        <section class="mt32 mb32">
+                        <h4>Our Blogs</h4>
+                        <ul class="nav nav-pills nav-stacked">
+                            <t t-foreach="blogs" t-as="nav_blog">
+                                <li t-att-class="nav_blog.id == blog.id and 'active' or None">
+                                    <a t-attf-href="#{blog_url(blog=nav_blog, tag=False, date_begin=False, date_end=False)}">
+                                        <span t-field="nav_blog.name"/>
+                                    </a>
+                                </li>
+                            </t>
+                        </ul>
+                        </section>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="content_new_blogpost" model="ir.ui.view">
+            <field name="name">content_new_blogpost</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.user_navbar"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='o_website_add_page_modal']//ul" position="inside">
+                        <li groups="website.group_website_designer"><a href="#" data-action="new_blog_post"><i class="fa fa-rss"/><p>New Blog Post</p></a></li>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="snippet_blog" model="ir.ui.view">
+            <field name="name">Snippet Blog</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippets"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='snippet_options']" position="inside">
+                        <div data-js="blog_cover" data-selector=".website_blog .o_blog_cover_container" data-no-check="true">
+                            <li data-change="true"><a href="#">Change Cover</a></li>
+                            <li data-clear="true"><a href="#">No Cover</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Size</a>
+                                <ul class="dropdown-menu">
+                                    <li data-select_class="cover container-fluid cover_full"><a href="#">Full Screen</a></li>
+                                    <li data-select_class="cover container-fluid cover_narrow"><a href="#">Mid screen</a></li>
+                                    <li data-select_class="cover container cover_narrow"><a href="#">Narrow</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Filter Intensity</a>
+                                <ul class="dropdown-menu">
+                                    <li data-filter_value="0.0"><a href="#">None</a></li>
+                                    <li data-filter_value="0.2"><a href="#">Low</a></li>
+                                    <li data-filter_value="0.4"><a href="#">Medium</a></li>
+                                    <li data-filter_value="0.6"><a href="#">High</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#">Filter Color</a>
+                                <ul class="dropdown-menu">
+                                    <li data-filter_color="oe_black"><a href="#">Black</a></li>
+                                    <li data-filter_color="oe_none"><a href="#">White</a></li>
+                                    <li data-filter_color="oe_blue"><a href="#">Blue</a></li>
+                                    <li data-filter_color="oe_yellow"><a href="#">Yellow</a></li>
+                                    <li data-filter_color="oe_red"><a href="#">Red</a></li>
+                                    <li data-filter_color="oe_purple"><a href="#">Purple</a></li>
+                                    <li data-filter_color="oe_green"><a href="#">Green</a></li>
+                                </ul>
+                            </li>
+                        </div>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="right_column" model="ir.ui.view">
+            <field name="name">Right Column</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_short"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='main_column']" position="after">
+                        <div class="col-lg-3 col-lg-offset-1 col-sm-4" id="blog_right_column"/>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="author_avatar" model="ir.ui.view">
+            <field name="name">Author avatar</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_short"/>
+            <field name="arch" type="xml">
+                <xpath expr="//span[@t-field='blog_post.author_id']" position="before">
+                        <t t-if="blog_post.author_avatar">
+                            <div t-field="blog_post.author_avatar" class="o_not_editable" style="display:inline" t-field-options="{&quot;widget&quot;: &quot;image&quot;, &quot;class&quot;: &quot;img-circle o_author_avatar_little &quot;}"/>
+                        </t>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="select_to_tweet" model="ir.ui.view">
+            <field name="name">Select to Tweet</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website_blog.blog_post_complete"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='blog_content']" position="attributes">
+                        <attribute name="class" add="js_tweet" separator=" "/>
+                    </xpath>
+                    <xpath expr="//div[@id='title']//div[contains(@class, 'blog_title')]" position="attributes">
+                        <attribute name="class" add="js_tweet" separator=" "/>
+                    </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

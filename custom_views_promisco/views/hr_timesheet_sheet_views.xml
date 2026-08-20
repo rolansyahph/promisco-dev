@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: hr_timesheet_sheet (6 views) -->
+
+        <record id="hr_timesheet_sheet_employee_extd_form" model="ir.ui.view">
+            <field name="name">hr.timesheet.sheet.employee.extd_form</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button name="514" type="action" class="oe_stat_button" icon="fa-clock-o" groups="hr_timesheet.group_hr_timesheet_user">
+                                        <field name="timesheet_count" widget="statinfo" string="Timesheets"/>
+                                    </button>
+                                </div>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_form" model="ir.ui.view">
+            <field name="name">account.analytic.line.form</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+            <field name="arch" type="xml">
+                <field name="date" position="after">
+                                    <field name="sheet_id"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="project_config_settings_form_inherit_timesheet_sheet" model="ir.ui.view">
+            <field name="name">project.config.settings.form.inherit.timesheet.sheet</field>
+            <field name="type">form</field>
+            <field name="model">project.config.settings</field>
+            <field name="inherit_id" ref="project.view_config_settings"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='timesheets']" position="attributes">
+                                <attribute name="string">Timesheets</attribute>
+                            </xpath>
+                            <xpath expr="//group[@name='timesheets']" position="inside">
+                                <field name="timesheet_range" required="1" class="oe_inline"/>
+                                <label for="id" string="Extra features"/>
+                                <div>
+                                    <field name="module_project_timesheet_synchro" widget="upgrade_boolean"/>
+                                    <label for="module_project_timesheet_synchro"/>
+                                    <a href="https://www.odoo.com/page/timesheet" target="_blank"> More Info </a>
+                                </div>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="hr_department_kanban_inherit" model="ir.ui.view">
+            <field name="name">hr.department.kanban.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.hr_department_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//templates" position="before">
+                                    <field name="timesheet_to_approve_count"/>
+                                </xpath>
+                
+                                <xpath expr="//div[contains(@class, 'o_kanban_primary_right')]" position="inside">
+                                    <div t-if="record.timesheet_to_approve_count.raw_value &gt; 0" class="row">
+                                        <div class="col-xs-9">
+                                            <a name="515" type="action">
+                                                Timesheets
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-3">
+                                            <t t-esc="record.timesheet_to_approve_count.raw_value"/>
+                                        </div>
+                                    </div>
+                                </xpath>
+                
+                                <xpath expr="//div[contains(@class, 'o_kanban_manage_to_approve')]" position="inside">
+                                    <div class="row">
+                                        <div class="col-xs-12 text-left">
+                                            <a name="515" type="action">
+                                                <t t-esc="record.timesheet_to_approve_count.raw_value or 0"/> Timesheets
+                                            </a>
+                                        </div>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_timesheet_sheet_assets" model="ir.ui.view">
+            <field name="name">hr_timesheet_sheet assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/hr_timesheet_sheet/static/src/less/timesheet.less"/>
+                                <script type="text/javascript" src="/hr_timesheet_sheet/static/src/js/timesheet.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_search" model="ir.ui.view">
+            <field name="name">account.analytic.line.search</field>
+            <field name="type">search</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search"/>
+            <field name="arch" type="xml">
+                <field name="date" position="before">
+                                    <field name="sheet_id"/>
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

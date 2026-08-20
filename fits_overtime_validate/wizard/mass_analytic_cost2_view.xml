@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <record id="asa_mass_analytic_cost2_view" model="ir.ui.view">
+            <field name="name">asa.mass.analytic.cost2.form</field>
+            <field name="model">asa.mass.analytic.cost2</field>
+            <field name="arch" type="xml">
+                <form string="Update Amount by Timesheet Cost 2">
+                    <p class="oe_grey">
+                        Are you sure you want to Update the selected records?
+                    </p>
+                    <footer>
+                        <button string="Confirm" name="analytic_update_cost2" type="object" default_focus="1" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <act_window id="action_asa_mass_analytic_cost2"
+            multi="True"
+            key2="client_action_multi" name="Update Amount (Cost 2)"
+            view_id="asa_mass_analytic_cost2_view"
+            res_model="asa.mass.analytic.cost2" src_model="account.analytic.line"
+            view_mode="form" target="new" view_type="form" />
+    </data>
+</odoo>
+

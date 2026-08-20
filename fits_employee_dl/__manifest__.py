@@ -1,0 +1,23 @@
+{
+    "name": "HR Custom View Employee",
+    "version": "1.01",
+    "author": "Fits! Team - by PT. Fujicon Priangan Perdana",
+    "license": "",
+    "category": "Human Resources",
+    "website": "http://fujicon-japan.com",
+    "depends": ['hr','hr_contract','project','project_team'],
+    "data": [
+             'security/ir.model.access.csv',
+             'views/employee_view.xml',
+             'views/capabilitas_view.xml',
+             'views/employee_document_view.xml',
+             'views/employee_task_view.xml',
+             'views/job_title_menu.xml',
+             'report/biodata_report_view.xml',
+             'report/employee_pengalaman_kerja_report.xml',
+             #'report/cv_writer_report.xml',
+             'report/cv_writer_report_landscape.xml',
+             ],
+    'installable': True,
+    'auto_install': False,
+}

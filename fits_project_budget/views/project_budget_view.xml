@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record model="ir.ui.view" id="fits_project_budget_view_form">
+            <field name="name">fits.project.budget.view.form</field>
+            <field name="model">fits.project.budget</field>
+            <field name="arch" type="xml">
+                <form string="Project Budget">
+                    <header>
+                        <button string="Confirm" name="action_budget_confirm" states="draft" type="object" class="oe_highlight"/>
+                        <button string="Approve" name="action_budget_validate" states="confirm" type="object" class="oe_highlight" groups="account.group_account_manager" />
+                        <button string="Done" name="action_budget_done" states="validate" type="object" class="oe_highlight" groups="account.group_account_manager" />
+                        <button string="Reset to Draft" name="action_budget_draft" states="cancel" type="object" groups="account.group_account_manager" />
+                        <button string="Cancel Budget" name="action_budget_cancel" states="confirm,validate,draft" type="object" groups="project.group_project_manager" />
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done"/>
+                    </header>
+                    <sheet string="Budget">
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" attrs="{'readonly':[('state','!=','draft')]}" placeholder="Budget Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                            	<field name="analytic_account_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="creating_user_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="total_budget"/>
+                            </group>
+                            <group>
+                                <field name="date" attrs="{'readonly':[('state','!=','draft')]}"/> - 
+                                <field name="company_id" attrs="{'readonly':[('state','!=','draft')]}" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            </group>
+                            <group groups="fits_project_budget.group_project_budget_manager">
+                            	<field name="proposed_price" attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <label for="percen_royalty" string="Profit (%)"/>
+	                            <div>
+	                            	<field name="percen_royalty" attrs="{'readonly':[('state','!=','draft')]}" class="oe_inline"/>% &#160;&#160;Amount : <field name="royalty_amount" class="oe_inline"/> 
+	                            </div>
+	                            <label for="percen_commision" string="Marketing Cost (%)"/>
+	                            <div>
+	                            	<field name="percen_commision" attrs="{'readonly':[('state','!=','draft')]}" class="oe_inline"/>% &#160;&#160;Amount : <field name="commision_amount" class="oe_inline"/> 
+	                            </div>
+                                <field name="margin" string="Operasional"/>
+                                <field name="persen_margin" string="Operasional (%)"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Timesheet">
+                               <field name="internal_budget_line" nolabel="1" attrs="{'readonly':[('state','!=','draft')]}">
+                                    <tree string="Internal Manpower" editable="bottom">
+                                        <field name="employee_id"/>
+                                        <field name="user_id" invisible='1'/>
+                                        <field name="job_id"/>
+                                        <field name="rate_employee"/>
+                                        <field name="internal_qty" sum= "Qty"/>
+                                        <field name="subtotal_internal" sum = "Amount"/>
+                                        <field name="practical_amount" sum = "Practical"/>
+                                    </tree>
+                                    <form string="Timesheet">
+                                      <group>
+                                        <field name="employee_id"/>
+                                        <field name="user_id" invisible='1'/>
+                                        <field name="job_id"/>
+                                        <field name="rate_employee"/>
+                                        <field name="internal_qty" sum= "Qty"/>
+                                        <field name="subtotal_internal" sum = "Amount"/>
+                                        <field name="practical_amount" sum = "Practical"/>
+                                        <field name="write_date"/>
+	                                    <field name="write_uid"/>
+                                      </group>
+                                    </form>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="total_internal_group">
+	                                <field name="total_amount_internal"/>
+	                                <field name="total_practical_internal" />
+	                                <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+	                                    <label for="total_internal"  />
+	                                </div>
+	                                <field name="total_internal" nolabel="1" class="oe_subtotal_footer_separator"/>
+                            	</group>
+                            </page>
+                             <page string="Vendor Bills">
+                               <field name="external_budget_line" nolabel="1" attrs="{'readonly':[('state','!=','draft')]}">
+                                    <tree string="Vendor Bills" editable="bottom">
+                                        <field name="product_id" domain="[('purchase_ok', '=', True)]"
+                                         context="{'default_purchase_ok': 1}" options="{'no_create':True, 'no_open': True}"/> 
+                                        <field name="price_external"/>
+                                        <field name="qty_external"/>
+                                        <field name="subtotal_external" sum = "External"/>
+                                        <field name="practical_amount" sum = "VenPractical"/>
+                                    </tree>
+                                    <form string="Vendor Bills">
+                                      <group>
+                                        <field name="product_id" domain="[('purchase_ok', '=', True)]"
+                                         context="{'default_purchase_ok': 1}" options="{'no_create':True, 'no_open': True}"/>
+                                        <field name="price_external"/>
+                                        <field name="qty_external"/>
+                                        <field name="subtotal_external" sum = "External"/>
+                                        <field name="practical_amount" sum = "VenPractical"/>
+                                        <field name="write_date"/>
+	                                    <field name="write_uid"/>
+                                      </group>
+                                    </form>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="total_external_group">
+	                                <field name="total_amount_external"/>
+	                                <field name="other_external"/>
+	                                <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+	                                    <label for="total_external"/>
+	                                </div>
+	                                <field name="total_external" nolabel="1" class="oe_subtotal_footer_separator"/>
+                            	</group>
+                            </page>
+                            <page string="Expense Reports">
+                               <field name="facilities_budget_line" nolabel="1" attrs="{'readonly':[('state','!=','draft')]}">
+                                    <tree string="Expense Reports" editable="bottom">
+                                        <field name="product_id" domain="[('can_be_expensed', '=', True)]" 
+                                         context="{'default_can_be_expensed': 1}" options="{'no_create':True, 'no_open': True}" invisible="1"/>
+                                        <field name="coa_id" domain="['|', ('user_type_id.name', '=', 'Expenses'), ('user_type_id.name', '=', 'Cost of Revenue')]"/>
+                                        <field name="description"/>
+                                        <field name="price_unit"/>
+                                        <field name="qty"/>
+                                        <field name="subtotal_amount" sum = "ExtAmount"/>
+                                        <field name="practical_amount" sum = "ExtPractical"/>
+                                    </tree>
+                                     <form string="Expense Reports">
+                                       <group>
+                                        <field name="product_id" domain="[('can_be_expensed', '=', True)]" 
+                                         options="{'no_create':True, 'no_open': True}" invisible="1"/>
+                                        <field name="coa_id" domain="['|', ('user_type_id.name', '=', 'Expenses'), ('user_type_id.name', '=', 'Cost of Revenue')]"/>
+                                        <field name="description"/>
+                                        <field name="price_unit"/>
+                                        <field name="qty"/>
+                                        <field name="subtotal_amount" sum = "ExtAmount"/>
+                                        <field name="practical_amount" sum = "ExtPractical"/>
+                                        <field name="write_date"/>
+	                                    <field name="write_uid"/>
+                                       </group>
+                                    </form>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="total_facilities_group">
+	                                <field name="total_amount_facilities"/>
+	                                <field name="total_practical_facilities"/>
+                            	    <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+	                                    <label for="total_facilities"/>
+	                                </div>
+	                                <field name="total_facilities" nolabel="1" class="oe_subtotal_footer_separator" />
+	                           </group>
+                            </page>
+                             <page string="Other Practical">
+                             	<group class="oe_subtotal_footer oe_right" colspan="2" name="total_other_group">
+	                                <field name="other_facilities"/>
+	                                <field name="other_internal"/>
+                            	    <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+	                                    <label for="total_other"/>
+	                                </div>
+	                                <field name="total_other" nolabel="1" class="oe_subtotal_footer_separator" />
+	                           </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="fits_project_budget_view_tree">
+            <field name="name">fits.project.budget.view.tree</field>
+            <field name="model">fits.project.budget</field>
+            <field name="arch" type="xml">
+               <tree decoration-info="state == 'draft'" decoration-muted="state in ('done','cancel')" string="Budget">
+                    <field name="name" colspan="1"/>
+                    <field name="date"/>
+                    <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                    <field name="creating_user_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+  
+        <record id="pivot_view_budget" model="ir.ui.view">
+            <field name="name">fits.project.budget.pivot</field>
+            <field name="model">fits.project.budget</field>
+            <field name="arch" type="xml">
+			 	<pivot string="Project Budget Analysis" options="{&quot;load_defaults&quot;:&quot;true&quot;}">
+                
+                  <field name="creating_user_id" type="row"/>
+                  <field name="analytic_account_id" type="row"/>
+                  <field name="name" type="row"/>
+
+                  <field name="total_budget" type="measure" highlight="true"/>
+                  <field name="proposed_price" type="measure" highlight="true"/>
+
+                  <field name="royalty_amount" type="measure"/>
+                  <field name="commision_amount" type="measure" />
+                  <field name="margin" type="measure"/>
+                
+        		</pivot>
+        	</field>
+       </record>
+
+        <record id="view_fits_project_budget_search" model="ir.ui.view">
+           <field name="name">fits.project.budget.search</field>
+           <field name="model">fits.project.budget</field>
+           <field name="arch" type="xml">
+               <search string="Project Budget">
+                    <field name="name" filter_domain="[('name','ilike',self)]" string="Project Budget"/>
+                    <field name="date"/>
+                    <filter string="Draft" domain="[('state','=','draft')]" help="Draft Project Budgets"/>
+                    <filter string="To Approve" domain="[('state','=','confirm')]" help="To Approve Project Budgets" />
+                    <field name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="act_fits_project_budget_view">
+            <field name="name">Project Budgets</field>
+            <field name="res_model">fits.project.budget</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="view_id" ref="fits_project_budget_view_tree"/>
+            <field name="search_view_id" ref="view_fits_project_budget_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to create a new project budget.
+              </p>
+            </field>
+        </record>
+        <menuitem  parent="project.menu_main_pm"
+            id="menu_act_fits_project_budget_view"
+            groups="group_project_budget_user,group_project_budget_manager" 
+            name="Project Budgets"
+            action="act_fits_project_budget_view" sequence="20" />
+</odoo>

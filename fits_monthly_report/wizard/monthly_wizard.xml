@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="monthly_report_view" model="ir.ui.view">
+            <field name="name">Monthly Wizard</field>
+            <field name="model">monthly.wizard</field>
+            <field name="arch" type="xml">
+               <form>
+                   <group>
+                        <group string="Select Employee">
+                                <field name="employee"/>
+                        </group>
+                       <group string="Select Date">
+                                <field name="from_date"/>
+                                <field name="to_date"/>
+                        </group>
+                        <footer>
+                            <button string="Print Monthly" name="print_monthly" type="object" class="btn-primary"/>
+                            <button string="Discard" class="btn-default" special="cancel"/>
+                        </footer>
+                    </group>
+               </form>
+            </field>
+        </record>
+
+        <record id="action_print_monthly_wizard" model="ir.actions.act_window">
+            <field name="name">Generate Monthly Report</field>
+            <field name="res_model">monthly.wizard</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="monthly_report_view"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem name="Monthly Report" id="print_monthly"  
+        sequence="100" 
+        parent="hr.menu_hr_root"/>
+         
+       <menuitem name="Print Report" id="print_report" 
+        action="action_print_monthly_wizard"  
+        sequence="3" 
+        parent="print_monthly"/> 
+       	
+         <report
+            id="action_report_print_monthly"
+            model="monthly.wizard"
+            report_type="qweb-pdf"
+            string="Monthly Report"
+            name="fits_monthly_report.report_monthly"
+            file="fits_monthly_report.report_monthly" 
+            menu="False"
+        />
+    </data>
+</odoo>
+
+
+

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: mail (8 views) -->
+
+        <record id="mail_channel_form" model="ir.ui.view">
+            <field name="name">mail.channel.form</field>
+            <field name="type">form</field>
+            <field name="model">mail.channel</field>
+            <field name="inherit_id" ref="mail.mail_channel_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@class='o_label_nowrap']" position="inside">
+                										
+                								<field name="group_name"/>
+                									
+                						</xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_emails_info_inherit" model="ir.ui.view">
+            <field name="name">res.partner.emails.info.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                                    <field name="notify_email" widget="radio" groups="base.group_no_one"/>
+                                    <field name="opt_out" string="Mailing Opt-Out" groups="base.group_no_one"/>
+                                    <field name="message_bounce" groups="base.group_no_one"/>
+                                </xpath>
+                                <xpath expr="//sheet" position="after">
+                                    <div class="oe_chatter">
+                                        <field name="message_follower_ids" widget="mail_followers"/>
+                                        <field name="message_ids" widget="mail_thread" options="{&quot;thread_level&quot;: 1}"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="res_users_form_mail" model="ir.ui.view">
+            <field name="name">res.users.form.mail</field>
+            <field name="type">form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <field name="signature" position="before">
+                                        <field name="notify_email" widget="radio"/>
+                                    </field>
+                                    <field name="signature" position="before">
+                                        <field name="alias_id"/>
+                                        <field name="alias_contact" attrs="{'invisible': [('alias_id', '=', False)]}"/>
+                                    </field>
+            </field>
+        </record>
+
+        <record id="res_users_preferences_form_mail" model="ir.ui.view">
+            <field name="name">res.users.preferences.form.mail</field>
+            <field name="type">form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+            <field name="arch" type="xml">
+                <field name="email" position="before">
+                                    <field name="notify_email" widget="radio" readonly="0"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="base_config_settings_mail_alias" model="ir.ui.view">
+            <field name="name">base.config.settings.mail.alias</field>
+            <field name="type">form</field>
+            <field name="model">base.config.settings</field>
+            <field name="inherit_id" ref="base_setup.view_general_configuration"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='email.outgoing_server']/button[1]" position="after">
+                                    <button class="oe_inline oe_link" style="display: inline-block;" name="83" type="action" context="{'search_default_exception': 1, 'search_default_outgoing': 0}" attrs="{'invisible': [('fail_counter','=',0)]}">
+                                        <span> -- </span>
+                                        <i class="fa fa-exclamation-triangle"/> <field class="oe_inline" name="fail_counter"/>
+                                        <span>failed emails</span>
+                                    </button>
+                                </xpath>
+                                <xpath expr="//div[@name='email']" position="inside">
+                                    <div>
+                                        <label for="alias_domain" class="oe_inline"/>
+                                        <field name="alias_domain" placeholder="mycompany.odoo.com" class="oe_inline"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="ir_actions_server_form" model="ir.ui.view">
+            <field name="name">ir.actions.server.form</field>
+            <field name="type">form</field>
+            <field name="model">ir.actions.server</field>
+            <field name="inherit_id" ref="base.view_server_action_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='code']" position="after">
+                                    <page string="Email" autofocus="autofocus" attrs="{'invisible': [('state', '!=', 'email')]}">
+                                        <p attrs="{'invisible': [('model_id', '!=', False)]}">
+                                            Please set the Base Model before setting the action details.
+                                        </p>
+                                        <group attrs="{'invisible': [('model_id', '=', False)]}">
+                                            <field name="template_id" attrs="{'required': [('state', '=', 'email')]}"/>
+                                            <p colspan="2" attrs="{'invisible': [('template_id', '!=', False)]}">
+                                                Choose a template to display its values.
+                                            </p>
+                                            <p colspan="2" attrs="{'invisible': [('template_id', '=', False)]}">
+                                                The values displayed hereunder are informative. When sending the email, the values
+                                                will be taken from the email template.
+                                            </p>
+                                        </group>
+                                        <group attrs="{'invisible': ['|', ('model_id', '=', False), ('template_id', '=', False)]}">
+                                            <label for="email_from"/>
+                                            <div>
+                                                <field name="email_from" nolabel="1'" readonly="1" attrs="{'required': [('state', '=', 'email')]}"/>
+                                                <p attrs="{'invisible': [('email_from', '!=', False)]}">
+                                                    Your template does not defined the email address of the sender. Please update your template.
+                                                </p>
+                                            </div>
+                                            <field name="email_to" readonly="1"/>
+                                            <field name="partner_to" readonly="1"/>
+                                            <field name="subject" readonly="1" attrs="{'required': [('state', '=', 'email')]}"/>
+                                            <field name="body_html" readonly="1" attrs="{'required': [('state', '=', 'email')]}"/>
+                                        </group>
+                                    </page>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="mail_assets" model="ir.ui.view">
+            <field name="name">mail assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <script type="text/javascript" src="/mail/static/src/js/many2many_tags_email.js"/>
+                
+                                <script type="text/javascript" src="/mail/static/src/js/client_action.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/chat_window.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/extended_chat_window.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/composer.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/chat_manager.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/chatter.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/followers.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/thread.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/systray.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/tour.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/utils.js"/>
+                                <script type="text/javascript" src="/mail/static/src/js/window_manager.js"/>
+                
+                                <link rel="stylesheet" href="/mail/static/src/less/announcement.less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/client_action.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/chat_window.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/extended_chat_window.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/composer.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/chatter.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/followers.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/thread.less" type="text/less"/>
+                                <link rel="stylesheet" href="/mail/static/src/less/systray.less" type="text/less"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_opt_out_search" model="ir.ui.view">
+            <field name="name">res.partner.opt_out.search</field>
+            <field name="type">search</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+                <filter name="supplier" position="after">
+                                        <separator/>
+                                        <filter string="Available for mass mailing" name="not_opt_out" domain="[('opt_out', '=', False)]" help="Partners that did not ask not to be included in mass mailing campaigns"/>
+                                    </filter>
+            </field>
+        </record>
+
+    </data>
+</odoo>

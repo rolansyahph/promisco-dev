@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: crm (7 views) -->
+
+        <record id="view_res_partner_form_crm_inherited1" model="ir.ui.view">
+            <field name="name">view.res.partner.form.crm.inherited1</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                        <button class="oe_stat_button o_res_partner_tip_opp" type="action" attrs="{'invisible': [('customer', '=', False)]}" name="305" icon="fa-star" context="{'search_default_partner_id': active_id}">
+                                            <field string="Opportunities" name="opportunity_count" widget="statinfo"/>
+                                        </button>
+                                        <button class="oe_stat_button" type="object" name="schedule_meeting" icon="fa-calendar" context="{'partner_id': active_id, 'partner_name': name}">
+                                            <field string="Meetings" name="meeting_count" widget="statinfo"/>
+                                        </button>
+                                        <button class="oe_stat_button" type="action" name="313" icon="fa-clock-o">
+                                            <field string="Activities" name="activities_count" widget="statinfo"/>
+                                        </button>
+                                    </div>
+            </field>
+        </record>
+
+        <record id="crm_team_form_inherit" model="ir.ui.view">
+            <field name="name">crm.team.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">crm.team</field>
+            <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='options_active']" position="inside">
+                                        <div class="o_row">
+                                            <span groups="crm.group_use_lead" class="o_row">
+                                                <field name="use_leads"/>
+                                                <label for="use_leads" string="Leads"/>
+                                            </span>
+                                            <field name="use_opportunities"/>
+                                            <label for="use_opportunities"/>
+                                        </div>
+                                    </xpath>
+                                   <xpath expr="//field[@name='user_id']" position="after">
+                                        <label for="alias_name" string="Email Alias" attrs="{'invisible': [('use_leads', '=', False), ('use_opportunities', '=', False)]}"/>
+                                        <div name="alias_def" attrs="{'invisible': [('use_leads', '=', False), ('use_opportunities', '=', False)]}">
+                                            <field name="alias_id" class="oe_read_only oe_inline" string="Email Alias" required="0"/>
+                                            <div class="oe_edit_only oe_inline" name="edit_alias" style="display: inline;">
+                                                <field name="alias_name" class="oe_inline"/>@<field name="alias_domain" class="oe_inline" readonly="1"/>
+                                            </div>
+                                        </div>
+                                        <field name="alias_contact" class="oe_inline" groups="base.group_no_one" string="Accept Emails From" attrs="{'invisible': [('use_leads', '=', False), ('use_opportunities', '=', False)]}"/>
+                                   </xpath>
+            </field>
+        </record>
+
+        <record id="crm_settings" model="ir.ui.view">
+            <field name="name">crm settings</field>
+            <field name="type">form</field>
+            <field name="model">sale.config.settings</field>
+            <field name="inherit_id" ref="sales_team.view_sale_config_settings"/>
+            <field name="arch" type="xml">
+                <div id="main" position="inside">
+                                    <group string="CRM" name="config_alias">
+                                        <label for="id" string="Leads Email Alias"/>
+                                        <div>
+                                            <div attrs="{'invisible': [('alias_domain', 'in', ['localhost', '', False])]}">
+                                                <p class="text-muted">
+                                                    Each sales team has an email alias that
+                                                    could be setup on the sales team form. You
+                                                    can setup a generic email alias to create
+                                                    incoming leads.
+                                                </p>
+                                                <field name="alias_prefix" class="oe_inline"/>
+                                                <span>@</span>
+                                                <field name="alias_domain" class="oe_inline" readonly="1"/>
+                                            </div>
+                                            <div attrs="{'invisible': [('alias_domain', 'not in', ['localhost', '', False])]}">
+                                                <button type="action" name="base_setup.action_general_configuration" string="Setup your domain alias" class="oe_link"/>
+                                            </div>
+                                        </div>
+                                        <field name="group_use_lead" widget="radio"/>
+                                        <label for="module_crm_voip" string="Voip integration"/>
+                                        <div>
+                                            <field name="module_crm_voip" widget="upgrade_boolean" class="oe_inline"/>
+                                            <label for="module_crm_voip" invisible="1"/>
+                                            <a href="https://www.odoo.com/slides/slide/voip-one-click-button-to-automate-calls-272" target="_blank"> More Info </a>
+                                        </div>
+                                    </group>
+                                    <group string="Odoo Sign" name="config_sign">
+                                        <label for="module_website_sign" string="Odoo Sign"/>
+                                        <div>
+                                            <field name="module_website_sign" widget="upgrade_boolean" class="oe_inline"/>
+                                            <label for="module_website_sign" invisible="1"/>
+                                            <a href="https://www.odoo.com/page/sign" target="_blank"> More Info </a>
+                                        </div>
+                                    </group>
+                                </div>
+            </field>
+        </record>
+
+        <record id="res_partner_kanban_inherit" model="ir.ui.view">
+            <field name="name">res.partner.kanban.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+            <field name="arch" type="xml">
+                <field name="mobile" position="after">
+                                    <field name="opportunity_count"/>
+                                    <field name="meeting_count"/>
+                                </field>
+                                <xpath expr="//div[@class='oe_kanban_partner_links']" position="inside">
+                                    <span class="badge" t-if="record.opportunity_count.value&gt;0"><i class="fa fa-fw fa-star"/><t t-esc="record.opportunity_count.value"/></span>
+                                    <span class="badge" t-if="record.meeting_count.value&gt;0"><i class="fa fa-fw fa-calendar"/><t t-esc="record.meeting_count.value"/></span>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="crm_team_kanban" model="ir.ui.view">
+            <field name="name">crm.team.kanban</field>
+            <field name="type">kanban</field>
+            <field name="model">crm.team</field>
+            <field name="inherit_id" ref="sales_team.crm_team_salesteams_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//templates" position="before">
+                                        <field name="alias_id"/>
+                                        <field name="alias_name"/>
+                                        <field name="alias_domain"/>
+                                        <field name="use_leads"/>
+                                        <field name="use_opportunities"/>
+                                    </xpath>
+                
+                                    <xpath expr="//div[contains(@class, 'o_primary')]" position="after">
+                                        <div t-if="record.use_leads.raw_value and record.alias_name.value and record.alias_domain.value">
+                                            <small><i class="fa fa-envelope-o"/>&amp;nbsp; <field name="alias_id"/></small>
+                                        </div>
+                                    </xpath>
+                
+                                    <xpath expr="//div[contains(@class, 'o_kanban_primary_right')]" position="inside">
+                                        <div class="mb4" t-if="record.use_opportunities.raw_value">
+                                            <a name="317" type="action">
+                                                Pipeline Analysis
+                                            </a>
+                                        </div>
+                                        <div class="mb4" t-if="record.use_opportunities.raw_value">
+                                            <a name="294" type="action">
+                                                Activities Analysis
+                                            </a>
+                                        </div>
+                                    </xpath>
+                
+                                    <xpath expr="//div[contains(@class, 'o_kanban_primary_left')]" position="inside">
+                                        <button t-if="record.use_opportunities.raw_value" class="btn btn-primary" name="315" type="action">Pipeline</button>
+                                    </xpath>
+                
+                                    <xpath expr="//div[contains(@class, 'o_kanban_manage_view')]" position="inside">
+                                        <div t-if="record.use_leads.raw_value" groups="crm.group_use_lead">
+                                            <a name="314" type="action">
+                                                Leads
+                                            </a>
+                                        </div>
+                                        <div t-if="record.use_opportunities.raw_value">
+                                            <a name="315" type="action">
+                                                Opportunities
+                                            </a>
+                                        </div>
+                                    </xpath>
+                
+                                    <xpath expr="//div[contains(@class, 'o_kanban_manage_new')]" position="inside">
+                                        <div t-if="record.use_opportunities.raw_value">
+                                            <a name="319" type="action">
+                                                Opportunity
+                                            </a>
+                                        </div>
+                                    </xpath>
+                
+                                    <xpath expr="//div[contains(@class, 'o_kanban_manage_reports')]" position="inside">
+                                        <div t-if="record.use_leads.raw_value" groups="crm.group_use_lead">
+                                            <a name="316" type="action">
+                                                Leads
+                                            </a>
+                                        </div>
+                                        <div t-if="record.use_opportunities.raw_value">
+                                            <a name="317" type="action">
+                                                Opportunities
+                                            </a>
+                                        </div>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="crm_assets" model="ir.ui.view">
+            <field name="name">crm assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/crm/static/src/css/crm.css"/>
+                                <!-- Planner assets -->
+                                <script type="text/javascript" src="/crm/static/src/js/web_planner_crm.js"/>
+                                <!-- Salesteam dashboard asset -->
+                                <script type="text/javascript" src="/crm/static/src/js/sales_team_dashboard.js"/>
+                                <script type="text/javascript" src="/crm/static/src/js/tour.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="calendar_event_form_inherit" model="ir.ui.view">
+            <field name="name">calendar.event.form.inherit</field>
+            <field name="type">search</field>
+            <field name="model">calendar.event</field>
+            <field name="inherit_id" ref="calendar.view_calendar_event_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                                <field name="opportunity_id"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

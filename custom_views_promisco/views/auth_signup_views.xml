@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: auth_signup (3 views) -->
+
+        <record id="base_config_settings_inherit_signup" model="ir.ui.view">
+            <field name="name">base.config.settings.inherit.signup</field>
+            <field name="type">form</field>
+            <field name="model">base.config.settings</field>
+            <field name="inherit_id" ref="base_setup.view_general_configuration"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='module_portal']/.." position="after">
+                                    <div>
+                                        <field name="auth_signup_reset_password" class="oe_inline"/>
+                                        <label for="auth_signup_reset_password"/>
+                                    </div>
+                                    <div>
+                                        <field name="auth_signup_uninvited" class="oe_inline"/>
+                                        <label for="auth_signup_uninvited"/>
+                                    </div>
+                                    <div attrs="{'invisible':[('auth_signup_uninvited','=',False)]}" groups="base.group_no_one">
+                                        <label for="auth_signup_template_user_id"/>
+                                        <field name="auth_signup_template_user_id" class="oe_inline" attrs="{'required': [('auth_signup_uninvited', '=', True)]}" domain="['|',('active','=',0),('active','=',1)]"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="res_users_form_inherit" model="ir.ui.view">
+            <field name="name">res.users.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <!-- add state field in header -->
+                                <xpath expr="//header" position="inside">
+                                    <button string="Send Reset Password Instructions" type="object" name="action_reset_password" attrs="{'invisible': [('state', '!=', 'active')]}"/>
+                                    <button string="Send an Invitation Email" type="object" name="action_reset_password" context="{'create_user': 1}" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                                    <field name="state" widget="statusbar"/>
+                                </xpath>
+                
+                                <xpath expr="//sheet/div[@name='button_box']" position="after">
+                                    <div class="alert alert-success text-center o_form_header" attrs="{'invisible': [('signup_valid', '!=', True)]}">
+                                        <a class="close" data-dismiss="alert" href="#" aria-hidden="true">x</a>
+                                        <div attrs="{'invisible': [('state', '!=', 'active')]}">
+                                            <strong>A password reset has been requested for this user. An email containing the following link has been sent:</strong>
+                                        </div>
+                                        <div attrs="{'invisible': [('state', '!=', 'new')]}">
+                                            <strong>An invitation email containing the following subscription link has been sent:</strong>
+                                        </div>
+                                        <div><field name="signup_url" widget="url"/></div>
+                                         <field name="signup_valid" invisible="1"/>
+                                     </div>
+                                 </xpath>
+            </field>
+        </record>
+
+        <record id="sign_up_reset_password" model="ir.ui.view">
+            <field name="name">Sign up - Reset Password</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.login"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@type='submit']" position="before">
+                                <a t-if="signup_enabled" t-attf-href="/web/signup?{{ keep_query() }}" class="btn btn-link pull-right">Sign up</a>
+                                <a t-if="reset_password_enabled" t-attf-href="/web/reset_password?{{ keep_query() }}" class="btn btn-link pull-right">Reset Password</a>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: website_mail (1 views) -->
+
+        <record id="mail_customization" model="ir.ui.view">
+            <field name="name">Mail customization</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <script type="text/javascript" src="/website_mail/static/src/js/follow.js"/>
+                            <script type="text/javascript" src="/website_mail/static/src/js/message_post.js"/>
+                            <link rel="stylesheet" href="/website_mail/static/src/css/website_mail.css"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

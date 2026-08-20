@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: theme_common (22 views) -->
+
+        <record id="s_media_block_option" model="ir.ui.view">
+            <field name="name">s_media_block_option</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-js="s_media_block" data-selector="section.s_media_block">
+                                <li data-video_opt=""><a><i class="fa fa-fw fa-cog"/>Media Type</a></li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_options_timeline" model="ir.ui.view">
+            <field name="name">s_options_timeline</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <div data-selector=".s_timeline_ul li" data-drop-in=".s_timeline_ul" data-drop-near=".s_timeline_ul li">
+                                <li data-toggle_class="s_timeline_inverted"><a>Left / Right</a></li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_showcase_slider_options" model="ir.ui.view">
+            <field name="name">s_showcase_slider_options</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-js="s_showcase_slider" data-selector=".s_showcase_slider">
+                                <li class="js_s_ss_addSlide"><a tabindex="-1" href="#">Add Slide</a></li>
+                                <li class="js_s_ss_removeSlide"><a tabindex="-1" href="#">Remove current slide</a></li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_showcase_opt" model="ir.ui.view">
+            <field name="name">s_showcase-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-js="s_showcase" data-selector=".s_showcase .feature"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_options_pricing" model="ir.ui.view">
+            <field name="name">s_options_pricing</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <div data-js="colorpicker" data-selector=".s_pricing_box">
+                                <li class="dropdown-submenu" data-area=".s_pricing_header,.s_pricing_footer">
+                                    <a tabindex="-1" href="#">Colors</a>
+                                    <ul class="dropdown-menu">
+                                        <li/>
+                                    </ul>
+                                </li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_animated_boxes_options" model="ir.ui.view">
+            <field name="name">s_animated_boxes_options</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-selector=".s_animated_boxes" data-drop-in=".oe_structure, [data-oe-type=html]"/>
+                            <div data-js="s_animated_boxes" data-selector=".s_animated_boxes .item">
+                                <li class="createSlide" data-create_slide=""><a><i class="fa fa-plus-circle"/>Add Slide</a></li>
+                                <li class="deleteSlide" data-delete_slide=""><a><i class="fa fa-trash-o"/>Delete Slide</a></li>
+                            </div>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_animated_boxes .item, .s_animated_boxes .slide"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background_position']" position="attributes">
+                            <attribute name="data-selector" add=".s_animated_boxes .item, .s_animated_boxes .slide"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_animated_boxes .item, .s_animated_boxes .slide"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_event_list_opt" model="ir.ui.view">
+            <field name="name">s_event_list-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_event_list_item time, .s_event_list_item .s_event_list_info"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_event_list_item time, .s_event_list_item .s_event_list_info, .s_event_list_item .s_event_list_social"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_color_blocks_4_opt" model="ir.ui.view">
+            <field name="name">s_color_blocks_4-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_color_blocks_4 [class*='col-']"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_color_blocks_4 [class*='col-']"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background_position']" position="attributes">
+                            <attribute name="data-selector" add=".s_color_blocks_4 [class*='col-']"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_color_blocks_2_opt" model="ir.ui.view">
+            <field name="name">s_color_blocks_2-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_color_blocks_2 [class*='col-']"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_color_blocks_2 [class*='col-']"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background_position']" position="attributes">
+                            <attribute name="data-selector" add=".s_color_blocks_2 [class*='col-']"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_discount_opt" model="ir.ui.view">
+            <field name="name">s_discount_opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_discount_box [class*='s_discount_']"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="compatibility_for_saas_10_2" model="ir.ui.view">
+            <field name="name">Compatibility for saas-10 - 2</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="//link" position="before">
+                            <link href="/theme_common/static/src/less/compatibility-saas-10-2.less" rel="stylesheet" type="text/less"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="compatibility_for_saas_10_1" model="ir.ui.view">
+            <field name="name">Compatibility for saas-10 - 1</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="//link" position="before">
+                            <link href="/theme_common/static/src/less/compatibility-saas-10-1.less" rel="stylesheet" type="text/less"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_features_carousel_opt" model="ir.ui.view">
+            <field name="name">s_features_carousel-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_features_carousel .mask"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_features_carousel .mask"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background_position']" position="attributes">
+                            <attribute name="data-selector" add=".s_features_carousel .mask"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_options_collapse" model="ir.ui.view">
+            <field name="name">s_options_collapse</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <div data-js="collapse" data-selector=".s_collapse .panel"/>
+                            <div data-js="collapse_group" data-selector=".s_collapse"/>
+                            <div data-selector=".panel" data-drop-near=".panel-group .panel"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_cubes_opt" model="ir.ui.view">
+            <field name="name">s_cubes-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_cubes .cube"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_cubes .cube"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background_position']" position="attributes">
+                            <attribute name="data-selector" add=".s_cubes .cube"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="theme_common_frontend_assets" model="ir.ui.view">
+            <field name="name">Theme common frontend assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="//link[last()]" position="after">
+                            <link href="/theme_common/static/src/less/fonts.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/mixins.less" rel="stylesheet" type="text/less"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_options_progress_bar" model="ir.ui.view">
+            <field name="name">s_options_progress_bar</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <div data-js="colorpicker" data-selector=".progress .progress-bar">
+                                <li class="dropdown-submenu">
+                                    <a tabindex="-1" href="#">Colors</a>
+                                    <ul class="dropdown-menu">
+                                        <li/>
+                                    </ul>
+                                </li>
+                            </div>
+                            <div data-js="progress" data-selector=".progress .progress-bar">
+                                <li data-toggle_class="progress-bar-striped"><a>Striped</a></li>
+                                <li data-toggle_class="active"><a>Active</a></li>
+                            </div>
+                            <div data-selector=".progress" data-drop-near="p, h1, h2, h3, blockquote, .well, .panel, .oe_share, .progress"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="options_s_timeline_icons" model="ir.ui.view">
+            <field name="name">options_s_timeline_icons</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <div data-selector=".s_timeline_icons li" data-drop-in=".s_timeline_icons .timeline" data-drop-near=".s_timeline_icons li">
+                                <li data-toggle_class="timeline-inverted"><a>Left / Right</a></li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_showcase_image_opt" model="ir.ui.view">
+            <field name="name">s_showcase_image-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-selector=".s_showcase_image">
+                                <li class="dropdown-submenu">
+                                    <a tabindex="-1" href="#"><i class="fa fa-exchange"/>Image position</a>
+                                    <ul class="dropdown-menu">
+                                        <li data-select_class=""><a>Left</a></li>
+                                        <li data-select_class="s_right"><a>Right</a></li>
+                                    </ul>
+                                </li>
+                            </div>
+                
+                            <div data-selector=".s_showcase_image figure">
+                                <li class="dropdown-submenu">
+                                    <a tabindex="-1" href="#"><i class="fa fa-tag"/>Caption position</a>
+                                    <ul class="dropdown-menu">
+                                        <li data-select_class="tl"><a>Top Left</a></li>
+                                        <li data-select_class="tr"><a>Top Right</a></li>
+                                        <li data-select_class="bl"><a>Bottom Left</a></li>
+                                        <li data-select_class=""><a>Bottom Right</a></li>
+                                    </ul>
+                                </li>
+                            </div>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_showcase_image figure"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" add=".s_showcase_image figure, .s_showcase_image figcaption"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background_position']" position="attributes">
+                            <attribute name="data-selector" add=".s_showcase_image figure"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_options_tabs" model="ir.ui.view">
+            <field name="name">s_options_tabs</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <div data-js="tabs" data-selector=".s_tabs .tabs_container">
+                                <li data-add_tab=""><a>Add a tab</a></li>
+                                <li data-remove_tab=""><a>Remove a tab</a></li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_css_slider_options" model="ir.ui.view">
+            <field name="name">s_css_slider_options</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-js="s_css_slider_slide" data-selector=".s_css_slider">
+                                <li class="js_s_css_slider_addSlide"><a tabindex="-1" href="#"><i class="fa fa-plus-circle"/>Add a new Slide</a></li>
+                                <li class="js_s_css_slider_removeSlide"><a tabindex="-1" href="#"><i class="fa fa-trash-o"/>Remove current slide</a></li>
+                            </div>
+                            <div data-js="s_css_slider_autoplay" data-selector=".s_css_slider">
+                                <li class="dropdown-submenu">
+                                    <a tabindex="-1" href="#">Autoplay</a>
+                                    <ul class="dropdown-menu">
+                                        <li data-select_class=""><a>False</a></li>
+                                        <li data-select_class="autoplay"><a>True</a></li>
+                                    </ul>
+                                </li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="s_masonry_block_opt" model="ir.ui.view">
+            <field name="name">s_masonry_block-opt</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='colorpicker']" position="attributes">
+                            <attribute name="data-selector" separator=", " add=".s_masonry_block .block"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" separator=", " add=".s_masonry_block .block"/>
+                        </xpath>
+                        <xpath expr="//div[@data-js='background']" position="before">
+                            <div data-selector=".s_masonry_block">
+                                <li class="dropdown-submenu">
+                                    <a tabindex="-1" href="#">Ratio</a>
+                                    <ul class="dropdown-menu">
+                                        <li data-select_class=""><a>Auto</a></li>
+                                        <li data-select_class="s_ratio_2_1"><a>2:1</a></li>
+                                    </ul>
+                                </li>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

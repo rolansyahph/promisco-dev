@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_settings_dashboard (1 views) -->
+
+        <record id="web_settings_dashboard_assets" model="ir.ui.view">
+            <field name="name">Web Settings Dashboard Assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link href="/web_settings_dashboard/static/src/less/dashboard.less" rel="stylesheet" type="text/less"/>
+                            <script type="text/javascript" src="/web_settings_dashboard/static/src/js/dashboard.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

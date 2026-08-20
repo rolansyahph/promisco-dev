@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_koefisien_type_manager,ot.koefisien,model_ot_koefisien,hr.group_hr_manager,1,1,1,1
+access_koefisien_type_user,ot.koefisien,model_ot_koefisien,hr.group_hr_user,1,1,1,1

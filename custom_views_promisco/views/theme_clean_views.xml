@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: theme_clean (37 views) -->
+
+        <record id="option_bg_shade_light2" model="ir.ui.view">
+            <field name="name">option_bg_shade_light2</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_light2.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="theme_clean_palette" model="ir.ui.view">
+            <field name="name">Theme Clean Palette</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web_editor.colorpicker"/>
+            <field name="arch" type="xml">
+                <xpath expr="//colorpicker/div[last()]" position="after">
+                            <div class="o_colorpicker_section" data-name="clean_palette" data-icon-class="fa fa-star">
+                
+                                <button data-color="turquoise-light">turquoise-light</button>
+                                <button data-color="green-light">green-light</button>
+                                <button data-color="blue-light">blue-light</button>
+                                <button data-color="purple-light">purple-light</button>
+                                <button data-color="pink-light">pink-light</button>
+                                <button data-color="red-light">red-light</button>
+                                <button data-color="brown-light">brown-light</button>
+                                <button data-color="orange-light">orange-light</button>
+                                <button data-color="yellow-light">yellow-light</button>
+                                <button data-color="turquoise">turquoise</button>
+                                <button data-color="green">green</button>
+                                <button data-color="blue">blue</button>
+                                <button data-color="purple">purple</button>
+                                <button data-color="pink">pink</button>
+                                <button data-color="red">red</button>
+                                <button data-color="brown">brown</button>
+                                <button data-color="orange">orange</button>
+                                <button data-color="yellow">yellow</button>
+                
+                                <button data-color="turquoise-dark">turquoise-dark</button>
+                                <button data-color="green-dark">green-dark</button>
+                                <button data-color="blue-dark">blue-dark</button>
+                                <button data-color="purple-dark">purple-dark</button>
+                                <button data-color="pink-dark">pink-dark</button>
+                                <button data-color="red-dark">red-dark</button>
+                                <button data-color="brown-dark">brown-dark</button>
+                                <button data-color="orange-dark">orange-dark</button>
+                                <button data-color="yellow-dark">yellow-dark</button>
+                
+                                <button data-color="clouds">clouds</button>
+                                <button data-color="silver">silver</button>
+                                <button data-color="concrete">concrete</button>
+                                <button data-color="stone">stone</button>
+                                <button data-color="asphalt">asphalt</button>
+                                <button data-color="midnight">midnight</button>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="snippet_selection" model="ir.ui.view">
+            <field name="name">snippet_selection</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippets"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='snippet_structure']/div[contains(@class, 'o_panel_body')]/t[@t-snippet='website.s_cover']" position="after">
+                            <t t-snippet="theme_common.s_color_blocks_2" t-thumbnail="/theme_common/static/src/img/snippets/s_color_block.png"/>
+                            <t t-snippet="theme_common.s_color_blocks_4" t-thumbnail="/theme_common/static/src/img/snippets/s_color_block.png"/>
+                            <t t-snippet="theme_common.s_column" t-thumbnail="/theme_common/static/src/img/snippets/s_column.png"/>
+                            <t t-snippet="theme_common.s_two_columns" t-thumbnail="/theme_common/static/src/img/snippets/s_two_columns.png"/>
+                            <t t-snippet="theme_common.s_three_columns_circle" t-thumbnail="/theme_common/static/src/img/snippets/s_three_columns_circle.png"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@id='snippet_content']/div[contains(@class, 'o_panel_body')]/t" position="before">
+                            <t t-snippet="theme_common.s_text_highlight" t-thumbnail="/theme_common/static/src/img/snippets/s_color_block.png"/>
+                            <t t-snippet="theme_common.s_separator_color" t-thumbnail="/theme_common/static/src/img/snippets/s_separator.png"/>
+                            <t t-snippet="theme_common.s_separator_shade" t-thumbnail="/theme_common/static/src/img/snippets/s_separator.png"/>
+                            <t t-snippet="theme_common.s_icon_box" t-thumbnail="/theme_common/static/src/img/snippets/s_icon_box.png"/>
+                            <t t-snippet="theme_common.s_icon_box_circle" t-thumbnail="/theme_common/static/src/img/snippets/s_icon_box_circle.png"/>
+                            <t t-snippet="theme_common.s_icon_box_square" t-thumbnail="/theme_common/static/src/img/snippets/s_icon_box_square.png"/>
+                            <t t-snippet="theme_common.s_progress_bar" t-thumbnail="/theme_common/static/src/img/snippets/s_progress_bar.png"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@id='snippet_feature']/div[contains(@class, 'o_panel_body')]/t" position="before">
+                            <t t-snippet="theme_common.s_lead_bar" t-thumbnail="/theme_common/static/src/img/snippets/s_lead_bar.png"/>
+                            <t t-snippet="theme_common.s_team_profiles" t-thumbnail="/theme_common/static/src/img/snippets/s_profile.png"/>
+                            <t t-snippet="theme_common.s_profile" t-thumbnail="/theme_common/static/src/img/snippets/s_profile.png"/>
+                            <t t-snippet="theme_common.s_timeline" t-thumbnail="/theme_common/static/src/img/snippets/s_timeline.png"/>
+                            <t t-snippet="theme_common.s_timeline_compact" t-thumbnail="/theme_common/static/src/img/snippets/s_timeline.png"/>
+                            <t t-snippet="theme_common.s_event_list" t-thumbnail="/theme_common/static/src/img/snippets/s_event_list.png"/>
+                            <t t-snippet="theme_common.s_discount" t-thumbnail="/theme_common/static/src/img/snippets/s_comparison.png"/>
+                            <t t-snippet="theme_common.s_pricing" t-thumbnail="/theme_common/static/src/img/snippets/s_comparison.png"/>
+                            <t t-snippet="theme_common.s_process_steps_2" t-thumbnail="/theme_common/static/src/img/snippets/s_process_step.png"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@id='snippet_effect']/div[contains(@class, 'o_panel_body')]/t" position="before">
+                            <t t-snippet="theme_common.s_big_image" t-thumbnail="/theme_common/static/src/img/snippets/s_big_image.png"/>
+                            <t t-snippet="theme_common.s_big_image_parallax" t-thumbnail="/theme_common/static/src/img/snippets/s_big_image.png"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="option_font_librebaskervilleopensans" model="ir.ui.view">
+            <field name="name">option_font_LibreBaskervilleOpenSans</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_LibreBaskervilleOpenSans.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_vollkornraleway" model="ir.ui.view">
+            <field name="name">option_font_VollkornRaleway</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_VollkornRaleway.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_quattrocentoptsans" model="ir.ui.view">
+            <field name="name">option_font_QuattrocentoPtSans</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_QuattrocentoPtSans.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_josefinabeloxygen" model="ir.ui.view">
+            <field name="name">option_font_JosefinAbelOxygen</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_JosefinAbelOxygen.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_color_preset_6" model="ir.ui.view">
+            <field name="name">option_color_preset_6</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/color_preset_6.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_dark3" model="ir.ui.view">
+            <field name="name">option_bg_shade_dark3</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_dark3.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_dosisopensans" model="ir.ui.view">
+            <field name="name">option_font_DosisOpenSans</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_DosisOpenSans.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_latolightmuli" model="ir.ui.view">
+            <field name="name">option_font_LatoLightMuli</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_LatoLightMuli.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_color_preset_5" model="ir.ui.view">
+            <field name="name">option_color_preset_5</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/color_preset_5.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_bitterdroidserif" model="ir.ui.view">
+            <field name="name">option_font_BitterDroidSerif</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_BitterDroidSerif.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_color_preset_3" model="ir.ui.view">
+            <field name="name">option_color_preset_3</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/color_preset_3.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_light3" model="ir.ui.view">
+            <field name="name">option_bg_shade_light3</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_light3.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_oswaldmuli" model="ir.ui.view">
+            <field name="name">option_font_OswaldMuli</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_OswaldMuli.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_ubuntuptsans" model="ir.ui.view">
+            <field name="name">option_font_UbuntuPtSans</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_UbuntuPtSans.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_color_preset_1" model="ir.ui.view">
+            <field name="name">option_color_preset_1</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/color_preset_1.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_light1" model="ir.ui.view">
+            <field name="name">option_bg_shade_light1</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_light1.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_montserrataltimprima" model="ir.ui.view">
+            <field name="name">option_font_MontserratAltImprima</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_MontserratAltImprima.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_layout_boxed" model="ir.ui.view">
+            <field name="name">option_layout_boxed</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/layout_boxed.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_warm1" model="ir.ui.view">
+            <field name="name">option_bg_shade_warm1</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_warm1.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_warm3" model="ir.ui.view">
+            <field name="name">option_bg_shade_warm3</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_warm3.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_quattrocentobitter" model="ir.ui.view">
+            <field name="name">option_font_QuattrocentoBitter</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_QuattrocentoBitter.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_color_preset_4" model="ir.ui.view">
+            <field name="name">option_color_preset_4</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/color_preset_4.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_cold2" model="ir.ui.view">
+            <field name="name">option_bg_shade_cold2</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_cold2.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_dark1" model="ir.ui.view">
+            <field name="name">option_bg_shade_dark1</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_dark1.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_cold1" model="ir.ui.view">
+            <field name="name">option_bg_shade_cold1</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_cold1.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_warm2" model="ir.ui.view">
+            <field name="name">option_bg_shade_warm2</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_warm2.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_font_vollkornalice" model="ir.ui.view">
+            <field name="name">option_font_VollkornAlice</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/font_VollkornAlice.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_cold3" model="ir.ui.view">
+            <field name="name">option_bg_shade_cold3</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_cold3.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="theme_clean_modal" model="ir.ui.view">
+            <field name="name">theme_clean modal</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.theme_customize"/>
+            <field name="arch" type="xml">
+                <xpath expr="div" position="replace">
+                            <div id="theme_customize_modal" class="modal fade bs-example-modal-sm" data-theme="theme_clean">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="loading_backdrop"/>
+                                        <div class="modal-header">
+                                            <button type="button" class="close">×</button>
+                                            <h4 class="modal-title" id="mySmallModalLabel">Customize your theme</h4>
+                                        </div>
+                                        <div class="modal-body panel-group clean-panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                                            <div class="panel panel-default clean-panel">
+                                                <div class="panel-heading clean-panel-heading" role="tab" id="headingOne">
+                                                    <h4 class="panel-title clean-panel-title">
+                                                        <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                            CLEAN PRESETS
+                                                        </a>
+                                                    </h4>
+                                                </div>
+                                                <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+                                                    <div class="panel-body clean-panel-body">
+                                                        <h5>Predefined Backgound, Colors and Fonts</h5>
+                                                        <table name="preset">
+                                                            <tr>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/preset_1.gif" alt="Preset 1" class="clean-preset-combi-img"/>
+                                                                        <h6 class="text-center clean-preset-combi">PRESET 1</h6>
+                                                                        <input id="presetvar-1" name="presetvar" type="radio" data-enable="bgvar-1,colorvar-1,fontvar-1"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/preset_2.gif" alt="Preset 2" class="clean-preset-combi-img"/>
+                                                                        <h6 class="text-center clean-preset-combi">PRESET 2</h6>
+                                                                        <input id="presetvar-2" name="presetvar" type="radio" data-enable="bgvar-2,colorvar-2,fontvar-6"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/preset_3.gif" alt="Preset 3" class="clean-preset-combi-img"/>
+                                                                        <h6 class="text-center clean-preset-combi">PRESET 3</h6>
+                                                                        <input id="presetvar-3" name="presetvar" type="radio" data-enable="bgvar-8,colorvar-4,fontvar-3"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/preset_4.gif" alt="Preset 4" class="clean-preset-combi-img"/>
+                                                                        <h6 class="text-center clean-preset-combi">PRESET 4</h6>
+                                                                        <input id="presetvar-4" name="presetvar" type="radio" data-enable="bgvar-5,colorvar-3,fontvar-2"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/preset_5.gif" alt="Preset 5" class="clean-preset-combi-img"/>
+                                                                        <h6 class="text-center clean-preset-combi">PRESET 5</h6>
+                                                                        <input id="presetvar-5" name="presetvar" type="radio" data-enable="bgvar-10,colorvar-5,fontvar-12"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/preset_6.gif" alt="Preset 6" class="clean-preset-combi-img"/>
+                                                                        <h6 class="text-center clean-preset-combi">PRESET 6</h6>
+                                                                        <input id="presetvar-6" name="presetvar" type="radio" data-enable="bgvar-12,colorvar-6,fontvar-9"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                
+                                            <div class="panel panel-default clean-panel">
+                                                <div class="panel-heading clean-panel-heading" role="tab" id="headingTwo">
+                                                    <h4 class="panel-title clean-panel-title">
+                                                        <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                            ADVANCED
+                                                        </a>
+                                                    </h4>
+                                                </div>
+                
+                                                <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                                                    <div class="panel-body">
+                                                        <h5>Change the layout</h5>
+                                                        <table name="layout">
+                                                            <tr>
+                                                                <td class=" text-center">
+                                                                    <label class="clean-layout-combi center-block">
+                                                                        <h6 class="text-center">WIDE VIEW</h6>
+                                                                        <input name="layoutvar" type="radio" data-xmlid=""/>
+                                                                    </label>
+                                                                </td>
+                                                                <td class=" text-center">
+                                                                    <label class="clean-layout-combi center-block">
+                                                                        <h6 class="text-center">BOXED VIEW</h6>
+                                                                        <input name="layoutvar" type="radio" data-xmlid="theme_clean.option_layout_boxed"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                
+                                                        <h5>Select a background</h5>
+                                                        <table name="background-shades">
+                                                            <tr>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_light1.gif" alt="LIGHT" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-1" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_light1"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_light2.gif" alt="LIGHT" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-2" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_light2"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_light3.gif" alt="LIGHT" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-3" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_light3"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_cold1.gif" alt="COLD" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-4" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_cold1"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_cold2.gif" alt="COLD" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-5" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_cold2"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_cold3.gif" alt="COLD" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-6" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_cold3"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_warm1.gif" alt="WARM" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-7" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_warm1"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_warm2.gif" alt="WARM" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-8" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_warm2"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_warm3.gif" alt="WARM" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-9" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_warm3"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_dark1.gif" alt="DARK" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-10" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_dark1"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_dark2.gif" alt="DARK" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-11" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_dark2"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-bg-layout-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/bg_shade_dark3.gif" alt="DARK" class="clean-bg-layout-combi-img"/>
+                                                                        <input id="bgvar-12" name="bgcolorvar" type="radio" data-xmlid="theme_clean.option_bg_shade_dark3"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                
+                                                        <h5>Choose the main color</h5>
+                                                        <table name="color">
+                                                            <tr>
+                                                                <td>
+                                                                    <label class="clean-color-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/variant-cobalt.gif" alt="Cobalt" class="clean-color-layout-combi"/>
+                                                                        <input id="colorvar-1" name="colorvar" type="radio" data-xmlid="theme_clean.option_color_preset_1"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-color-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/variant-amethyst.gif" alt="Amethyst" class="clean-color-layout-combi"/>
+                                                                        <input id="colorvar-2" name="colorvar" type="radio" data-xmlid="theme_clean.option_color_preset_2"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-color-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/variant-ruby.gif" alt="Blue" class="clean-color-layout-combi"/>
+                                                                        <input id="colorvar-3" name="colorvar" type="radio" data-xmlid="theme_clean.option_color_preset_3"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-color-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/variant-gold.gif" alt="Gold" class="clean-color-layout-combi"/>
+                                                                        <input id="colorvar-4" name="colorvar" type="radio" data-xmlid="theme_clean.option_color_preset_4"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-color-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/variant-emerald.gif" alt="Emerald" class="clean-color-layout-combi"/>
+                                                                        <input id="colorvar-5" name="colorvar" type="radio" data-xmlid="theme_clean.option_color_preset_5"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class="clean-color-combi">
+                                                                        <img src="/theme_clean/static/src/img/customize/variant-stone.gif" alt="Stone" class="clean-color-layout-combi"/>
+                                                                        <input id="colorvar-6" name="colorvar" type="radio" data-xmlid="theme_clean.option_color_preset_6"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                
+                                                        <h5>Select a FONT combination</h5>
+                                                        <table name="font">
+                                                            <tr>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Ubuntu-Regular'; font-size:14px">Ubuntu</span>
+                                                                        <span style="font-family:'PT_Sans-Web-Regular'; font-size:14px">/ PT Sans</span>
+                                                                        <input id="fontvar-1" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_UbuntuPtSans"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Lato-Light'; font-size:14px">Lato Light</span>
+                                                                        <span style="font-family:'Muli-Regular'; font-size:14px">/ Muli</span>
+                                                                        <input id="fontvar-2" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_LatoLightMuli"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Oswald-Regular'; font-size:14px">Oswald</span>
+                                                                        <span style="font-family:'Muli-Regular'; font-size:14px">/ Muli</span>
+                                                                        <input id="fontvar-3" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_OswaldMuli"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Bitter-Regular'; font-size:14px">Bitter</span>
+                                                                        <span style="font-family:'DroidSerif'; font-size:14px">/ Droid Serif</span>
+                                                                        <input id="fontvar-4" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_BitterDroidSerif"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Quattrocento-Regular'; font-size:14px">Quattrocento</span>
+                                                                        <span style="font-family:'Bitter-Regular'; font-size:14px">/ Bitter</span>
+                                                                        <input id="fontvar-5" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_QuattrocentoBitter"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Vollkorn-Regular'; font-size:14px">Vollkorn</span>
+                                                                        <span style="font-family:'Alice-Regular'; font-size:14px">/ Alice</span>
+                                                                        <input id="fontvar-6" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_VollkornAlice"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Quattrocento-Regular'; font-size:14px">Quattrocento</span>
+                                                                        <span style="font-family:'PT_Sans-Web-Regular'; font-size:14px">/ PT Sans</span>
+                                                                        <input id="fontvar-7" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_QuattrocentoPtSans"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Vollkorn-Regular'; font-size:14px">Vollkorn</span>
+                                                                        <span style="font-family:'Raleway-Regular'; font-size:14px">/ Raleway</span>
+                                                                        <input id="fontvar-8" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_VollkornRaleway"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'LibreBaskerville-Regular'; font-size:12px">LibreBaskerville</span>
+                                                                        <span style="font-family:'OpenSans-Regular'; font-size:13px">/ Open Sans</span>
+                                                                        <input id="fontvar-9" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_LibreBaskervilleOpenSans"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'Dosis-Regular'; font-size:14px">Dosis</span>
+                                                                        <span style="font-family:'OpenSans-Regular'; font-size:14px">/ OpenSans</span>
+                                                                        <input id="fontvar-10" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_DosisOpenSans"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'MontserratAlternates-Regular'; font-size:14px">Montserrat Alt</span>
+                                                                        <span style="font-family:'Imprima-Regular'; font-size:14px">/ Imprima</span>
+                                                                        <input id="fontvar-11" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_MontserratAltImprima"/>
+                                                                    </label>
+                                                                </td>
+                                                                <td>
+                                                                    <label class=" clean-fonts-combi">
+                                                                        <span style="font-family:'JosefinSans-Regular'; font-size:14px">Josefin Sans</span>
+                                                                        <span style="font-family:'Abel-Regular'; font-size:14px">/ Abel</span>
+                                                                        <input id="fontvar-12" name="fontvar" type="radio" data-xmlid="theme_clean.option_font_JosefinAbelOxygen"/>
+                                                                    </label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="editor_assets" model="ir.ui.view">
+            <field name="name">Editor assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_editor"/>
+            <field name="arch" type="xml">
+                <xpath expr="//link[last()]" position="after">
+                            <link href="/theme_clean/static/src/less/variables.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_clean/static/src/less/customize_modal.less" rel="stylesheet" type="text/less"/>
+                        </xpath>
+                        <xpath expr="//script[last()]" position="after">
+                            <script type="text/javascript" src="/theme_common/static/src/js/s_progress_bar.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="theme_clean_less" model="ir.ui.view">
+            <field name="name">theme_clean less</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="//link[last()]" position="after">
+                            <link href="/theme_clean/static/src/less/variables.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_clean/static/src/less/colors.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_clean/static/src/less/theme.less" rel="stylesheet" type="text/less"/>
+                
+                            <link href="/theme_common/static/src/less/s_discount.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_event_list.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_profile.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_icon_box.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_icon_box_circle.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_icon_box_square.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_pricing.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_process_steps_2.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_timeline.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_lead_bar.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_logo_bar.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_color_blocks_2.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_color_blocks_4.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_big_image.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_big_image_parallax.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_team_profiles.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_slide_banner.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_separator_shade.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_separator_color.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_text_highlight.less" rel="stylesheet" type="text/less"/>
+                            <link href="/theme_common/static/src/less/s_two_columns.less" rel="stylesheet" type="text/less"/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="option_bg_shade_dark2" model="ir.ui.view">
+            <field name="name">option_bg_shade_dark2</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/bg_shade_dark2.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="option_color_preset_2" model="ir.ui.view">
+            <field name="name">option_color_preset_2</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="theme_clean.less"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside"><link href="/theme_clean/static/src/less/options/color_preset_2.less" rel="stylesheet" type="text/less"/></xpath>
+            </field>
+        </record>
+
+        <record id="clean_snippet_options" model="ir.ui.view">
+            <field name="name">clean_snippet_options</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.snippet_options"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@data-js='background']//ul" position="replace">
+                            <ul class="dropdown-menu">
+                                <li data-select_class=""><a href="#">None</a></li>
+                                <li class="divider"/>
+                                <li data-choose_image="choose_image"><a href="#"><b>Set Custom Image...</b></a></li>
+                                <li class="divider"/>
+                                <li class="col-2" data-select_class="bg-blur-01"><a><img src="/theme_clean/static/src/img/backgrounds/bg_blur_thumb_01.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-blur-06"><a><img src="/theme_clean/static/src/img/backgrounds/bg_blur_thumb_06.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-blur-05"><a><img src="/theme_clean/static/src/img/backgrounds/bg_blur_thumb_05.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-blur-02"><a><img src="/theme_clean/static/src/img/backgrounds/bg_blur_thumb_02.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-blur-03"><a><img src="/theme_clean/static/src/img/backgrounds/bg_blur_thumb_03.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-blur-04"><a><img src="/theme_clean/static/src/img/backgrounds/bg_blur_thumb_04.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-img-01"><a><img src="/theme_clean/static/src/img/backgrounds/bg_img_thumb_01.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-img-02"><a><img src="/theme_clean/static/src/img/backgrounds/bg_img_thumb_02.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-img-03"><a><img src="/theme_clean/static/src/img/backgrounds/bg_img_thumb_03.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-img-04"><a><img src="/theme_clean/static/src/img/backgrounds/bg_img_thumb_04.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-img-05"><a><img src="/theme_clean/static/src/img/backgrounds/bg_img_thumb_05.jpg" class="bg_option_menu_img center-block"/></a></li>
+                                <li class="col-2" data-select_class="bg-img-06"><a><img src="/theme_clean/static/src/img/backgrounds/bg_img_thumb_06.jpg" class="bg_option_menu_img center-block"/></a></li>
+                            </ul>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background']" position="attributes">
+                            <attribute name="data-selector" add=".s_big_image"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='background']" position="after">
+                            <div data-js="margin-x" data-selector=".row.simple-stepwizard-row &gt; .simple-stepwizard-step" data-drop-in=".row.simple-stepwizard-row"/>
+                
+                            <div data-js="gradientpicker" data-selector="section, .parallax, .s_color_blocks_2 [class*='col-md-'], .s_color_blocks_4 [class*='col-md-'], .s_big_image, .s_big_image_parallax, .s_team_profile_box">
+                                <li class="dropdown-submenu">
+                                    <a tabindex="-1" href="#"><i class="fa fa-barcode"/>Gradients</a>
+                                    <ul class="dropdown-menu">
+                                        <li data-select_class=""><a>None</a></li>
+                                        <li class="divider"/>
+                                        <li class="col-2" data-select_class="bg_gradient_primary_up"><a><div class="bg_option_menu_gradient bg_gradient_primary_up center-block"/></a></li>
+                                        <li class="col-2" data-select_class="bg_gradient_primary_down"><a><div class="bg_option_menu_gradient bg_gradient_primary_down center-block"/></a></li>
+                                        <li class="col-2" data-select_class="bg_gradient_white_up"><a><div class="bg_option_menu_gradient bg_gradient_white_up_thumb center-block"/></a></li>
+                                        <li class="col-2" data-select_class="bg_gradient_white_down"><a><div class="bg_option_menu_gradient bg_gradient_white_down_thumb center-block"/></a></li>
+                                        <li class="col-2" data-select_class="bg_gradient_black_up"><a><div class="bg_option_menu_gradient bg_gradient_black_up center-block"/></a></li>
+                                        <li class="col-2" data-select_class="bg_gradient_black_down"><a><div class="bg_option_menu_gradient bg_gradient_black_down center-block"/></a></li>
+                                    </ul>
+                                </li>
+                            </div>
+                
+                            <div data-selector=".s_separator_color" data-drop-near="section, p, h1, h2, h3, blockquote, .well, .panel, .oe_share, .progress"/>
+                            <div data-selector=".s_separator_shade" data-drop-near="section, p, h1, h2, h3, blockquote, .well, .panel, .oe_share, .progress"/>
+                            <div data-selector=".s_text_highlight" data-drop-near="section, p, h1, h2, h3, blockquote, .well, .panel, .oe_share, .progress"/>
+                        </xpath>
+                
+                        <xpath expr="//div[@data-js='margin-x']" position="after">
+                            <div data-js="margin-x" data-drop-near=".s_color_blocks_2 [class*='col-md-']" data-selector=".s_color_blocks_2 [class*='col-md-']"/>
+                            <div data-js="margin-x" data-drop-near=".s_color_blocks_4 [class*='col-md-']" data-selector=".s_color_blocks_4 [class*='col-md-']"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

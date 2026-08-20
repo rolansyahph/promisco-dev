@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+		<report id="report_pengalaman_kerja" string="Pengalaman Kerja"
+		model="hr.employee"
+		report_type="qweb-pdf"
+		file="fits_employee_dl.report_emp_pengalaman_kerja"
+		name="fits_employee_dl.report_emp_pengalaman_kerja"/>
+	
+	
+	<template id="report_emp_pengalaman_kerja_document">
+		<t t-call="report.external_layout">
+			<t t-set="doc" t-value="doc.with_context()"/>
+			<div class="page">
+				<div class="oe_structure"/>
+				<br/> <br/>
+				<u><h3 class="text-center">
+                       PENGALAMAN KERJA
+                    </h3></u>
+                    <br/>
+				<h2>
+				     <span t-field="doc.name"/>
+				</h2>
+					<br/>
+
+					<div class="row" t-foreach="doc.project_ids" t-as="l">
+						<div style="padding-left:20px;">
+							<div  class="col-xs-3">
+					           <div class="row">Project Name</div>
+					           <div class="row">Start</div>
+					           <div class="row">Finish</div>
+					           <div class="row">Deskripsi Project</div>
+					           <div class="row">Role Capability</div>
+					           <div class="row">&#160;</div>
+				            </div>
+				            <div class="col-xs-9">
+					           <div class="row">:&#160;<span t-field="l.name"/></div>
+					           <div class="row">:&#160;<span t-field="l.date_start"/></div>
+					           <div class="row">:&#160;<span t-field="l.date"/></div>
+					           <div class="row">:&#160;<span t-field="l.description"/></div>
+				               <div class="row">:
+				               	 <t t-foreach="request.env['project.task'].search([('user_id', '=', doc.user_id.id),
+				               	  	('project_id', '=', l.id)])" t-as="t"> 
+				               	  	<span t-field="t.capability_id.name"/><br/>&#160;
+					              </t>
+					           </div>
+				               <div class="row">&#160;</div>      
+					         </div>
+						</div>					
+				    </div>
+			</div>
+		   </t>		
+	</template>
+	
+	<template id="report_emp_pengalaman_kerja">
+		<t t-call="report.html_container">
+			<t t-foreach="docs" t-as="doc">
+				<t t-call="fits_employee_dl.report_emp_pengalaman_kerja_document"/>
+			</t>
+		</t>
+	</template>			
+</odoo>

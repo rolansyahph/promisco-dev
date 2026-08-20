@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: account_bank_statement_import (1 views) -->
+
+        <record id="account_journal_dashboard_kanban_inherit" model="ir.ui.view">
+            <field name="name">account.journal.dashboard.kanban.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name=&quot;bank_journal_default_cta&quot;]" position="inside">
+                                <br t-if="dashboard.number_to_reconcile == 0"/><button t-if="dashboard.number_to_reconcile == 0" type="object" name="import_statement" class="btn btn-primary btn-sm">Import Statement</button>
+                                <a t-if="dashboard.number_to_reconcile &gt; 0" type="object" name="import_statement" class="oe_inline">Import Statement</a>
+                            </xpath>
+                            <xpath expr="//div[@name=&quot;bank_journal_cta&quot;]" position="inside">
+                                <button t-if="dashboard.bank_statements_source == 'file_import' &amp;&amp; dashboard.number_to_reconcile == 0" type="object" name="import_statement" class="btn btn-primary btn-sm">Import Statement</button>
+                                <a t-if="dashboard.bank_statements_source == 'file_import' &amp;&amp; dashboard.number_to_reconcile &gt; 0" type="object" name="import_statement" class="oe_inline">Import Statement</a>
+                            </xpath>
+                            <xpath expr="//div[@name=&quot;bank_cash_commands&quot;]" position="after">
+                                <t t-if="journal_type == 'bank'">
+                                    <a type="object" name="import_statement">Import Statement</a>
+                                </t>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

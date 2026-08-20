@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: max_web_draggable_dialog (1 views) -->
+
+        <record id="max_web_draggable_dialog_assets" model="ir.ui.view">
+            <field name="name">max_web_draggable_dialog assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <script type="text/javascript" src="/max_web_draggable_dialog/static/src/js/max_web_draggable_dialog.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

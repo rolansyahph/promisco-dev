@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: sale_stock (10 views) -->
+
+        <record id="account_invoice_form_sale_stock" model="ir.ui.view">
+            <field name="name">account.invoice.form.sale.stock</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='other_info']//field[@name='origin']" position="after">
+                                <field name="incoterms_id" widget="selection" groups="sale.group_display_incoterm"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_order_form_sale_stock" model="ir.ui.view">
+            <field name="name">sale.order.form.sale.stock</field>
+            <field name="type">form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_view_invoice']" position="before">
+                                    <field name="picking_ids" invisible="1"/>
+                                    <button type="object" name="action_view_delivery" class="oe_stat_button" icon="fa-truck" attrs="{'invisible': [('delivery_count', '=', 0)]}" groups="base.group_user">
+                                        <field name="delivery_count" widget="statinfo" string="Delivery"/>
+                                    </button>
+                                </xpath>
+                                <xpath expr="//group[@name='sales_person']" position="before">
+                                    <group string="Shipping Information" name="sale_shipping">
+                                        <field name="warehouse_id" options="{'no_create': True}" groups="stock.group_stock_multi_locations"/>
+                                        <field name="incoterm" widget="selection" groups="base.group_user"/>
+                                        <field name="picking_policy" required="True"/>
+                                    </group>
+                                </xpath>
+                                <xpath expr="//page/field[@name='order_line']/form/group/group/field[@name='tax_id']" position="before">
+                                    <field name="product_tmpl_id" invisible="1"/>
+                                    <field name="product_packaging" context="{'default_product_tmpl_id': product_tmpl_id, 'partner_id':parent.partner_id, 'quantity':product_uom_qty, 'pricelist':parent.pricelist_id, 'uom':product_uom, 'company_id': parent.company_id}" domain="[('product_tmpl_id','=',product_tmpl_id)]" groups="product.group_stock_packaging"/>
+                                </xpath>
+                                <xpath expr="//field[@name='order_line']/form/group/group/field[@name='price_unit']" position="before">
+                                    <field name="route_id" groups="sale_stock.group_route_so_lines"/>
+                                </xpath>
+                                <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="before">
+                                    <field name="route_id" groups="sale_stock.group_route_so_lines"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="stock_location_route_form" model="ir.ui.view">
+            <field name="name">stock.location.route.form</field>
+            <field name="type">form</field>
+            <field name="model">stock.location.route</field>
+            <field name="inherit_id" ref="stock.stock_location_route_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='warehouse_ids']" position="after">
+                                    <br/><field name="sale_selectable" string="Sale Order Lines"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="stock_return_picking_sale_stock_form" model="ir.ui.view">
+            <field name="name">stock.return.picking.sale.stock.form</field>
+            <field name="type">form</field>
+            <field name="model">stock.return.picking</field>
+            <field name="inherit_id" ref="stock.view_stock_return_picking_form"/>
+            <field name="arch" type="xml">
+                <field name="quantity" position="after">
+                                    <field name="to_refund_so"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="sale_settings" model="ir.ui.view">
+            <field name="name">sale settings</field>
+            <field name="type">form</field>
+            <field name="model">sale.config.settings</field>
+            <field name="inherit_id" ref="sale.view_sales_config"/>
+            <field name="arch" type="xml">
+                <group name="customers" position="inside">
+                                <field name="security_lead"/>
+                            </group>
+                            <xpath expr="//div[@id='main']" position="inside">
+                                <group string="Shipping">
+                                    <field name="module_delivery" widget="radio"/>
+                                    <field name="default_picking_policy" widget="radio"/>
+                                </group>
+                            </xpath>
+                            <xpath expr="//group[@id='sale']" position="inside">
+                                <field name="group_route_so_lines" widget="radio"/>
+                                <field name="group_mrp_properties" widget="radio" groups="base.group_no_one"/>
+                            </xpath>
+                            <field name="group_sale_delivery_address" position="after">
+                                <field name="group_display_incoterm" widget="radio"/>
+                            </field>
+                            <group name="quotations_sales" position="inside">
+                                <label for="module_sale_order_dates"/>
+                                <div>
+                                    <field name="module_sale_order_dates" class="oe_inline" widget="radio"/>
+                                </div>
+                            </group>
+            </field>
+        </record>
+
+        <record id="report_saleorder_document_inherit_sale_stock" model="ir.ui.view">
+            <field name="name">report_saleorder_document_inherit_sale_stock</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="sale.report_saleorder_document"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='payment_term']" position="after">
+                        	<div class="col-xs-3" t-if="doc.incoterm" groups="sale.group_display_incoterm">
+                          		<strong>Incoterms:</strong>
+                          		<p t-field="doc.incoterm.code"/>
+                        	</div>
+                      	</xpath>
+            </field>
+        </record>
+
+        <record id="report_delivery_document_inherit_sale_stock" model="ir.ui.view">
+            <field name="name">report_delivery_document_inherit_sale_stock</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="stock.report_delivery_document"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='customer_address']" position="after">
+                            <div class="row" t-if="o.sale_id.client_order_ref">
+                                <div class="col-xs-4 pull-right">
+                                    <strong>Customer Reference:</strong>
+                                    <p t-field="o.sale_id.client_order_ref"/>
+                                </div>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="assets_backend" model="ir.ui.view">
+            <field name="name">assets_backend</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="//script[last()]" position="after">
+                                <script type="text/javascript" src="/sale_stock/static/src/js/tour.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="report_invoice_document_inherit_sale_stock" model="ir.ui.view">
+            <field name="name">report_invoice_document_inherit_sale_stock</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="account.report_invoice_document"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='reference']" position="after">
+                            <div class="col-xs-2" t-if="o.incoterms_id" groups="sale.group_display_incoterm">
+                                <strong>Incoterms:</strong>
+                                <p t-field="o.incoterms_id.code"/>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="sale_order_line_tree_sale_stock_location" model="ir.ui.view">
+            <field name="name">sale.order.line.tree.sale.stock.location</field>
+            <field name="type">tree</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="sale.view_order_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='price_subtotal']" position="before">
+                                    <field name="route_id" groups="sale_stock.group_route_so_lines"/>
+                                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

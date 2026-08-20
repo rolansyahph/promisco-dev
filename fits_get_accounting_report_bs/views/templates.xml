@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Assets -->
+        <template id="fits_bs_assets_backend" name="fits_get_accounting_report_bs assets" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" href="/fits_get_accounting_report_bs/static/src/css/fits_balance_sheet.css"/>
+                <script type="text/javascript" src="/fits_get_accounting_report_bs/static/src/js/fits_balance_sheet.js"></script>
+            </xpath>
+        </template>
+
+        <!-- Report for XLSX -->
+        <report
+            id="action_fits_balance_sheet_xlsx"
+            model="fits.balance.sheet"
+            string="Balance Sheet"
+            report_type="xlsx"
+            name="fits_get_accounting_report_bs.balance_sheet_xlsx"
+            file="fits_get_accounting_report_bs.balance_sheet_xlsx"
+            attachment_use="False"
+        />
+    </data>
+</odoo>

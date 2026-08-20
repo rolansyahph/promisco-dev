@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+	<record id = "idea_config_form" model = "ir.ui.view">
+		<field name = "name">Settings</field>
+		<field name = "model">idea.config</field>
+		<field name = "arch" type = "xml">
+			<form string = "Settings" class="oe_form_configuration">
+				<header>
+					<button name = "apply" type = "object" string = "Apply" class="oe_highlight" context = "{'key1':default_active}"/>
+		       </header>
+				<group string  = "Allow to Create Idea Junction">
+		              <label for="default_active" string="Allow Access"/>
+		              <div>
+		                  <div>
+		                      <field name="default_active" class="oe_inline"/>
+		                      <label for="default_active"/>
+		                  </div>
+		              </div>
+  		              <label for="email_notification" string="Notification Emails"/>
+                        <div class="oe_button_box" name="button_box" style="float:left; text-align:left;">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-check">
+                                <field name="email_notification" widget="boolean_button" options="{&quot;terminology&quot;: &quot;active&quot;}"/>
+                            </button>
+                        </div>
+		          </group>
+		    </form>
+		</field>
+	</record>
+	
+	<record id = "action_idea_config" model = "ir.actions.act_window">
+			<field name = "name">Allow Creation</field>
+			<field name = "res_model">idea.config</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name = "view_mode">form</field>
+			<field name="target">inline</field>
+	</record>	
+	
+	<menuitem name="Settings" parent="hr_idea_junction_menu" id="idea_config_menu" sequence="1" groups="hr.group_hr_manager"/>
+    <menuitem parent = "idea_config_menu" action = "action_idea_config" id="menu_activate_idea_junc" groups="hr.group_hr_manager"/>	
+    
+</data>
+</odoo>

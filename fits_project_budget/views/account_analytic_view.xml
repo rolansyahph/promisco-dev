@@ -1,0 +1,85 @@
+<openerp>
+  <data>
+    <record id="view_budget_inherit_form" model="ir.ui.view">
+            <field name="name">bundget.inherit.form</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="account_activity_based_costing.view_account_analytic_account_form"/>
+            <field name="arch" type="xml">
+               <field name="expected_costs" position="after">
+                    <field name="expected_internal_manpower"/>
+                    <field name="expected_external_manpower"/>
+                    <field name="expected_external_facilities"/>
+                    <field name="expected_other"/>
+			</field>
+			<field name="realized_costs" position="after">
+                    <field name="realized_internal_manpower"/>
+                    <field name="realized_external_manpower"/>
+                    <field name="realized_external_facilities"/>
+                    <field name="realized_other_practical"/>
+			</field>
+			<field name="budget_result_cost" position="after">
+                    <field name="result_internal_manpower" options="{'load_defaults':True}"/>
+                    <field name="result_external_manpower" options="{'load_defaults':True}"/>
+                    <field name="result_external_facilities" options="{'load_defaults':True}"/>
+                    <field name="result_other_practical" options="{'load_defaults':True}"/>
+			</field>
+			
+			<xpath expr="//page[2]" position='replace'>
+				 <page string="Budget Items" invisible='1'/>
+                
+            </xpath>
+			
+            </field>
+      </record>
+    
+     <record id="view_analytic_budget_inherit_form" model="ir.ui.view">
+        <field name="name">analytic.budget.form.view.inherit</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_form"></field>
+        <field name="arch" type="xml">
+        	 <div class="oe_button_box" position="inside">
+                <button class="oe_stat_button" name="budget_view" type="object" icon="fa-pencil-square-o">
+                    <field string="Project Budget" name="budget_count" widget="statinfo"/>
+                </button>
+            </div>
+           <field name="tag_ids" position="after">
+               <field name="project_categ"/>
+           </field>
+        </field>
+    </record>
+    
+    <record id="view_analytic_categ_inherit_tree" model="ir.ui.view">
+        <field name="name">analytic.categ.tree.view.inherit</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_list"></field>
+        <field name="arch" type="xml">
+             <field name="code" position="after">
+                  <field name="project_categ"/>
+             </field>
+        </field>
+    </record>
+    
+    <record id="view_analytic_line_categ_form" model="ir.ui.view">
+        <field name="name">analytic.line.categ.form.view</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_line_form"></field>
+        <field name="arch" type="xml">
+             <field name="account_id" position="after">
+                  <field name="project_categ"/>
+             </field>
+        </field>
+    </record>
+    
+     <record id="view_analytic_line_categ_inherit_tree" model="ir.ui.view">
+        <field name="name">analytic.line.categ.tree.view.inherit</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_line_tree"></field>
+        <field name="arch" type="xml">
+             <field name="account_id" position="after">
+                  <field name="project_categ"/>
+             </field>
+        </field>
+    </record>
+    
+  </data>
+</openerp>

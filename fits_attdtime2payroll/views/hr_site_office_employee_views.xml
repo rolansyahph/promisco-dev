@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_site_office_employee_tree" model="ir.ui.view">
+            <field name="name">site.office.employee.tree</field>
+            <field name="model">site.office.employee</field>
+            <field name="arch" type="xml">
+                <tree string="Site Office">
+                    <field name="employee_id"/>
+                    <field name="user_id" invisible="1"/>
+                    <field name="date"/>
+                    <field name="analytic_account_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="type_day"/>
+                    <field name="new_site_office"/>
+                    <field name="new_site_office_holiday"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_site_office_employee_form" model="ir.ui.view">
+            <field name="name">site.office.employee.form</field>
+            <field name="model">site.office.employee</field>
+            <field name="arch" type="xml">
+                <form string="Site Office">
+                    <header>
+                        <button name="action_confirm" states="draft" class="oe_highlight" string="Confirm" type="object"
+                                groups="hr_attendance.group_hr_attendance_manager"/>
+                        <button name="action_cancel" class="oe_highlight" states="confirm" string="Cancelled" type="object"
+                                groups="hr_attendance.group_hr_attendance_manager"/>
+                        <button name="action_set_to_draft" states="cancelled" type="object" string="Set To Draft"
+                                groups="hr_attendance.group_hr_attendance_manager"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirm,cancelled"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="date" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="analytic_account_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="type_day" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="start_date" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="end_date" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="new_site_office" readonly="1"/>
+                            <field name="new_site_office_holiday" readonly="1"/>
+                            <field name="description" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="timesheet_cost_value" attrs="{'readonly':[('state','!=','draft')]}" invisible="1"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                            <field name="message_follower_ids" widget="mail_followers"/>
+                            <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+<!--        <record id="view_site_office_employee_filter" model="ir.ui.view">-->
+<!--            <field name="name">site.office.employee.select</field>-->
+<!--            <field name="model">site.office.employee</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <search string="Search Site Office">-->
+<!--                    <group string="Filters..">-->
+<!--                        <field name="employee_id" />-->
+<!--                        <field name="state" />-->
+<!--                    </group>-->
+<!--                    <group expand="0" string="Group By...">-->
+<!--                        <filter string="Employees" icon="terp-personal" name="employee_id" context="{'group_by':'employee_id'}" />-->
+<!--                        <filter string="Status" name="state" icon="terp-stock_effects-object-colorize" context="{'group_by':'state'}" />-->
+<!--                        <separator orientation="vertical" />-->
+<!--                        <filter string="Start Date" icon="terp-go-month" domain="[]" context="{'group_by':'start_date'}" />-->
+<!--                    </group>-->
+<!--                </search>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="site_office_employee_view" model="ir.actions.act_window">
+            <field name="name">Site Office</field>
+            <field name="res_model">site.office.employee</field>
+            <field name="view_mode">tree,form</field>
+<!--            <field name="search_view_id" ref="view_site_office_employee_filter" />-->
+        </record>
+        <menuitem action="site_office_employee_view" id="menu_site_office_employee_view"
+                  parent="hr_attendance.menu_hr_attendance_root" sequence="19"/>
+    </data>
+</openerp>
+

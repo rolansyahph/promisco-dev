@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: calendar (1 views) -->
+
+        <record id="calendar_assets" model="ir.ui.view">
+            <field name="name">calendar assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link rel="stylesheet" href="/calendar/static/src/less/calendar.less"/>
+                            <script type="text/javascript" src="/calendar/static/src/js/base_calendar.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<odoo>
+	<data>
+
+	   <!-- tree view Log Attandance -->
+		<record id="view_log_attandance_tree" model="ir.ui.view">
+		    <field name="name">log.attandance.finger.tree</field>
+		    <field name="model">log.attandance.finger</field>
+		    <field name="arch" type="xml">
+		    	<tree string="list Log Attandance Finger" editable="top">
+					<field name="no_induk" />
+					<field name="nama_karyawan" />
+					<field name="nama_karyawan_char" />
+<!-- 					<field name="hari" /> -->
+					<field name="tgl" />
+<!-- 					<field name="workday" /> -->
+					<field name="jam_masuk" />		
+					<field name="jam_keluar" />
+		        </tree>    
+		    </field>
+		</record> 	
+		
+		<record id="action_log_attandance" model="ir.actions.act_window">
+			<field name="name">Log Attandance Fingerprint</field>
+			<field name="res_model">log.attandance.finger</field>
+			<field name="view_mode">tree</field>
+		</record>	 
+		
+		<menuitem id="add_log_attandance" 
+        	parent="hr_attendance.menu_hr_attendance_root" 
+        	sequence="18" 
+        	name="Import Attandance Finger" groups="hr_attendance.group_hr_attendance_user"/> 	 
+
+    	<menuitem id="menu_log_att"
+            name="Log Finger"  
+            action="action_log_attandance"
+            parent="add_log_attandance" 
+            sequence="2"/> 	
+            	
+		 	
+	</data>
+</odoo>

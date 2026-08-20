@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: website_form (1 views) -->
+
+        <record id="website_form_assets_frontend" model="ir.ui.view">
+            <field name="name">Website Form Assets Frontend</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="website.assets_frontend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/website_form/static/src/less/website_form.less"/>
+                                <script type="text/javascript" src="/website_form/static/src/js/website_form.js"/>
+                
+                                <!-- Bootstrap datetimepicker is currently only included in the backend -->
+                                <link rel="stylesheet" href="/web/static/lib/bootstrap-datetimepicker/css/bootstrap-datetimepicker.css"/>
+                                <script type="text/javascript" src="/web/static/lib/bootstrap-datetimepicker/src/js/bootstrap-datetimepicker.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

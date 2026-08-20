@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+"access_log_attandance_finger","access_log_attandance_finger","model_log_attandance_finger",,1,1,1,1
+"access_wizard_import_attandance","access_wizard_import_attandance","model_wizard_import_attandance",,1,1,1,1

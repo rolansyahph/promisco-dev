@@ -1,0 +1,66 @@
+<openerp>
+  <data>
+  	
+    <record id="view_hr_payslip_form_map" model="ir.ui.view">
+      <field name="name">Attandance View on Payroll</field>
+      <field name="model">hr.payslip</field>
+      <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+      <field name="arch" type="xml">
+       	<button name="refund_sheet" position="after">				
+             <button name="finish"  states="done" string="Finish" class="oe_highlight" type="object"/>            
+		</button>
+		<field name="state" position="replace">
+			     <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done,finish"/>
+		</field>
+       <xpath expr="/form/sheet/notebook/page[1]/separator[1]" position="before">
+        <group string="Attendance Input">
+	        <group> 
+	          <field name="hari_calendar"/>
+	          <field name="masuk"/>    
+	          <field name="terlambat"/>
+	          <field name="lbh_awal"/>
+	         </group>
+	         <group>
+	          <field name="alpha"/>
+	          <field name="holiday"/>
+	          <field name="leave"/>
+	       </group>
+       </group>   
+       </xpath>
+       <field name="contract_id" position="after">
+       		<field name="devisi_id"/>
+       		<field name="department_id"/>
+       </field>
+      </field>
+    </record>
+    
+     <record id="view_stucture_form_map" model="ir.ui.view">
+      <field name="name">Payslip Structure Created</field>
+      <field name="model">hr.payroll.structure</field>
+      <field name="inherit_id" ref="hr_payroll.view_hr_employee_grade_form"/>
+      <field name="arch" type="xml">
+       <field name="code" position="after">
+       		<field name="created_payslip"/>
+       </field>
+      </field>
+    </record>
+    
+    <record id="view_rule_form_map" model="ir.ui.view">
+      <field name="name">Salary Rule Show Payslip</field>
+      <field name="model">hr.salary.rule</field>
+      <field name="inherit_id" ref="hr_payroll.hr_salary_rule_form"/>
+      <field name="arch" type="xml">
+       <field name="appears_on_payslip" position="after">
+       		<field name="categ_on_payslip"/>
+       </field>
+      </field>
+    </record>
+    
+    <record  model="ir.actions.act_window" id="hr_payroll.act_hr_employee_payslip_list">
+        <field name="domain">[('state', '=', 'finish')]</field>
+    </record>  
+    
+     
+    
+  </data>
+</openerp>

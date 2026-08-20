@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_favicon (2 views) -->
+
+        <record id="res_company_form" model="ir.ui.view">
+            <field name="name">res.company form</field>
+            <field name="type">form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <notebook position="inside">
+                                <page string="Web Favicon" name="favicon" groups="base.group_system">
+                                    <group string="Favicon" name="favicon">
+                                        <field name="favicon_backend" widget="image"/>
+                                        <field name="favicon_backend_mimetype" attrs="{'required': [('favicon_backend', '!=', False)]}"/>
+                                    </group>
+                                </page>
+                            </notebook>
+            </field>
+        </record>
+
+        <record id="layout" model="ir.ui.view">
+            <field name="name">layout</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.layout"/>
+            <field name="arch" type="xml">
+                <xpath expr="//link[@rel='shortcut icon']" position="replace">
+                            <link rel="icon" href="/web_favicon/favicon"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

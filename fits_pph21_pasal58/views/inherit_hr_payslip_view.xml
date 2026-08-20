@@ -1,0 +1,60 @@
+<openerp>
+    <data>
+        <record id="view_inherit_hr_payslip_form" model="ir.ui.view">
+            <field name="name">inherit.hr.payslip.form</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="pph21_tahunan"/>
+                    <field name="pendapatan_bruto_tahunan"/>
+                    <field name="pph21_bulanan"/>
+                    <field name="pendapatan_bruto_bulanan"/>
+                    <field name="pph21_bulanan_mandiri"/>
+                    <field name="pendapatan_bruto_bulanan_mandiri"/>
+                    <field name="is_tahunan"/>
+                    <field name="tunjangan_pajak"/>
+                </field>
+                <xpath expr="//sheet/notebook/page[3]" position="after">
+                    <page string="Kalkulasi Nilai Tahunan">
+                        <group>
+                            <field name="bruto_pph_ids" nolabel="1">
+                            <tree string="Kalkulasi Nilai Tahunan" create="false">
+                                <field name="ref"/>
+                                <field name="payslip_name"/>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="bruto_bulanan" sum="Total Bruto Bulanan"/>
+                                <field name="pph21_bulanan" sum="Total Pph21 Bulanan"/>
+                                <field name="status"/>
+                            </tree>
+                            </field>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_inherit_hr_contract_form" model="ir.ui.view">
+            <field name="name">inherit.hr.contract.form</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <field name="asuransi" position="after">
+                    <field name="tunjangan_pajak"/>
+                </field>
+            </field>
+        </record>
+        <record id="view_inherit_hr_payslip_run_form" model="ir.ui.view">
+            <field name="name">inherit.hr.payslip.run.form</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>
+            <field name="arch" type="xml">
+                <field name="credit_note" position="before">
+                    <field name="is_tahunan"/>
+                </field>
+
+            </field>
+        </record>
+
+    </data>
+</openerp>

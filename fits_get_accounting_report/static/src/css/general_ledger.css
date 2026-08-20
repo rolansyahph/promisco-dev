@@ -1,0 +1,169 @@
+.fits-main-container {
+    position: relative;
+    padding: 16px;
+}
+
+.fits-filter-container {
+    margin-bottom: 16px;
+}
+
+.fits-search-view {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.fits-search-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fits-search-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.fits-btn-secondary {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.fits-data-table-div {
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+.fits-data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fits-data-table th, .fits-data-table td {
+    padding: 8px;
+    border: 1px solid #ddd;
+}
+
+.fits-data-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.fits-amt {
+    text-align: right;
+}
+
+.fits-amt-head {
+    text-align: right;
+}
+
+.fits-mline {
+    cursor: pointer;
+}
+
+.fits-mline-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+.fits-mline-data-table th, .fits-mline-data-table td {
+    padding: 6px;
+    border: 1px solid #ddd;
+}
+
+.fits-mline-data-table th {
+    background-color: #f9f9f9;
+    font-weight: bold;
+}
+
+.fits-mline-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 8px;
+    gap: 8px;
+}
+
+.fits-pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fits-pagination li {
+    margin: 0 2px;
+}
+
+.fits-pagination li a {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+}
+
+.fits-pagination li.active a {
+    background-color: #337ab7;
+    color: white;
+    border-color: #337ab7;
+}
+
+.fits-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+}
+
+.fits-top, .fits-bottom {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.2);
+    position: absolute;
+}
+
+.fits-top {
+    animation: fitsMoveTop 1.5s infinite;
+}
+
+.fits-bottom {
+    animation: fitsMoveBottom 1.5s infinite;
+}
+
+.fits-line {
+    width: 10px;
+    height: 80px;
+    background-color: rgba(0, 0, 0, 0.2);
+    position: absolute;
+    left: 15px;
+    animation: fitsMoveLine 1.5s infinite;
+}
+
+@keyframes fitsMoveTop {
+    0% { top: 0; }
+    50% { top: 40px; }
+    100% { top: 0; }
+}
+
+@keyframes fitsMoveBottom {
+    0% { bottom: 0; }
+    50% { bottom: 40px; }
+    100% { bottom: 0; }
+}
+
+@keyframes fitsMoveLine {
+    0% { height: 80px; }
+    50% { height: 0; }
+    100% { height: 80px; }
+}
+
+.fits-ui-disabled {
+    pointer-events: none;
+}

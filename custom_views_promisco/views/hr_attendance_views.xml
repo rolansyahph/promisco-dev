@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: hr_attendance (4 views) -->
+
+        <record id="hr_employee" model="ir.ui.view">
+            <field name="name">hr.employee</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="replace">
+                            <div id="textbox">
+                                    <field name="attendance_state" widget="hr_attendance_form_presence_indicator"/>
+                                    <field name="name" placeholder="Employee's Name"/>
+                            </div>
+                            </field>
+                            <field name="user_id" position="after">
+                                <field name="barcode" groups="hr_attendance.group_hr_attendance_user"/>
+                                <field name="pin" groups="hr_attendance.group_hr_attendance_user,hr_attendance.group_hr_attendance_use_pin"/>
+                                <field name="manual_attendance" groups="hr_attendance.group_hr_attendance_user"/>
+                            </field>
+            </field>
+        </record>
+
+        <record id="hr_employee" model="ir.ui.view">
+            <field name="name">hr.employee</field>
+            <field name="type">kanban</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+            <field name="arch" type="xml">
+                <field name="name" position="replace">
+                                <div id="row">
+                                    <div class="col-xs-11" style="padding:0px">
+                                        <strong>
+                                            <field name="name" placeholder="Employee's Name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="col-xs-1" style="padding:0px">
+                                        <field name="attendance_state" widget="hr_attendance_kanban_presence_indicator"/>
+                                    </div>
+                                </div>
+                            </field>
+            </field>
+        </record>
+
+        <record id="hr_department_kanban_inherit" model="ir.ui.view">
+            <field name="name">hr.department.kanban.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.hr_department_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[contains(@class, 'o_kanban_manage_reports')]" position="inside">
+                                    <div class="row">
+                                        <div class="col-xs-12 text-left">
+                                            <a name="162" type="action">
+                                                Attendances
+                                            </a>
+                                        </div>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_attendance_assets" model="ir.ui.view">
+            <field name="name">hr_attendance assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <script type="text/javascript" src="/hr_attendance/static/src/js/employee_kanban_view_handler.js"/>
+                            <script type="text/javascript" src="/hr_attendance/static/src/js/presence_widgets.js"/>
+                            <script type="text/javascript" src="/hr_attendance/static/src/js/greeting_message.js"/>
+                            <script type="text/javascript" src="/hr_attendance/static/src/js/kiosk_mode.js"/>
+                            <script type="text/javascript" src="/hr_attendance/static/src/js/kiosk_confirm.js"/>
+                            <script type="text/javascript" src="/hr_attendance/static/src/js/my_attendances.js"/>
+                            <link rel="stylesheet" href="/hr_attendance/static/src/less/hr_attendance.less"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

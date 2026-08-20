@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <report
+            id="action_fits_general_ledger_report"
+            model="fits.general.ledger"
+            string="General Ledger"
+            report_type="qweb-pdf"
+            name="fits_get_accounting_report.general_ledger"
+            file="fits_get_accounting_report.general_ledger"
+            attachment="False"
+        />
+    </data>
+</openerp>

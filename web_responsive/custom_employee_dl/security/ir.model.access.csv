@@ -1,0 +1,17 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"access_hr_employee_study","hr.employee.education","model_hr_employee_education","base.group_user",1,0,0,0
+"access_hr_employee_study_user","hr.employee.education","model_hr_employee_education","hr.group_hr_manager",1,1,1,1
+"access_hr_employee_work","hr.employee.work","model_hr_employee_work","base.group_user",1,0,0,0
+"access_hr_employee_work_user","hr.employee.work","model_hr_employee_work","hr.group_hr_manager",1,1,1,1
+"access_hr_employee_emergency","hr.employee.emergency","model_hr_employee_emergency","base.group_user",1,0,0,0
+"access_hr_employee_emergency_user","hr.employee.emergency","model_hr_employee_emergency","hr.group_hr_manager",1,1,1,1
+"access_hr_employee_kapabilitas","hr.employee.kapabilitas","model_hr_employee_kapabilitas","base.group_user",1,0,0,0
+"access_hr_employee_kapabilitas_user","hr.employee.kapabilitas","model_hr_employee_kapabilitas","hr.group_hr_manager",1,1,1,1
+"access_hr_employee_grade","hr.employee.grade","model_hr_employee_grade","base.group_user",1,0,0,0
+"access_hr_employee_grade_user","hr.employee.grade","model_hr_employee_grade","hr.group_hr_manager",1,1,1,1
+"access_hr_employee_keahlian","hr.employee.keahlian","model_hr_employee_keahlian","base.group_user",1,0,0,0
+"access_hr_employee_keahlian_user","hr.employee.keahlian","model_hr_employee_keahlian","hr.group_hr_manager",1,1,1,1
+"access_hr_employee_devisi","hr.employee.devisi","model_hr_employee_devisi","base.group_user",1,0,0,0
+"access_hr_employee_devisi_user","hr.employee.devisi","model_hr_employee_devisi","hr.group_hr_manager",1,1,1,1
+"access_employee_document","employee_document","model_employee_document","base.group_user",1,0,0,0
+"access_employee_document_user","employee_document","model_employee_document","hr.group_hr_manager",1,1,1,1

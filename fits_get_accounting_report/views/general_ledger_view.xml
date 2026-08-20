@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="fits_get_accounting_report.general_ledger">
+        <t t-call="report.html_container">
+            <t t-call="report.internal_layout">
+                <div class="page">
+                    <h2>General Ledger</h2>
+                    <div class="row mt32 mb32">
+                        <div class="col-xs-4">
+                            <strong>Date From:</strong>
+                            <p t-esc="Filters.get('date_from')"/>
+                        </div>
+                        <div class="col-xs-4">
+                            <strong>Date To:</strong>
+                            <p t-esc="Filters.get('date_to')"/>
+                        </div>
+                        <div class="col-xs-4">
+                            <strong>Target Moves:</strong>
+                            <p t-esc="Filters.get('target_moves')"/>
+                        </div>
+                    </div>
+                    <div class="row mb32">
+                        <div class="col-xs-4">
+                            <strong>Display Account:</strong>
+                            <p t-esc="Filters.get('display_accounts')"/>
+                        </div>
+                        <div class="col-xs-4">
+                            <strong>Division:</strong>
+                            <p t-esc="Filters.get('divisi')"/>
+                        </div>
+                        <div class="col-xs-4">
+                            <strong>Branch:</strong>
+                            <p t-esc="Filters.get('branch')"/>
+                        </div>
+                    </div>
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th>COA</th>
+                                <th>Account Name</th>
+                                <th class="text-right">Debit</th>
+                                <th class="text-right">Credit</th>
+                                <th class="text-right">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="Ledger_data" t-as="account">
+                                <tr style="font-weight: bold;">
+                                    <td>
+                                        <span t-esc="Ledger_data[account].get('code')"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="Ledger_data[account].get('name')"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="Ledger_data[account].get('debit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="Ledger_data[account].get('credit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="Ledger_data[account].get('balance')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <t t-if="Filters.get('include_details')">
+                                    <t t-foreach="Ledger_data[account]['lines']" t-as="line">
+                                        <t t-if="line.get('initial_bal')">
+                                            <tr>
+                                                <td colspan="2">
+                                                    <span t-esc="line.get('move_name')"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('debit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('credit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('balance')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="not line.get('initial_bal') and not line.get('ending_bal')">
+                                            <tr>
+                                                <td>
+                                                    <span t-esc="line.get('ldate')"/>
+                                                </td>
+                                                <td>
+                                                    <span t-esc="line.get('lcode')"/> <span t-esc="line.get('partner_name')"/>
+                                                    <div>
+                                                        <span t-esc="line.get('move_name')"/> <span t-esc="line.get('lname')"/>
+                                                    </div>
+                                                    <div>
+                                                        <span>No Transaksi: </span><span t-esc="line.get('no_transaksi')"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('debit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('credit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('balance')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-if="line.get('ending_bal')">
+                                            <tr>
+                                                <td colspan="2">
+                                                    <span t-esc="line.get('move_name')"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('debit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('credit')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                                <td class="text-right">
+                                                    <span t-esc="line.get('balance')" t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

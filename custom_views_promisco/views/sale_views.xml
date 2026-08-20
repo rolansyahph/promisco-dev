@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: sale (22 views) -->
+
+        <record id="product_product_sale_order" model="ir.ui.view">
+            <field name="name">product.product.sale.order</field>
+            <field name="type">form</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" name="390" type="action" icon="fa-usd">
+                                        <field string="Sales" name="sales_count" widget="statinfo"/>
+                                    </button>
+                                </div>
+            </field>
+        </record>
+
+        <record id="sale_settings" model="ir.ui.view">
+            <field name="name">sale settings</field>
+            <field name="type">form</field>
+            <field name="model">sale.config.settings</field>
+            <field name="inherit_id" ref="sales_team.view_sale_config_settings"/>
+            <field name="arch" type="xml">
+                <div id="main" position="inside">
+                                    <group string="Products">
+                                        <field name="group_product_variant" widget="radio"/>
+                                        <field name="group_uom" widget="radio"/>
+                                        <field name="default_invoice_policy" widget="radio"/>
+                                        <field name="deposit_product_id_setting" class="oe_inline"/>
+                                        <label string="Digital Products"/>
+                                        <div>
+                                            <field name="module_website_sale_digital" class="oe_inline"/>
+                                            <label for="module_website_sale_digital"/>
+                                        </div>
+                                    </group>
+                                    <group string="Pricing">
+                                        <label for="sale_pricelist_setting" string="Sale Price"/>
+                                        <div>
+                                            <field name="sale_pricelist_setting" class="oe_inline" widget="radio"/>
+                                            <field name="group_sale_pricelist" class="oe_inline" invisible="1"/>
+                                            <field name="group_pricelist_item" class="oe_inline" invisible="1"/>
+                                            <field name="group_product_pricelist" class="oe_inline" invisible="1"/>
+                                        </div>
+                                    </group>
+                                    <group string="Quotations &amp; Sales" id="sale" name="quotations_sales">
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="sale_note"/>
+                                        <field name="group_sale_delivery_address" widget="radio"/>
+                                        <field name="group_discount_per_so_line" widget="radio"/>
+                                        <field name="module_sale_margin" widget="radio"/>
+                                        <field name="group_sale_layout" widget="radio"/>
+                                        <field name="auto_done_setting" widget="radio"/>
+                                        <field name="group_warning_sale" widget="radio"/>
+                                        <label for="sale_show_tax"/>
+                                        <div>
+                                            <field name="sale_show_tax" class="oe_inline" widget="radio"/>
+                                            <field name="group_show_price_subtotal" class="oe_inline" invisible="1"/>
+                                            <field name="group_show_price_total" class="oe_inline" invisible="1"/>
+                                        </div>
+                                        <label for="id" string="Subscriptions"/>
+                                        <div>
+                                            <field name="module_sale_contract" class="oe_inline" widget="upgrade_boolean"/>
+                                            <label for="module_sale_contract"/>
+                                            <a href="https://www.odoo.com/page/subscriptions" target="_blank"> More Info</a>
+                                        </div>
+                                    </group>
+                                    <group string="Customers" name="customers">
+                                        <field name="module_website_quote" widget="radio"/>
+                                    </group>
+                                </div>
+                                <form name="sale_config_form" position="inside">
+                                    <div>
+                                        <span>(*) This configuration is related to the company you're logged into.</span>
+                                    </div>
+                                </form>
+            </field>
+        </record>
+
+        <record id="res_partner_view_buttons" model="ir.ui.view">
+            <field name="name">res.partner.view.buttons</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" type="action" name="399" attrs="{'invisible': [('customer', '=', False)]}" icon="fa-usd">
+                                        <field string="Sales" name="sale_order_count" widget="statinfo"/>
+                                    </button>     
+                                </div>
+                                <page name="internal_notes" position="inside">
+                                    <group colspan="2" col="2" groups="sale.group_warning_sale">
+                                        <separator string="Warning on the Sales Order" colspan="4"/>
+                                            <field name="sale_warn" nolabel="1"/>
+                                            <field name="sale_warn_msg" colspan="3" nolabel="1" attrs="{'required':[('sale_warn','!=','no-message')],'readonly':[('sale_warn','=','no-message')]}"/>
+                                    </group>
+                                </page>
+            </field>
+        </record>
+
+        <record id="crm_team_form" model="ir.ui.view">
+            <field name="name">crm.team.form</field>
+            <field name="type">form</field>
+            <field name="model">crm.team</field>
+            <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='options_active']" position="inside">
+                                    <div class="o_row">
+                                        <field name="use_quotations"/><label for="use_quotations"/>
+                                        <field name="use_invoices" groups="account.group_account_invoice"/><label for="use_invoices" groups="account.group_account_invoice"/>
+                                    </div>
+                                </xpath>
+                                <xpath expr="//page[@name='more_info']" position="inside">
+                                    <group string="Invoicing/Progression Ratio">
+                                        <field name="invoiced_target"/>
+                                        <field name="invoiced"/>
+                                    </group>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="product_pricelist_form_inherit_product" model="ir.ui.view">
+            <field name="name">product.pricelist.form.inherit.product</field>
+            <field name="type">form</field>
+            <field name="model">product.pricelist</field>
+            <field name="inherit_id" ref="product.product_pricelist_view"/>
+            <field name="arch" type="xml">
+                <field name="currency_id" position="before">
+                                    <field name="discount_policy" groups="sale.group_discount_per_so_line" widget="radio"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="account_invoice_supplier_form" model="ir.ui.view">
+            <field name="name">account.invoice.supplier.form</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_supplier_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='discount']" position="attributes">
+                                        <attribute name="groups">sale.group_discount_per_so_line</attribute>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_line_form" model="ir.ui.view">
+            <field name="name">account.invoice.line.form</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice.line</field>
+            <field name="inherit_id" ref="account.view_invoice_line_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group/group/field[@name='product_id']" position="after">
+                                        <field name="layout_category_id" groups="sale.group_sale_layout"/>
+                                    </xpath>
+                                    <xpath expr="//field[@name='discount']" position="attributes">
+                                        <attribute name="groups">sale.group_discount_per_so_line</attribute>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice" model="ir.ui.view">
+            <field name="name">Account Invoice</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                                        <field name="team_id"/>
+                                    </xpath>
+                                    <xpath expr="//field[@name='partner_id']" position="after">
+                                       <field name="partner_shipping_id" groups="sale.group_delivery_invoice_address"/>
+                                   </xpath>
+                                    <xpath expr="//page/field[@name='invoice_line_ids']/tree/field[@name='product_id']" position="after">
+                                        <field name="layout_category_id" groups="sale.group_sale_layout"/>
+                                    </xpath>
+                                    <xpath expr="//field[@name='discount']" position="attributes">
+                                        <attribute name="groups">sale.group_discount_per_so_line</attribute>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="product_template_sale_order_button" model="ir.ui.view">
+            <field name="name">product.template.sale.order.button</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" name="action_view_sales" type="object" icon="fa-usd">
+                                        <field string="Sales" name="sales_count" widget="statinfo"/>
+                                    </button>
+                                </div>
+                                <group name="description" position="after">
+                                    <group string="Warning when Selling this Product" colspan="2" groups="sale.group_warning_sale">
+                                        <field name="sale_line_warn" nolabel="1"/>
+                                        <field name="sale_line_warn_msg" colspan="3" nolabel="1" attrs="{'required':[('sale_line_warn','!=','no-message')],'readonly':[('sale_line_warn','=','no-message')], 'invisible':[('sale_line_warn','=','no-message')]}"/>
+                                    </group>
+                                </group>
+            </field>
+        </record>
+
+        <record id="product_template_invoice_policy" model="ir.ui.view">
+            <field name="name">product.template.invoice.policy</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <page name="invoicing" position="inside">
+                                    <separator string="Invoicing Policy"/>
+                                    <group>
+                                        <field name="invoice_policy" widget="radio"/>
+                                        <field name="track_service" widget="radio" invisible="True"/>
+                                    </group>
+                                </page>
+            </field>
+        </record>
+
+        <record id="sale_order_form_editable_list" model="ir.ui.view">
+            <field name="name">sale.order.form.editable.list</field>
+            <field name="type">form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree" position="attributes">
+                                    <attribute name="editable"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="account_settings" model="ir.ui.view">
+            <field name="name">account settings</field>
+            <field name="type">form</field>
+            <field name="model">account.config.settings</field>
+            <field name="inherit_id" ref="account.view_account_config_settings"/>
+            <field name="arch" type="xml">
+                <separator name="analytic_account" position="attributes">
+                                    <attribute name="invisible">0</attribute>
+                                </separator>
+                                <group name="analytic_account_sale" position="attributes">
+                                    <attribute name="invisible">0</attribute>
+                                </group>
+                                <xpath expr="//group[@name='analytic_account_sale']" position="inside">
+                                    <div>
+                                        <field name="group_analytic_account_for_sales" class="oe_inline"/>
+                                        <label for="group_analytic_account_for_sales"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="crm_team_kanban" model="ir.ui.view">
+            <field name="name">crm.team.kanban</field>
+            <field name="type">kanban</field>
+            <field name="model">crm.team</field>
+            <field name="inherit_id" ref="sales_team.crm_team_salesteams_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//templates" position="before">
+                                <field name="use_quotations"/>
+                                <field name="use_invoices"/>
+                                <field name="invoiced"/>
+                                <field name="invoiced_target"/>
+                                <field name="currency_id"/>
+                            </xpath>
+                
+                            <xpath expr="//div[contains(@class, 'o_kanban_primary_right')]" position="inside">
+                                <div class="row mb4" t-if="record.use_invoices.raw_value">
+                                    <div class="col-xs-8">
+                                        <a name="392" type="action">
+                                            Sales to Invoice
+                                        </a>
+                                    </div>
+                                    <div class="col-xs-4 text-right">
+                                        <field name="sales_to_invoice_amount" widget="monetary"/>
+                                    </div>
+                                </div>
+                            </xpath>
+                
+                            <xpath expr="//div[contains(@class, 'o_kanban_primary_left')]" position="inside">
+                                <button class="btn btn-primary" name="393" type="action">Quotations</button>
+                            </xpath>
+                
+                            <xpath expr="//div[contains(@class, 'o_kanban_primary_right')]" position="after">
+                                <div t-if="record.invoiced_target.raw_value" class="col-xs-12 o_kanban_primary_bottom" groups="sales_team.group_sale_manager">
+                                    <field name="invoiced" widget="progress" title="Invoicing" options="{'current_value': 'invoiced', 'max_value': 'invoiced_target', 'editable': true, 'edit_max_value': true, 'on_change': 'update_invoiced_target'}"/>
+                                </div>
+                                <div t-if="!record.invoiced_target.raw_value" class="col-xs-12 o_kanban_primary_bottom text-center" groups="sales_team.group_sale_manager">
+                                    <a href="#" class="sales_team_target_definition o_inline_link">Click to define a team target</a> 
+                                </div>
+                            </xpath>
+                
+                            <xpath expr="//div[contains(@class, 'o_kanban_manage_view')]" position="inside">
+                                <t t-if="record.use_quotations.raw_value">
+                                    <div>
+                                        <a name="393" type="action" class="o_quotation_view_button">Quotations</a>
+                                    </div>
+                                    <div>
+                                        <a name="391" type="action">Sales Orders</a>
+                                    </div>
+                                </t>
+                                <div t-if="record.use_invoices.raw_value" groups="account.group_account_invoice">
+                                    <a name="394" type="action">Invoices</a>
+                                </div>
+                            </xpath>
+                
+                            <xpath expr="//div[contains(@class, 'o_kanban_manage_new')]" position="inside">
+                                <div t-if="record.use_quotations.raw_value">
+                                    <a name="398" type="action">
+                                        Quotation
+                                    </a>
+                                </div>
+                            </xpath>
+                
+                            <xpath expr="//div[contains(@class, 'o_kanban_manage_reports')]" position="inside">
+                                <t t-if="record.use_quotations.raw_value">
+                                    <div>
+                                        <a name="395" type="action">
+                                            Quotation
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <a name="396" type="action">
+                                            Sales
+                                        </a>
+                                    </div>
+                                </t>
+                                <div t-if="record.use_invoices.raw_value" groups="account.group_account_invoice">
+                                    <a name="397" type="action">
+                                        Invoices
+                                    </a>
+                                </div>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_kanban_saleorder_inherit" model="ir.ui.view">
+            <field name="name">res.partner.kanban.saleorder.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+            <field name="arch" type="xml">
+                <field name="mobile" position="after">
+                                    <field name="sale_order_count"/>
+                                </field>
+                                <xpath expr="//div[@class='oe_kanban_partner_links']" position="inside">
+                                    <span t-if="record.sale_order_count.value&gt;0" class="badge"><i class="fa fa-fw fa-usd"/><t t-esc="record.sale_order_count.value"/></span>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="project_assets" model="ir.ui.view">
+            <field name="name">project assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/sale/static/src/css/sale.css"/>
+                                <script type="text/javascript" src="/sale/static/src/js/sale.js"/>
+                                <script type="text/javascript" src="/sale/static/src/js/tour.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="report_invoice_document_inherit_sale" model="ir.ui.view">
+            <field name="name">report_invoice_document_inherit_sale</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="account.report_invoice_document"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='invoice_address']" position="attributes">
+                            <attribute name="groups">!sale.group_delivery_invoice_address</attribute>
+                        </xpath>
+                        <xpath expr="//div[@name='invoice_address']" position="before">
+                            <div class="col-xs-5 col-xs-offset-7" groups="sale.group_delivery_invoice_address">
+                                <strong t-if="o.partner_shipping_id == o.partner_id">Invoicing and shipping address:</strong>
+                                <strong t-if="o.partner_shipping_id != o.partner_id">Invoicing address:</strong>
+                                <div t-field="o.partner_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
+                                <span t-if="o.partner_id.vat">TIN: <span t-field="o.partner_id.vat"/></span>
+                                <div t-if="o.partner_shipping_id != o.partner_id" class="mt8">
+                                    <strong>Shipping address:</strong>
+                                    <div t-field="o.partner_shipping_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
+                                    <span t-if="o.partner_shipping_id.vat">TIN: <span t-field="o.partner_shipping_id.vat"/></span>
+                                </div>
+                            </div>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="sale_order_search_inherit_sale" model="ir.ui.view">
+            <field name="name">sale.order.search.inherit.sale</field>
+            <field name="type">search</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                                    <separator/>
+                                    <filter string="Sales" name="sales" domain="[('state','in',('progress','done'))]"/>
+                                    <separator/>
+                                    <filter string="To Invoice" domain="[('invoice_status','=','to invoice')]"/>
+                                    <filter string="Upselling" domain="[('invoice_status','=','upselling')]"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_order_search_inherit_quotation" model="ir.ui.view">
+            <field name="name">sale.order.search.inherit.quotation</field>
+            <field name="type">search</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                                    <separator/>
+                                    <filter string="Quotations" name="draft" domain="[('state','=','draft')]"/>
+                                    <filter string="Quotations Sent" name="sent" domain="[('state','=','sent')]"/>
+                                    <filter string="Sales" name="sales" domain="[('state','in',('sale','done'))]"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_groupby" model="ir.ui.view">
+            <field name="name">account.invoice.groupby</field>
+            <field name="type">search</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                                    <field name="team_id"/>
+                                </xpath>
+                                <xpath expr="//group/filter[@name='status']" position="after">
+                                    <filter string="Sales Team" domain="[]" context="{'group_by':'team_id'}"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_report_search_inherit" model="ir.ui.view">
+            <field name="name">account.invoice.report.search.inherit</field>
+            <field name="type">search</field>
+            <field name="model">account.invoice.report</field>
+            <field name="inherit_id" ref="account.view_account_invoice_report_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group/filter[@name='user']" position="after">
+                                    <filter string="Sales Team" domain="[]" context="{'group_by':'team_id'}"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_line_tree" model="ir.ui.view">
+            <field name="name">account.invoice.line.tree</field>
+            <field name="type">tree</field>
+            <field name="model">account.invoice.line</field>
+            <field name="inherit_id" ref="account.view_invoice_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='discount']" position="attributes">
+                                        <attribute name="groups">sale.group_discount_per_so_line</attribute>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="product_pricelist_tree_inherit_product" model="ir.ui.view">
+            <field name="name">product.pricelist.tree.inherit.product</field>
+            <field name="type">tree</field>
+            <field name="model">product.pricelist</field>
+            <field name="inherit_id" ref="product.product_pricelist_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="currency_id" position="before">
+                                    <field name="discount_policy" groups="sale.group_discount_per_so_line"/>
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

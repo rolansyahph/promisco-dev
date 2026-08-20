@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fits_overtime_validate (5 views) -->
+
+        <record id="hr_overtime_form_inherit" model="ir.ui.view">
+            <field name="name">hr.overtime.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">hr.overtime</field>
+            <field name="inherit_id" ref="hr_overtime_request.edit_ot_new"/>
+            <field name="arch" type="xml">
+                <field name="manager_id" position="after">
+                                    <field name="analytic_account_id" options="{'no_create': True }"/>
+                                    <field name="project_id" invisible="1"/>
+                                    <field name="task_id" domain="[('project_id', '=', project_id)]" options="{'no_create': True }" invisible="1"/>
+                                    <field name="hari" invisible="1"/>
+                                </field>
+                                <xpath expr="//form/sheet/notebook/page[1]" position="after">
+                                	<page string="Information">
+                	                	<group>
+                		                    <field name="amount_ot" invisible="1"/>
+                		                    <field name="att"/>
+                		                    <field name="tm_sheet"/>
+                		                    <field name="todo"/>
+                		               </group> 
+                		            </page>    
+                                </xpath>
+                                 <field name="notes" position="replace">
+                                    <field name="notes" required="1"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="hr_overtime_multiple_form_inherit" model="ir.ui.view">
+            <field name="name">hr.overtime.multiple.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">hr.overtime.multiple</field>
+            <field name="inherit_id" ref="hr_overtime_request.edit_ot_new_multiple"/>
+            <field name="arch" type="xml">
+                <field name="department_id" position="after">
+                                    <field name="analytic_account_id"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="asa_analytic_line_form_inherit" model="ir.ui.view">
+            <field name="name">asa.analytic.line.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_form"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                    <field name="overtime_id"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="asa_analytic_line_tree_inherit" model="ir.ui.view">
+            <field name="name">asa.analytic.line.tree.inherit</field>
+            <field name="type">tree</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_tree"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                    <field name="overtime_id"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="asa_overtime_tree_inherit" model="ir.ui.view">
+            <field name="name">asa.overtime.tree.inherit</field>
+            <field name="type">tree</field>
+            <field name="model">hr.overtime</field>
+            <field name="inherit_id" ref="hr_overtime_request.edit_ot_new_tree"/>
+            <field name="arch" type="xml">
+                <field name="state" position="after">
+                                    <field name="status" invisible="1"/>
+                                    <field name="flag_status"/>
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vendor Bill Form Inherit -->
+        <record id="view_invoice_supplier_form_inherit" model="ir.ui.view">
+            <field name="name">account.invoice.supplier.form.inherit</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_supplier_form"/>
+            <field name="arch" type="xml">
+                <field name="reference" position="after">
+                    <field name="divisi_id"/>
+                    <!-- <field name="branch"/> -->
+                </field>
+                <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='account_analytic_id']" position="after">
+                    <!-- <field name="divisi_id"/> -->
+                    <field name="branch"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

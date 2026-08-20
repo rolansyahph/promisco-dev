@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: project_issue (7 views) -->
+
+        <record id="account_analytic_account_issue_form_inherit" model="ir.ui.view">
+            <field name="name">account.analytic.account.issue.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="project.analytic_account_inherited_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name=&quot;project&quot;]" position="inside">
+                                <field name="use_issues" groups="base.group_no_one"/>
+                                <label for="use_issues" groups="base.group_no_one"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_issues_button_view_inherit" model="ir.ui.view">
+            <field name="name">res.partner.issues.button.view.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                <button class="oe_stat_button" type="action" name="489" context="{'search_default_partner_id': commercial_partner_id, 'default_partner_id': active_id}" attrs="{'invisible': [('customer', '=', False)]}" icon="fa-bug">
+                                    <field name="issue_count" string="Issues" widget="statinfo"/>
+                                </button>
+                            </div>
+            </field>
+        </record>
+
+        <record id="project_project_view_form_simplified_inherit_issue" model="ir.ui.view">
+            <field name="name">project.project.view.form.simplified.inherit.issue</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.project_project_view_form_simplified"/>
+            <field name="arch" type="xml">
+                <group name="options" position="attributes">
+                                <attribute name="invisible">0</attribute>
+                            </group>
+                            <field name="use_tasks" position="after">
+                                <field name="use_issues"/>
+                            </field>
+            </field>
+        </record>
+
+        <record id="project_config_settings_view_form_inherit_project_issue" model="ir.ui.view">
+            <field name="name">project.config.settings.view.form.inherit.project.issue</field>
+            <field name="type">form</field>
+            <field name="model">project.config.settings</field>
+            <field name="inherit_id" ref="project.view_config_settings"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='timesheets']" position="attributes">
+                                <attribute name="string">Timesheets</attribute>
+                            </xpath>
+                            <xpath expr="//group[@name='timesheets']" position="inside">
+                                <field name="module_project_issue_sheet" widget="radio"/>
+                            </xpath>
+                            <xpath expr="//group[@name='timesheets']" position="after">
+                                <group string="Helpdesk &amp; Support">
+                                    <field name="module_rating_project_issue" widget="radio"/>
+                                </group>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="project_project_form_inherited" model="ir.ui.view">
+            <field name="name">project.project.form.inherited</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <div name="options_active" position="attributes">
+                                <attribute name="class"/>
+                            </div>
+                            <xpath expr="//div[@name=&quot;options_active&quot;]" position="inside">
+                                <div>
+                                    <field name="use_issues" class="oe_inline"/>
+                                    <label for="use_issues" class="oe_inline" string="Issues"/>
+                                    <span attrs="{'invisible':[('use_issues', '=', False)]}">as </span>
+                                    <field name="label_issues" class="oe_inline oe_input_align" attrs="{'invisible': [('use_issues', '=', False)]}"/>
+                                </div>
+                            </xpath>
+                            <button name="toggle_active" position="before">
+                                <button class="oe_stat_button" type="action" attrs="{'invisible':[('use_issues','=', False)]}" name="488" icon="fa-bug">
+                                    <field string="Issues" name="issue_count" widget="statinfo" options="{'label_field': 'label_issues'}"/>
+                                </button>
+                            </button>
+            </field>
+        </record>
+
+        <record id="project_project_kanban_inherited" model="ir.ui.view">
+            <field name="name">project.project.kanban.inherited</field>
+            <field name="type">kanban</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.view_project_kanban"/>
+            <field name="arch" type="xml">
+                <field name="use_tasks" position="after">
+                                <field name="use_issues"/>
+                                <field name="issue_count" invisible="1"/>
+                                <field name="issue_needaction_count" invisible="1"/>
+                            </field>
+                            <xpath expr="//div[contains(@class, 'o_kanban_manage_reports')]/div[last()]" position="after">
+                                <div attrs="{'invisible': [('use_issues', '=', False)]}">
+                                    <a name="487" type="action">Issues</a>
+                                </div>
+                            </xpath>
+                            <xpath expr="//div[contains(@class, 'o_project_kanban_box')]/div[last()]" position="before">
+                                <div attrs="{'invisible': [('use_issues', '=', False)]}" class="o_project_kanban_box">
+                                    <a name="488" type="action">
+                                        <span class="o_value"><t t-raw="record.issue_count.raw_value"/></span>
+                                        <span class="o_label"><field name="label_issues"/></span>
+                                        <a t-if="record.issue_needaction_count.raw_value" class="o_needaction" name="488" type="action" context="{'search_default_message_needaction': 1}">
+                                            <t t-esc="record.issue_needaction_count.raw_value"/>
+                                        </a>
+                                    </a>
+                                </div>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="project_issue_view_kanban_inherit_no_group_create" model="ir.ui.view">
+            <field name="name">project.issue.view.kanban.inherit.no.group.create</field>
+            <field name="type">kanban</field>
+            <field name="model">project.issue</field>
+            <field name="inherit_id" ref="project_issue.project_issue_kanban_view"/>
+            <field name="arch" type="xml">
+                <kanban position="attributes">
+                                    <attribute name="group_create">false</attribute>
+                                </kanban>
+            </field>
+        </record>
+
+    </data>
+</odoo>

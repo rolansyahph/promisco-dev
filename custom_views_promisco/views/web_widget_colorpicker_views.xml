@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_widget_colorpicker (1 views) -->
+
+        <record id="web_widget_time_delta_assets" model="ir.ui.view">
+            <field name="name">web_widget_time_delta assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link rel="stylesheet" href="/web_widget_colorpicker/static/src/css/widget.css"/>
+                
+                            <link rel="stylesheet" href="/web_widget_colorpicker/static/src/lib/bootstrap-colorpicker/css/bootstrap-colorpicker.css"/>
+                
+                
+                
+                            <script type="text/javascript" src="/web_widget_colorpicker/static/src/js/widget.js"/>
+                            <script type="text/javascript" src="/web_widget_colorpicker/static/src/lib/bootstrap-colorpicker/js/bootstrap-colorpicker.js"/>
+                
+                
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

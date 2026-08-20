@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_config_settings_form_inherit_hr_timesheet_attendance" model="ir.ui.view">
+        <field name="name">res.config.settings.form.inherit.timesheet.attendance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_timesheet.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]/div[@groups='hr_timesheet.group_timesheet_manager']/div[position()=1]" position="after">
+                <div>
+                	<group>
+	                	<group>
+	                    	<field name="timesheet_max_difference" required="1"/>
+	                    </group>
+	                    <group>
+	                    </group>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

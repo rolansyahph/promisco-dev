@@ -1,0 +1,521 @@
+<odoo>
+	<data  noupdate="0">
+        <!-- CATEGORY -->
+
+        <record id="IGNORE" model="hr.salary.rule.category">
+            <field name="name">Ignore</field>
+            <field name="code">IGNORE</field>
+        </record>
+        
+        <record id="TNJ" model="hr.salary.rule.category">
+            <field name="name">Tunjangan</field>
+            <field name="code">TNJ</field>
+        </record>
+
+		
+        <!--Basic-->
+        <record id="hr_rule_gaji_pokok" model="hr.salary.rule">
+            <field name="name">-- Gaji Pokok</field>
+            <field name="sequence" eval="1"/>
+            <field name="code">GP</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="hr_payroll.BASIC"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.wage</field>
+        </record> 
+        
+        
+        <!--Allowance-->
+        <record id="hr_rule_tunj_jabatan" model="hr.salary.rule">
+            <field name="name">-- Tunjangan Jabatan</field>
+            <field name="sequence" eval="2"/>
+            <field name="code">TNJJ</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.TNJJ.amount </field>
+        </record> 
+        <record id="hr_rule_rapel_gaji" model="hr.salary.rule">
+            <field name="name">-- Rapel Gaji</field>
+            <field name="sequence" eval="3"/>
+            <field name="code">RPLG</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = (contract.wage / payslip.masuk) * worked_days.LBHH.number_of_days</field>
+        </record>
+        <record id="hr_rule_lembur" model="hr.salary.rule">
+            <field name="name">-- Lembur</field>
+            <field name="sequence" eval="3"/>
+            <field name="code">LMB</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.LMB.amount</field>
+        </record>
+       
+        <record id="hr_rule_thr" model="hr.salary.rule">
+            <field name="name">-- THR</field>
+            <field name="sequence" eval="7"/>
+            <field name="code">THR</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.THR.amount</field>
+        </record>
+        <record id="hr_rule_bonus" model="hr.salary.rule">
+            <field name="name">BONUS</field>
+            <field name="sequence" eval="13"/>
+            <field name="code">BNS</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.BNS.amount </field>
+        </record>
+        
+
+        
+        <!--Deduction-->
+        <record id="hr_rule_pot_absensi" model="hr.salary.rule">
+            <field name="name">-- Potongan Absensi</field>
+            <field name="sequence" eval="4"/>
+            <field name="code">POTABS</field>
+            <field name="categ_on_payslip">potongan</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = (contract.wage/payslip.hari_calendar) * -payslip.alpha</field>
+        </record>
+        <record id="hr_rule_pot_karyawan" model="hr.salary.rule">
+            <field name="name">-- Potongan Karyawan</field>
+            <field name="sequence" eval="4"/>
+            <field name="code">POTKRY</field>
+            <field name="categ_on_payslip">potongan</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -inputs.POTKRY.amount </field>
+        </record>
+        <record id="hr_rule_pot_lain" model="hr.salary.rule">
+            <field name="name">-- Potongan Lain lain</field>
+            <field name="sequence" eval="5"/>
+            <field name="code">POTLAIN</field>
+            <field name="categ_on_payslip">potongan</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -inputs.POTLAIN.amount </field>
+        </record>
+        <record id="hr_rule_bpjs_kes" model="hr.salary.rule">
+            <field name="name">-- BPJS KESEHATAN</field>
+            <field name="sequence" eval="14"/>
+            <field name="code">BPJSKES</field>
+            <field name="categ_on_payslip">potongan</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+if contract.wage &gt; 8000000:
+	result = -8000000  * 0.01
+else:	
+	result = -contract.wage  * 0.01
+            	
+            </field>
+        </record>
+        <record id="hr_rule_bpjs_tk" model="hr.salary.rule">
+            <field name="name">-- BPJS TENAGA KERJA</field>
+            <field name="sequence" eval="15"/>
+            <field name="code">BPJSTK</field>
+            <field name="categ_on_payslip">potongan</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -contract.wage  * 0.03</field>
+        </record>
+        
+         <record id="hr_rule_bpjs_kes_per" model="hr.salary.rule">
+            <field name="name">-- BPJS KESEHATAN (Perusahaan)</field>
+            <field name="sequence" eval="18"/>
+            <field name="code">BPJSKESPER</field>
+            <field name="category_id" ref="hr_payroll.COMP"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+if contract.wage &gt; 8000000:
+	result = 8000000  * 0.04
+else:	
+	result = contract.wage  * 0.04
+            	
+            </field>
+        </record>
+        <record id="hr_rule_bpjs_tk_per" model="hr.salary.rule">
+            <field name="name">-- BPJS TENAGA KERJA (Perusahaan)</field>
+            <field name="sequence" eval="19"/>
+            <field name="code">BPJSTKPER</field>
+            <field name="category_id" ref="hr_payroll.COMP"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.wage  * 0.0054</field>
+        </record>
+        
+        <!--Tunjangan-->
+        <record id="hr_rule_tnj_uang_makan" model="hr.salary.rule">
+            <field name="name">-- Uang Makan</field>
+            <field name="sequence" eval="8"/>
+            <field name="code">UM</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="TNJ"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity">payslip.masuk</field>
+            <field name="amount_fix">25000</field>
+        </record> 
+        <record id="hr_rule_tnj_transport" model="hr.salary.rule">
+            <field name="name">-- Uang Transport</field>
+            <field name="sequence" eval="9"/>
+            <field name="code">UT</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="TNJ"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity">payslip.masuk</field>
+            <field name="amount_fix">25000</field>
+        </record> 
+        <record id="hr_rule_tnj_insentif" model="hr.salary.rule">
+            <field name="name">-- Insentif</field>
+            <field name="sequence" eval="10"/>
+            <field name="code">INST</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="TNJ"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.INST.amount</field>
+        </record>
+        <record id="hr_rule_tnj_kesehatan" model="hr.salary.rule">
+            <field name="name">-- Kesehatan</field>
+            <field name="sequence" eval="11"/>
+            <field name="code">KSH</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="TNJ"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.KSH.amount</field>
+        </record>  
+        <record id="hr_rule_pendapatan_lain" model="hr.salary.rule">
+            <field name="name">-- Lain - lain</field>
+            <field name="sequence" eval="11"/>
+            <field name="code">TNJLAIN</field>
+            <field name="categ_on_payslip">pendapatan</field>
+            <field name="category_id" ref="TNJ"/>
+            <field name="condition_select">none</field>
+            <field name="condition_python">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.TNJLAIN.amount </field>
+        </record>
+
+        <!-- ignore -->
+        <record id="hr_rule_ign_tot_gaji" model="hr.salary.rule">
+            <field name="name">Total Gaji</field>
+            <field name="sequence" eval="6"/>
+            <field name="code">TOTGJ</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = GP + TNJJ + RPLG + LMB + POTABS + POTKRY + POTLAIN</field>
+        </record>  
+        <record id="hr_rule_ign_tot_tnj_lain" model="hr.salary.rule">
+            <field name="name">Total Tunjangan Lainnya</field>
+            <field name="sequence" eval="12"/>
+            <field name="code">TTNJL</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = categories.TNJ</field>
+        </record>
+        <record id="hr_rule_ign_tranfer" model="hr.salary.rule">
+            <field name="name">Jumlah Transfer</field>
+            <field name="sequence" eval="50"/>
+            <field name="code">NET</field>
+            <field name="category_id" ref="hr_payroll.NET"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = TOTGJ + THR + TTNJL + BNS + POTBPJS + PPHB</field>
+        </record> 
+        <record id="hr_rule_ign_tot_bpjs" model="hr.salary.rule">
+            <field name="name">Total Potongan BPJS</field>
+            <field name="sequence" eval="16"/>
+            <field name="code">POTBPJS</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = BPJSKES + BPJSTK</field>
+        </record>  
+         <record id="hr_rule_ign_tot_asrn" model="hr.salary.rule">
+            <field name="name">Total ASURANSI</field>
+            <field name="sequence" eval="20"/>
+            <field name="code">POTASRN</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = BPJSKESPER + BPJSTKPER</field>
+        </record>     
+         <record id="hr_rule_ign_bruto_bulan" model="hr.salary.rule">
+            <field name="name">PENGHASILAN BRUTO (Bulanan)</field>
+            <field name="sequence" eval="21"/>
+            <field name="code">BRTB</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = TOTGJ + THR + TTNJL + BNS + POTASRN - BPJSTK</field>
+        </record>  
+        <record id="hr_rule_biaya_jabatan" model="hr.salary.rule">
+            <field name="name">BIAYA JABATAN</field>
+            <field name="sequence" eval="22"/>
+            <field name="code">BAJBT</field>
+            <field name="category_id" ref="hr_payroll.COMP"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+biaya_jabatan = BRTB * 0.05
+if biaya_jabatan &gt; 500000 :
+	result = 500000 * 12
+else :
+	result = biaya_jabatan * 12
+            	
+            </field>
+        </record>  
+         <record id="hr_rule_bruto_tahun" model="hr.salary.rule">
+            <field name="name">PENGHASILAN BRUTO</field>
+            <field name="sequence" eval="23"/>
+            <field name="code">BRTT</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+			<field name="amount_python_compute">result = TOTGJ * 12 + THR + TTNJL + BNS + POTASRN</field>
+        </record>                         
+
+        <record id="hr_rule_netto" model="hr.salary.rule">
+            <field name="name">PENGHASILAN NETTO</field>
+            <field name="sequence" eval="24"/>
+            <field name="code">NETTO</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+			<field name="amount_python_compute">result = BRTT - BAJBT </field>
+        </record>    
+        
+         <record id="hr_rule_ptkp" model="hr.salary.rule">
+            <field name="name">PTKP</field>
+            <field name="sequence" eval="25"/>
+            <field name="code">PTKP</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+			<field name="amount_python_compute">
+StatusPajak = employee.status_sipil
+
+
+if StatusPajak == "TK/0" :
+	PTKP =  54000000 + BAJBT
+
+elif StatusPajak == "TK/1" :
+	PTKP =  58500000 + BAJBT
+
+elif StatusPajak == "TK/2" :
+	PTKP =  63000000 + BAJBT
+
+elif StatusPajak == "TK/3" :
+	PTKP =  67500000 + BAJBT
+
+elif StatusPajak == "K/0" :
+	PTKP =  58500000 + BAJBT
+
+elif StatusPajak == "K/1" :
+	PTKP =  63000000 + BAJBT
+
+elif StatusPajak == "K/2" :
+	PTKP =  67500000 + BAJBT
+
+elif StatusPajak == "K/3" :
+	PTKP =  72000000 + BAJBT
+
+else : 
+	PTKP =  54000000 + BAJBT	
+				
+result = PTKP
+			</field>
+        </record>    
+        
+        <record id="hr_rule_pkp" model="hr.salary.rule">
+            <field name="name">PKP</field>
+            <field name="sequence" eval="26"/>
+            <field name="code">PKP</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+			<field name="amount_python_compute">result = ( BRTB * 12 ) - PTKP </field>
+        </record>    
+        
+        <record id="hr_rule_pph" model="hr.salary.rule">
+            <field name="name">PPH 21 setahun</field>
+            <field name="sequence" eval="27"/>
+            <field name="code">PPH</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+			<field name="amount_python_compute">
+if PKP &lt;= 50000000 and PKP &gt; 0 :
+   PPH = (PKP * 5 / 100) / 12
+
+elif PKP &gt; 50000000 and PKP &lt;= 250000000 :
+   PPH = (50000000 * 5 / 100) / 12 
+   PPH = PPH + ((PKP - 50000000) * 15 / 100) / 12
+
+elif PKP &gt; 250000000 and PKP &lt;= 500000000 :
+   PPH = (50000000 * 5 / 100) / 12 
+   PPH = PPH + ((PKP - 50000000) * 15 / 100) / 12
+   PPH = PPH + ((PKP - 250000000) * 25 / 100) / 12
+
+elif PKP &gt; 500000000 :
+   PPH = (50000000 * 5 / 100) / 12 
+   PPH = PPH + ((PKP - 50000000) * 15 / 100) / 12
+   PPH = PPH + ((PKP - 250000000) * 25 / 100) / 12
+   PPH = PPH + ((PKP - 500000000) / 100 * 30) / 12
+
+else :
+   PPH = 0
+
+
+
+
+result = PPH
+				
+				
+			</field>
+        </record>  
+        
+        <record id="hr_rule_pph_bulan" model="hr.salary.rule">
+            <field name="name">-- PPH 21 sebulan</field>
+            <field name="sequence" eval="28"/>
+            <field name="code">PPHB</field>
+            <field name="categ_on_payslip">potongan</field>
+            <field name="category_id" ref="IGNORE"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+			<field name="amount_python_compute">result = -PPH / 12 </field>
+        </record>    
+        
+        <!-- salary rule input -->
+        <record id="hr_rules_input_thr" model="hr.rule.input">
+            <field name="name">THR</field>
+            <field name="code">THR</field>
+            <field name="sequence">50</field>   
+            <field name="input_id" ref="hr_rule_thr"/>          
+        </record> 
+        <record id="hr_rules_input_bonus" model="hr.rule.input">
+            <field name="name">BONUS</field>
+            <field name="code">BNS</field>
+            <field name="sequence">40</field>   
+            <field name="input_id" ref="hr_rule_bonus"/>          
+        </record>   
+         <record id="hr_rules_input_pend_lain" model="hr.rule.input">
+            <field name="name">Pendapatan Lain</field>
+            <field name="code">TNJLAIN</field>
+            <field name="sequence">70</field>   
+            <field name="input_id" ref="hr_rule_pendapatan_lain"/>          
+        </record>   
+        <record id="hr_rules_input_pot_lain" model="hr.rule.input">
+            <field name="name">Potongan Lain</field>
+            <field name="code">POTLAIN</field>
+            <field name="sequence">80</field>   
+            <field name="input_id" ref="hr_rule_pot_lain"/>          
+        </record>   
+         <record id="hr_rules_input_lembur" model="hr.rule.input">
+            <field name="name">Lembur</field>
+            <field name="code">LMB</field>
+            <field name="sequence">90</field>   
+            <field name="input_id" ref="hr_rule_pot_lain"/>          
+        </record>   
+        <record id="hr_rules_input_tnj_jabatan" model="hr.rule.input">
+            <field name="name">Tunjangan Jabatan</field>
+            <field name="code">TNJJ</field>
+            <field name="sequence">10</field>   
+            <field name="input_id" ref="hr_rule_tunj_jabatan"/>          
+        </record> 
+        <record id="hr_rules_input_insentif" model="hr.rule.input">
+            <field name="name">Insentif</field>
+            <field name="code">INST</field>
+            <field name="sequence">20</field>   
+            <field name="input_id" ref="hr_rule_tnj_insentif"/>          
+        </record>
+
+        <record id="hr_rules_input_kesehatan" model="hr.rule.input">
+            <field name="name">Kesehatan</field>
+            <field name="code">KSH</field>
+            <field name="sequence">30</field>   
+            <field name="input_id" ref="hr_rule_tnj_kesehatan"/>          
+        </record>
+         <record id="hr_rules_input_pot_karyawan" model="hr.rule.input">
+            <field name="name">Potongan Karyawan</field>
+            <field name="code">POTKRY</field>
+            <field name="sequence">60</field>   
+            <field name="input_id" ref="hr_rule_pot_karyawan"/>          
+        </record>
+
+
+        <!-- Salary Structure -->
+        <record model="hr.payroll.structure" id="general_salary_structure" >
+            <field name="name">General Salary Structure</field>
+            <field name="code">GSS</field>
+            <field name="parent_id"></field>
+            <field name="company_id" ref="base.main_company"/>
+            <field eval="[(6, 0, [ref('hr_rule_gaji_pokok'), 
+            ref('hr_rule_tunj_jabatan'), 
+            ref('hr_rule_rapel_gaji'),
+            ref('hr_rule_thr'), 
+            ref('hr_rule_bonus'),
+            ref('hr_rule_pot_absensi'),
+            ref('hr_rule_pot_karyawan'),
+            ref('hr_rule_bpjs_kes'),
+            ref('hr_rule_bpjs_tk'),
+            ref('hr_rule_tnj_uang_makan'),
+            ref('hr_rule_tnj_transport'),           
+            ref('hr_rule_tnj_insentif'),
+            ref('hr_rule_tnj_kesehatan'),
+            ref('hr_rule_ign_tot_gaji'),
+            ref('hr_rule_ign_tot_tnj_lain'),
+            ref('hr_rule_ign_tranfer'),
+            ref('hr_rule_ign_tot_bpjs'),
+            ref('hr_rule_bpjs_kes_per'),
+            ref('hr_rule_bpjs_tk_per'),
+            ref('hr_rule_ign_tot_asrn'),
+            ref('hr_rule_ign_bruto_bulan'),
+            ref('hr_rule_biaya_jabatan'),
+            ref('hr_rule_bruto_tahun'),
+            ref('hr_rule_netto'),
+            ref('hr_rule_ptkp'),
+            ref('hr_rule_pkp'),
+            ref('hr_rule_pph'),
+            ref('hr_rule_pph_bulan'),
+            ref('hr_rule_pendapatan_lain'),
+            ref('hr_rule_pot_lain'),
+            ref('hr_rule_lembur'), 
+             ])]" name="rule_ids"/>
+        </record>
+
+
+    </data>
+</odoo>

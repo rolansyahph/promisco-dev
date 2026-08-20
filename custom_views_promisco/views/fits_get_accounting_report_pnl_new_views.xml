@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fits_get_accounting_report_pnl_new (1 views) -->
+
+        <record id="fits_get_accounting_report_pnl_new_assets" model="ir.ui.view">
+            <field name="name">fits_get_accounting_report_pnl_new assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/fits_get_accounting_report_pnl_new/static/src/css/fits_profit_loss.css"/>
+                                <script type="text/javascript" src="/fits_get_accounting_report_pnl_new/static/src/js/fits_profit_loss.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

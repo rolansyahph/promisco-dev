@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="site_office_rule_for_managers" model="ir.rule">
+            <field name="name">Site Office - Managers</field>
+            <field name="model_id" ref="model_site_office_employee"/>
+            <field name="groups" eval="[(4,ref('hr.group_hr_manager')), (4,ref('hr.group_hr_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="site_office_rule_employee" model="ir.rule">
+            <field name="name">Site Office - Employee</field>
+            <field name="model_id" ref="model_site_office_employee"/>
+            <field name="groups" eval="[(4,ref('base.group_user'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+        </record>
+
+    </data>
+</openerp>

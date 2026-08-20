@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: account_asset (3 views) -->
+
+        <record id="account_invoice_supplier_form" model="ir.ui.view">
+            <field name="name">account.invoice.supplier.form</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_supplier_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='account_id']" position="before">
+                                <field string="Asset Category" name="asset_category_id" domain="[('type','=','purchase')]" context="{'default_type':'purchase'}"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="product_template_form" model="ir.ui.view">
+            <field name="name">Product Template (form)</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="account.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <field name="property_account_expense_id" position="before">
+                                <field name="asset_category_id" domain="[('type', '=', 'purchase')]" context="{'default_type': 'purchase'}"/>
+                            </field>
+            </field>
+        </record>
+
+        <record id="account_assets" model="ir.ui.view">
+            <field name="name">account assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link rel="stylesheet" href="/account_asset/static/src/less/account_asset.less"/>
+                            <script type="text/javascript" src="/account_asset/static/src/js/account_asset.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

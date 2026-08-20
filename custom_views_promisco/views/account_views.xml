@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: account (18 views) -->
+
+        <record id="partner_ledger" model="ir.ui.view">
+            <field name="name">Partner Ledger</field>
+            <field name="type">form</field>
+            <field name="model">account.common.report</field>
+            <field name="inherit_id" ref="account.account_common_report_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='target_move']" position="after">
+                                <field name="result_selection"/>
+                                <field name="amount_currency" groups="base.group_multi_currency"/>
+                                <newline/>
+                                <field name="reconciled"/>
+                                <newline/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="trial_balance" model="ir.ui.view">
+            <field name="name">Trial Balance</field>
+            <field name="type">form</field>
+            <field name="model">account.common.report</field>
+            <field name="inherit_id" ref="account.account_common_report_view"/>
+            <field name="arch" type="xml">
+                <field name="journal_ids" position="replace"/>
+                                <xpath expr="//field[@name='target_move']" position="after">
+                                    <field name="display_account" widget="radio"/>
+                                    <newline/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="accounting_report" model="ir.ui.view">
+            <field name="name">Accounting Report</field>
+            <field name="type">form</field>
+            <field name="model">account.common.report</field>
+            <field name="inherit_id" ref="account.account_common_report_view"/>
+            <field name="arch" type="xml">
+                <field name="target_move" position="before">
+                                <field name="account_report_id" domain="[('parent_id','=',False)]"/>
+                            </field>
+                            <field name="target_move" position="after">
+                                <field name="enable_filter"/>
+                                <field name="debit_credit" attrs="{'invisible': [('enable_filter','=',True)]}"/>
+                            </field>
+                            <field name="journal_ids" position="after">
+                                <notebook tabpos="up" colspan="4">
+                                    <page string="Comparison" name="comparison" attrs="{'invisible': [('enable_filter','=',False)]}">
+                                        <group>
+                                            <field name="label_filter" attrs="{'required': [('enable_filter', '=', True)]}"/>
+                                            <field name="filter_cmp"/>
+                                        </group>
+                                        <group string="Dates" attrs="{'invisible':[('filter_cmp', '!=', 'filter_date')]}">
+                                            <field name="date_from_cmp" attrs="{'required':[('filter_cmp', '=', 'filter_date')]}"/>
+                                            <field name="date_to_cmp" attrs="{'required':[('filter_cmp', '=', 'filter_date')]}"/>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </field>
+                            <field name="journal_ids" position="replace"/>
+            </field>
+        </record>
+
+        <record id="choose_accounting_template" model="ir.ui.view">
+            <field name="name">Choose Accounting Template</field>
+            <field name="type">form</field>
+            <field name="model">res.config</field>
+            <field name="inherit_id" ref="base.res_config_view_base"/>
+            <field name="arch" type="xml">
+                <form position="attributes">
+                                    <attribute name="string">Accounting Application Configuration</attribute>
+                                </form>
+                                <group name="res_config_contents" position="replace">
+                                    <field name="only_one_chart_template" invisible="1"/>
+                                    <field name="complete_tax_set" invisible="1"/>
+                                    <group col="1">
+                                        <group>
+                                            <field name="chart_template_id" widget="selection" domain="[('visible','=', True)]"/>
+                                        </group>
+                                        <group invisible="1">
+                                            <field name="company_id" options="{'no_create': True}"/> <!-- we assume that this wizard will be run only by administrators and as this field may cause problem if hidden (because of the default company of the user removed from the selection because already configured), we simply choosed to remove the group "multi company" of it -->
+                                            <field name="currency_id" class="oe_inline"/>
+                                            <field name="use_anglo_saxon"/>
+                                            <field name="sale_tax_id" attrs="{'invisible': [('complete_tax_set', '!=', True)]}" domain="[('chart_template_id', '=', chart_template_id),('parent_id','=',False),('type_tax_use','=','sale')]"/>
+                                            <label for="sale_tax_rate" string="Sale Tax" attrs="{'invisible': [('complete_tax_set', '=', True)]}"/>
+                                            <div attrs="{'invisible': [('complete_tax_set', '=', True)]}">
+                                                <field name="sale_tax_rate" class="oe_inline"/> %
+                                            </div>
+                                            <field name="purchase_tax_id" attrs="{'invisible': [('complete_tax_set', '!=', True)]}" domain="[('chart_template_id', '=', chart_template_id),('parent_id','=',False),('type_tax_use','=','purchase')]"/>
+                                            <label for="purchase_tax_rate" string="Purchase Tax" attrs="{'invisible': [('complete_tax_set', '=', True)]}"/>
+                                            <div attrs="{'invisible': [('complete_tax_set', '=', True)]}">
+                                                <field name="purchase_tax_rate" class="oe_inline"/> %
+                                            </div>
+                                            <field name="transfer_account_id"/>
+                                        </group>
+                                        <group groups="account.group_account_user" invisible="1">
+                                            <field name="code_digits"/>
+                                            <field name="bank_account_code_prefix"/>
+                                            <field name="cash_account_code_prefix"/>
+                                        </group>
+                                    </group>
+                                </group>
+            </field>
+        </record>
+
+        <record id="partner_view_buttons" model="ir.ui.view">
+            <field name="name">partner.view.buttons</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button type="object" class="oe_stat_button" id="invoice_button" icon="fa-pencil-square-o" name="open_partner_history" attrs="{'invisible': [('customer', '=', False)]}" context="{'default_partner_id': active_id}">
+                                        <div class="o_form_field o_stat_info">
+                                            <span class="o_stat_value"><field name="total_invoiced" widget="monetary" options="{'currency_field': 'currency_id'}"/></span>
+                                            <span class="o_stat_text">Invoiced</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <group name="container_row_2" position="inside">
+                                    <group string="Payments" name="banks">
+                                        <field name="currency_id" invisible="1"/>
+                                        <div>
+                                            <button type="action" class="btn-link" name="62" context="{'search_default_partner_id': active_id, 'default_partner_id': active_id}">
+                                                <field string="Bank account(s)" name="bank_account_count" widget="statinfo"/>
+                                            </button>
+                                        </div>
+                
+                                    </group>
+                                </group>
+                                <page name="internal_notes" position="inside">
+                                    <group colspan="2" col="2" groups="account.group_warning_account">
+                                        <separator string="Warning on the Invoice" colspan="4"/>
+                                        <field name="invoice_warn" nolabel="1"/>
+                                        <field name="invoice_warn_msg" colspan="3" nolabel="1" attrs="{'required':[('invoice_warn','!=','no-message')],'readonly':[('invoice_warn','=','no-message')]}"/>
+                                    </group>
+                                </page>
+            </field>
+        </record>
+
+        <record id="product_template_form_inherit" model="ir.ui.view">
+            <field name="name">product.template.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <page name="sales" position="after">
+                                    <page string="Invoicing" name="invoicing" groups="account.group_account_invoice">
+                                        <group name="properties">
+                                            <group>
+                                                <field name="property_account_income_id" domain="[('internal_type','=','other'),('deprecated','=',False)]" groups="account.group_account_user"/>
+                                                <field name="taxes_id" widget="many2many_tags"/>
+                                            </group>
+                                            <group>
+                                                <field name="property_account_expense_id" domain="[('internal_type','=','other'),('deprecated','=',False)]" groups="account.group_account_user"/>
+                                                <field name="supplier_taxes_id" widget="many2many_tags"/>
+                                            </group>
+                                        </group>
+                                        <group name="accounting"/>
+                                    </page>
+                                </page>
+            </field>
+        </record>
+
+        <record id="product_category_property_form_inherit" model="ir.ui.view">
+            <field name="name">product.category.property.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+                <group name="first" position="after">
+                                    <group name="account_property" groups="account.group_account_manager">
+                                        <group string="Account Properties">
+                                            <field name="property_account_income_categ_id" domain="[('internal_type','=','other'),('deprecated', '=', False)]"/>
+                                            <field name="property_account_expense_categ_id" domain="[('internal_type','=','other'),('deprecated', '=', False)]"/>
+                                        </group>
+                                    </group>
+                                </group>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_form_inherit_account" model="ir.ui.view">
+            <field name="name">account.analytic.line.form.inherit.account</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='account_id']" position="after">
+                                        <field name="general_account_id"/>
+                                        <field name="ref"/>
+                                        <field name="partner_id"/>
+                                        <field name="move_id" readonly="1"/>
+                                    </xpath>
+                                    <xpath expr="//field[@name='amount']" position="after">
+                                        <field name="company_currency_id" invisible="1"/>
+                                        <field name="amount_currency" invisible="1"/>
+                                        <field name="analytic_amount_currency"/>
+                                        <field name="product_id"/>
+                                        <field name="product_uom_id" class="oe_inline"/>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="partner_view_button_contracts_count" model="ir.ui.view">
+            <field name="name">partner.view.button.contracts_count</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" type="action" name="247" icon="fa-book" groups="analytic.group_analytic_accounting">
+                                        <field string="Analytic Accounts" name="contracts_count" widget="statinfo"/>
+                                    </button>
+                                </div>
+            </field>
+        </record>
+
+        <record id="res_partner_property_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.property.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <page name="sales_purchases" position="after">
+                                <page string="Accounting" name="accounting" attrs="{'invisible': [('is_company','=',False),('parent_id','!=',False)]}">
+                                    <group>
+                                        <group string="Sale" name="acc_sale">
+                                            <field name="property_payment_term_id" widget="selection"/>
+                                            <field name="credit" groups="base.group_no_one"/>
+                                            <field name="trust"/>
+                                        </group>
+                                        <group string="Purchase" name="acc_purchase">
+                                            <field name="property_supplier_payment_term_id" widget="selection"/>
+                                            <field name="debit" groups="base.group_no_one"/>
+                                            <field name="currency_id" invisible="1"/>
+                                        </group>
+                                        <group string="Fiscal Information" name="fiscal_information">
+                                            <field name="property_account_position_id" options="{'no_create': True, 'no_open': True}"/>
+                                        </group>
+                                        <group string="Accounting Entries" name="accounting_entries" groups="account.group_account_manager">
+                                            <field name="property_account_receivable_id"/>
+                                            <field name="property_account_payable_id"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page string="Accounting" name="accounting_disabled" attrs="{'invisible': ['|',('is_company','=',True),('parent_id','=',False)]}">
+                                    <div>
+                                        <p>Accounting-related settings are managed on <button name="open_commercial_entity" type="object" string="the parent company" class="oe_link"/></p>
+                                    </div>
+                                </page>
+                                </page>
+            </field>
+        </record>
+
+        <record id="sale_purchase_journal" model="ir.ui.view">
+            <field name="name">Sale/Purchase Journal</field>
+            <field name="type">form</field>
+            <field name="model">account.common.report</field>
+            <field name="inherit_id" ref="account.account_common_report_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='target_move']" position="after">
+                            <field name="amount_currency" groups="base.group_multi_currency"/>
+                            <field name="sort_selection" widget="radio"/>
+                            <newline/>
+                        </xpath>
+                        <xpath expr="//field[@name='journal_ids']" position="attributes">
+                            <attribute name="domain">[('type', 'in', ('sale', 'purchase'))]</attribute>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="general_ledger" model="ir.ui.view">
+            <field name="name">General Ledger</field>
+            <field name="type">form</field>
+            <field name="model">account.common.report</field>
+            <field name="inherit_id" ref="account.account_common_report_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='target_move']" position="after">
+                            <field name="sortby" widget="radio"/>
+                            <field name="display_account" widget="radio"/>
+                            <field name="initial_balance"/>
+                            <newline/>
+                        </xpath>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_pivot" model="ir.ui.view">
+            <field name="name">account.analytic.line.pivot</field>
+            <field name="type">pivot</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_pivot"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                    <field name="partner_id" type="row"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="account_assets" model="ir.ui.view">
+            <field name="name">account assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/account/static/src/css/account_bank_and_cash.css"/>
+                                <link rel="stylesheet" href="/account/static/src/css/account.css"/>
+                                <link rel="stylesheet" href="/account/static/src/less/account_reconciliation.less"/>
+                                <link rel="stylesheet" href="/account/static/src/less/account_journal_dashboard.less"/>
+                
+                                <script type="text/javascript" src="/account/static/src/js/account_reconciliation_widgets.js"/>
+                                <script type="text/javascript" src="/account/static/src/js/move_line_quickadd.js"/>
+                                <!-- <script type="text/javascript" src="/account/static/src/js/tour_bank_statement_reconciliation.js"></script> -->
+                                <script type="text/javascript" src="/account/static/src/js/account_payment_widget.js"/>
+                                <script type="text/javascript" src="/account/static/src/js/account_journal_dashboard_widget.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_report_duplicate" model="ir.ui.view">
+            <field name="name">account_invoice_report_duplicate</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="account.report_invoice_document"/>
+            <field name="arch" type="xml">
+                <xpath expr="//h2" position="replace">
+                        <h2>
+                            <span>Duplicate</span>
+                            <span t-if="o.type == 'out_refund'">refund</span>
+                            <span t-if="o.type == 'out_invoice'">invoice</span>
+                            <span t-field="o.number"/>
+                        </h2>
+                    </xpath>
+                <xpath position="attributes" expr="."><attribute name="t-name">account.account_invoice_report_duplicate</attribute></xpath>
+            </field>
+        </record>
+
+        <record id="external_layout_footer" model="ir.ui.view">
+            <field name="name">external_layout_footer</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="report.external_layout_footer"/>
+            <field name="arch" type="xml">
+                <xpath expr="//ul[@name='financial_infos']" position="inside">
+                        <t t-if="not company.custom_footer">
+                            <t t-set="is_first" t-value="True"/>
+                            <t t-foreach="company.bank_journal_ids" t-as="journal">
+                                <t t-set="bank_acc" t-value="journal.bank_account_id"/>
+                                <t t-if="journal.display_on_footer">
+                                    <li t-if="(is_first and company.vat) or (not is_first)">&amp;bull;</li>
+                                    <li><span t-esc="bank_acc.bank_name"/><t t-if="bank_acc.bank_bic"> (<span t-esc="bank_acc.bank_bic"/>)</t>: <span t-esc="bank_acc.acc_number"/></li>
+                                    <t t-set="is_first" t-value="False"/>
+                                </t>
+                            </t>
+                        </t>
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_select_inherit_account" model="ir.ui.view">
+            <field name="name">account.analytic.line.select.inherit.account</field>
+            <field name="type">search</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date']" position="after">
+                                        <field name="product_id"/>
+                                        <field name="partner_id" filter_domain="[('partner_id','child_of',self)]"/>
+                                    </xpath>
+                                    <xpath expr="//group[@name='groupby']" position="after">
+                                        <filter string="Financial Account" context="{'group_by':'general_account_id'}"/>
+                                        <filter string="Product" context="{'group_by':'product_id'}"/>
+                                        <filter string="Partner" context="{'group_by':'partner_id'}"/>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="account_analytic_line_tree_inherit_account" model="ir.ui.view">
+            <field name="name">account.analytic.line.tree.inherit.account</field>
+            <field name="type">tree</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date']" position="after">
+                                        <field name="ref" invisible="context.get('to_invoice', False)"/>
+                                    </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: purchase (16 views) -->
+
+        <record id="product_template_account_purchase_ok_form_inherit" model="ir.ui.view">
+            <field name="name">product.template.account.purchase.ok.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="account.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <field name="property_account_expense_id" position="replace">
+                                     <field name="property_account_expense_id" domain="[('deprecated','=',False)]" attrs="{'readonly': [('purchase_ok', '=', 0)]}" groups="account.group_account_user"/>
+                                </field>
+                                <field name="supplier_taxes_id" position="replace">
+                                     <field name="supplier_taxes_id" colspan="2" widget="many2many_tags" attrs="{'readonly':[('purchase_ok','=',0)]}"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="stock_move_form" model="ir.ui.view">
+            <field name="name">stock.move.form</field>
+            <field name="type">form</field>
+            <field name="model">stock.move</field>
+            <field name="inherit_id" ref="stock.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='destination_grp']" position="inside">
+                                    <field name="purchase_line_id"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="stock_warehouse_inherited" model="ir.ui.view">
+            <field name="name">Stock Warehouse Inherited</field>
+            <field name="type">form</field>
+            <field name="model">stock.warehouse</field>
+            <field name="inherit_id" ref="stock.view_warehouse"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='default_resupply_wh_id']" position="before">
+                                    <field name="buy_to_resupply"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_view_purchase_account_buttons" model="ir.ui.view">
+            <field name="name">res.partner.view.purchase.account.buttons</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" name="422" type="action" attrs="{'invisible': [('supplier', '=', False)]}" icon="fa-pencil-square-o" help="Vendor Bills">
+                                        <field string="Vendor Bills." name="supplier_invoice_count" widget="statinfo"/>
+                                    </button>
+                                </div>
+            </field>
+        </record>
+
+        <record id="product_normal_form_inherit_stock" model="ir.ui.view">
+            <field name="name">product.normal.form.inherit.stock</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="account.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <field name="supplier_taxes_id" position="after">
+                                    <label string="" colspan="2"/>
+                                    <field name="property_account_creditor_price_difference" domain="[('deprecated','=',False)]" attrs="{'readonly':[('purchase_ok', '=', 0)]}"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="res_partner_purchase_property_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.purchase.property.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <group name="purchase" position="inside">
+                                    <field name="property_purchase_currency_id" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+            </field>
+        </record>
+
+        <record id="product_template_purchase_button_inherit" model="ir.ui.view">
+            <field name="name">product.template.purchase.button.inherit</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                   <button class="oe_stat_button" name="420" type="action" icon="fa-shopping-cart">
+                                       <field string="Purchases" name="purchase_count" widget="statinfo"/>
+                                   </button>
+                                </div>
+            </field>
+        </record>
+
+        <record id="procurement_order_form_inherit_button" model="ir.ui.view">
+            <field name="name">procurement.order.form.inherit.button</field>
+            <field name="type">form</field>
+            <field name="model">procurement.order</field>
+            <field name="inherit_id" ref="procurement.procurement_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='do_view_procurements']" position="before">
+                                    <button name="open_purchase_order" string="Purchases" type="object" class="oe_stat_button" icon="fa-shopping-cart" context="{'active_id':purchase_id}" attrs="{'invisible':[('purchase_id', '=', False)]}">
+                                    </button>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="product_category_property_form_inherit_stock" model="ir.ui.view">
+            <field name="name">product.category.property.form.inherit.stock</field>
+            <field name="type">form</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="account.view_category_property_form"/>
+            <field name="arch" type="xml">
+                <field name="property_account_income_categ_id" position="before">
+                                    <field name="property_account_creditor_price_difference_categ" domain="[('deprecated','=',False)]"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="product_template_supplier_form_inherit" model="ir.ui.view">
+            <field name="name">product.template.supplier.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <group name="inventory" position="after">
+                                    <separator string="Vendors"/>
+                                    <field name="seller_ids" context="{'default_product_tmpl_id': context.get('product_tmpl_id', active_id)}"/>
+                                    <group name="packaging" string="Packaging" colspan="4" attrs="{'invisible':[('type', 'not in', ['product', 'consu'])]}" groups="product.group_stock_packaging">
+                                        <field name="packaging_ids" nolabel="1"/>
+                                    </group>
+                                </group>
+                                <field name="uom_po_id" position="after">
+                                    <field name="purchase_method" widget="radio" groups="purchase.group_purchase_manager"/>
+                                </field>
+                                <group name="description" position="after">
+                                    <group string="Warning when Purchasing this Product" colspan="2" groups="purchase.group_warning_purchase">
+                                        <field name="purchase_line_warn" nolabel="1"/>
+                                        <field name="purchase_line_warn_msg" colspan="3" nolabel="1" attrs="{'required':[('purchase_line_warn','!=','no-message')],'readonly':[('purchase_line_warn','=','no-message')], 'invisible':[('purchase_line_warn','=','no-message')]}"/>
+                                    </group>
+                                </group>
+                                <field name="description_sale" position="after">
+                                    <separator string="Description for Vendors" colspan="4"/>
+                                    <field name="description_purchase" nolabel="1" placeholder="This note will be displayed on requests for quotation." colspan="4"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="procurement_order_form_inherit" model="ir.ui.view">
+            <field name="name">procurement.order.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">procurement.order</field>
+            <field name="inherit_id" ref="procurement.procurement_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                                    <field name="purchase_id"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="account_invoice_line_form_inherit_purchase" model="ir.ui.view">
+            <field name="name">account.invoice.line.form.inherit.purchase</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice.line</field>
+            <field name="inherit_id" ref="account.view_invoice_line_form"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="before">
+                                <field name="purchase_id" invisible="context.get('type') in ('out_invoice', 'out_refund')"/>
+                            </field>
+            </field>
+        </record>
+
+        <record id="account_invoice_supplier_purchase" model="ir.ui.view">
+            <field name="name">account.invoice.supplier.purchase</field>
+            <field name="type">form</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_supplier_form"/>
+            <field name="arch" type="xml">
+                <field name="reference" position="after">
+                                 <field name="purchase_id" attrs="{'readonly': [('state','not in',['draft'])], 'invisible': ['|', ('state', '=', 'purchase'), ('type', '=', 'in_refund')]}" class="oe_edit_only" options="{'no_create': True}"/>
+                            </field>
+                            <xpath expr="//field[@name='invoice_line_ids']/tree/field[@name='company_id']" position="after">
+                                <field name="purchase_line_id" invisible="1"/>
+                                <field name="purchase_id" invisible="1"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="account_settings" model="ir.ui.view">
+            <field name="name">account settings</field>
+            <field name="type">form</field>
+            <field name="model">account.config.settings</field>
+            <field name="inherit_id" ref="account.view_account_config_settings"/>
+            <field name="arch" type="xml">
+                <separator name="analytic_account" position="attributes">
+                                    <attribute name="invisible">0</attribute>
+                                </separator>
+                                <group name="analytic_account_purchase" position="attributes">
+                                    <attribute name="invisible">0</attribute>
+                                </group>
+                                <xpath expr="//group[@name='analytic_account_purchase']" position="inside">
+                                    <div>
+                                        <field name="group_analytic_account_for_purchases" class="oe_inline"/>
+                                        <label for="group_analytic_account_for_purchases"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="res_partner_view_purchase_buttons" model="ir.ui.view">
+            <field name="name">res.partner.view.purchase.buttons</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" name="421" type="action" attrs="{'invisible': [('supplier', '=', False)]}" icon="fa-shopping-cart">
+                                        <field string="Purchases" name="purchase_order_count" widget="statinfo"/>
+                                    </button>
+                                </div>
+                                <page name="internal_notes" position="inside">
+                                    <group colspan="2" col="2" groups="purchase.group_warning_purchase">
+                                        <separator string="Warning on the Purchase Order" colspan="4"/>
+                                        <field name="purchase_warn" nolabel="1"/>
+                                        <field name="purchase_warn_msg" colspan="3" nolabel="1" attrs="{'required':[('purchase_warn','!=','no-message')],'readonly':[('purchase_warn','=','no-message')]}"/>
+                                    </group>
+                                </page>
+            </field>
+        </record>
+
+        <record id="res_partner_kanban_purchaseorder_inherit" model="ir.ui.view">
+            <field name="name">res.partner.kanban.purchaseorder.inherit</field>
+            <field name="type">kanban</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+            <field name="arch" type="xml">
+                <field name="mobile" position="after">
+                                    <field name="purchase_order_count"/>
+                                </field>
+                                <xpath expr="//div[@class='oe_kanban_partner_links']" position="inside">
+                                    <span t-if="record.purchase_order_count.value&gt;0" class="badge"><i class="fa fa-fw fa-shopping-cart"/><t t-esc="record.purchase_order_count.value"/></span>
+                                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

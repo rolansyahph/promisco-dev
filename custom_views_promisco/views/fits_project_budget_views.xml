@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fits_project_budget (8 views) -->
+
+        <record id="bundget_inherit_form" model="ir.ui.view">
+            <field name="name">bundget.inherit.form</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="account_activity_based_costing.view_account_analytic_account_form"/>
+            <field name="arch" type="xml">
+                <field name="expected_costs" position="after">
+                                    <field name="expected_internal_manpower"/>
+                                    <field name="expected_external_manpower"/>
+                                    <field name="expected_external_facilities"/>
+                                    <field name="expected_other"/>
+                			</field>
+                			<field name="realized_costs" position="after">
+                                    <field name="realized_internal_manpower"/>
+                                    <field name="realized_external_manpower"/>
+                                    <field name="realized_external_facilities"/>
+                                    <field name="realized_other_practical"/>
+                			</field>
+                			<field name="budget_result_cost" position="after">
+                                    <field name="result_internal_manpower" options="{'load_defaults':True}"/>
+                                    <field name="result_external_manpower" options="{'load_defaults':True}"/>
+                                    <field name="result_external_facilities" options="{'load_defaults':True}"/>
+                                    <field name="result_other_practical" options="{'load_defaults':True}"/>
+                			</field>
+                			
+                			<xpath expr="//page[2]" position="replace">
+                				 <page string="Budget Items" invisible="1"/>
+                                
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="analytic_budget_form_view_inherit" model="ir.ui.view">
+            <field name="name">analytic.budget.form.view.inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+            <field name="arch" type="xml">
+                <div class="oe_button_box" position="inside">
+                                <button class="oe_stat_button" name="budget_view" type="object" icon="fa-pencil-square-o">
+                                    <field string="Project Budget" name="budget_count" widget="statinfo"/>
+                                </button>
+                            </div>
+                           <field name="tag_ids" position="after">
+                               <field name="project_categ"/>
+                           </field>
+            </field>
+        </record>
+
+        <record id="project_form_inherit_cost" model="ir.ui.view">
+            <field name="name">project.form.inherit.cost</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <div class="oe_button_box" position="inside">
+                                <button class="oe_stat_button" name="budget_project_view" type="object" icon="fa-pencil-square-o">
+                                    <field string="Project Budget" name="budget_project_count" widget="statinfo"/>
+                                </button>
+                            </div>
+                                <xpath expr="//notebook" position="inside">
+                                   <page name="activity_based_costing" string="Activity Based Costing">
+                                    <group name="accounting_budget" col="3">
+                                        <group string="Hours">
+                                            <field name="expected_hours"/>
+                                            <field name="consumed_hours"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="hours_left" options="{'load_defaults':True}"/>
+                                        </group>
+                                    </group>
+                                    <group name="account_budget" col="3">
+                                        <group string="Expected">
+                                            <field name="expected_turnover"/>
+                                            <field name="expected_costs"/>
+                                            <field name="expected_internal_manpower"/>
+                                    		<field name="expected_external_manpower"/>
+                                    		<field name="expected_external_facilities"/>
+                                    		<field name="expected_other"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="expected_contribution" options="{'load_defaults':True}"/>
+                                            <field name="expected_contribution_perc"/>
+                                        </group>
+                                        <group string="Realized">
+                                            <field name="realized_turnover"/>
+                                            <field name="realized_costs"/>
+                                            <field name="realized_internal_manpower"/>
+                                    		<field name="realized_external_manpower"/>
+                                    		<field name="realized_external_facilities"/>
+                                    		<field name="realized_other_practical"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="contribution" options="{'load_defaults':True}"/>
+                                            <field name="contribution_perc"/>
+                                        </group>
+                                        <group string="Budget">
+                                            <field name="budget_result_turnover" options="{'load_defaults':True}"/>
+                                            <field name="budget_result_cost" options="{'load_defaults':True}"/>
+                                            <field name="result_internal_manpower" options="{'load_defaults':True}"/>
+                                    		<field name="result_external_manpower" options="{'load_defaults':True}"/>
+                                    		<field name="result_external_facilities" options="{'load_defaults':True}"/>
+                                    		<field name="result_other_practical" options="{'load_defaults':True}"/>
+                                           <div>___________________ </div>
+                                           <div>_______________</div>
+                                            <field name="budget_result_contribution" options="{'load_defaults':True}"/>
+                                            <!--<field name="budget_result_contribution_perc"/>-->
+                                        </group>
+                                    </group>
+                                </page>
+                                </xpath>
+                                <field name="partner_id" position="after">
+                                      <field name="project_categ"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="product_template_external_form" model="ir.ui.view">
+            <field name="name">product.template.external.form</field>
+            <field name="type">form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <div name="options" position="inside">
+                                    <div>
+                                        <field name="external_manpower"/>
+                                        <label for="external_manpower"/>
+                                    </div>
+                                </div>
+            </field>
+        </record>
+
+        <record id="hr_employee_form_inherit_timesheet" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.timesheet</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="sale_timesheet.hr_timesheet_employee_extd_form"/>
+            <field name="arch" type="xml">
+                <field name="timesheet_cost" position="replace">
+                                      <field name="timesheet_cost" string="Timesheet Cost (OSA)"/>
+                <!--                    <field name="timesheet_cost" string = "Timesheet Cost (Hours)"/>-->
+                                </field>
+            </field>
+        </record>
+
+        <record id="analytic_line_categ_form_view" model="ir.ui.view">
+            <field name="name">analytic.line.categ.form.view</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_form"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                  <field name="project_categ"/>
+                             </field>
+            </field>
+        </record>
+
+        <record id="analytic_categ_tree_view_inherit" model="ir.ui.view">
+            <field name="name">analytic.categ.tree.view.inherit</field>
+            <field name="type">tree</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_account_list"/>
+            <field name="arch" type="xml">
+                <field name="code" position="after">
+                                  <field name="project_categ"/>
+                             </field>
+            </field>
+        </record>
+
+        <record id="analytic_line_categ_tree_view_inherit" model="ir.ui.view">
+            <field name="name">analytic.line.categ.tree.view.inherit</field>
+            <field name="type">tree</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_line_tree"/>
+            <field name="arch" type="xml">
+                <field name="account_id" position="after">
+                                  <field name="project_categ"/>
+                             </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

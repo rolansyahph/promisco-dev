@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="FitsBalanceSheetMain">
+        <div class="fits-main-container">
+            <div class="fits-filter-container">
+                <div class="fits-control-panel">
+                </div>
+            </div>
+            <div class="fits-data-container">
+                <div class="fits-data-container-orig">
+                </div>
+                <div id="fits-loader" class="fits-loader">
+                    <div id="fits-top" class="fits-top"></div>
+                    <div id="fits-bottom" class="fits-bottom"></div>
+                    <div id="fits-line" class="fits-line"></div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="FitsBalanceSheetButtons">
+        <div class="fits-search-view">
+            <div class="fits-search-options">
+                <div class="fits-search-date">
+                    <div class="form-group">
+                        <label for="date_from">Date From:</label>
+                        <input type="text" id="date_from" class="form-control" t-att-value="filter_data.date_from"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="date_to">Date To:</label>
+                        <input type="text" id="date_to" class="form-control" t-att-value="filter_data.date_to"/>
+                    </div>
+                </div>
+                <div class="fits-search-target">
+                    <div class="form-group">
+                        <label for="target_moves">Target Moves:</label>
+                        <select id="target_moves" class="form-control">
+                            <option value="all" t-att-selected="filter_data.target_moves === 'all' ? 'selected' : ''">All Entries</option>
+                            <option value="posted" t-att-selected="filter_data.target_moves === 'posted' ? 'selected' : ''">Posted Entries</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fits-search-buttons">
+                <button id="xlsx" class="fits-btn-xlsx">
+                    <i class="fa fa-file-excel-o"/> Export XLSX
+                </button>
+            </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="FitsBalanceSheetContent">
+        <div class="fits-content">
+            <div class="row">
+                <div class="col-xs-12">
+                    <h3 class="text-center">Balance Sheet</h3>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-3">
+                    <strong>Date From:</strong>
+                    <p t-esc="date_from"/>
+                </div>
+                <div class="col-xs-3">
+                    <strong>Date To:</strong>
+                    <p t-esc="date_to"/>
+                </div>
+                <div class="col-xs-3">
+                    <strong>Target Moves:</strong>
+                    <p t-esc="target_moves"/>
+                </div>
+                <div class="col-xs-3">
+                    <strong>Accumulated Balance:</strong>
+                    <p t-if="show_accumulated_balance">Yes</p>
+                    <p t-if="!show_accumulated_balance">No</p>
+                </div>
+                <div class="col-xs-3" t-if="show_recent_months_only">
+                    <strong>Recent Months:</strong>
+                    <p>Last <t t-esc="recent_months_count"/> Months</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <div class="table-responsive">
+                        <table id="data-lines" class="fits-data-table" cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>Account Code</th>
+                                    <th>Account Name</th>
+                                    <th t-foreach="months" t-as="month" class="text-right"><t t-esc="month"/></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Assets Section -->
+                                <tr class="fits-section">
+                                    <td colspan="2"><strong>ASSETS</strong></td>
+                                    <td t-foreach="months" t-as="month"></td>
+                                </tr>
+
+                                <t t-foreach="asset_accounts" t-as="account">
+                                    <tr class="fits-account">
+                                        <td><t t-esc="account.code"/></td>
+                                        <td><t t-esc="account.name"/></td>
+                                        <td t-foreach="months" t-as="month" class="text-right">
+                                            <t t-if="account.monthly_balances[month + '_formatted']">
+                                                <t t-esc="account.monthly_balances[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!account.monthly_balances[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </td>
+
+                                    </tr>
+                                </t>
+
+                                <tr class="fits-total">
+                                    <td colspan="2"><strong>Total Assets</strong></td>
+                                    <td t-foreach="months" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-if="asset_totals[month + '_formatted']">
+                                                <t t-esc="asset_totals[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!asset_totals[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </strong>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Liabilities Section -->
+                                <tr class="fits-section">
+                                    <td colspan="2"><strong>LIABILITIES</strong></td>
+                                    <td t-foreach="months" t-as="month"></td>
+                                </tr>
+
+                                <t t-foreach="liability_accounts" t-as="account">
+                                    <tr class="fits-account">
+                                        <td><t t-esc="account.code"/></td>
+                                        <td><t t-esc="account.name"/></td>
+                                        <td t-foreach="months" t-as="month" class="text-right">
+                                            <t t-if="account.monthly_balances[month + '_formatted']">
+                                                <t t-esc="account.monthly_balances[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!account.monthly_balances[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </td>
+
+                                    </tr>
+                                </t>
+
+                                <tr class="fits-total">
+                                    <td colspan="2"><strong>Total Liabilities</strong></td>
+                                    <td t-foreach="months" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-if="liability_totals[month + '_formatted']">
+                                                <t t-esc="liability_totals[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!liability_totals[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </strong>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Equity Section -->
+                                <tr class="fits-section">
+                                    <td colspan="2"><strong>EQUITY</strong></td>
+                                    <td t-foreach="months" t-as="month"></td>
+                                </tr>
+
+                                <t t-foreach="equity_accounts" t-as="account">
+                                    <tr class="fits-account">
+                                        <td><t t-esc="account.code"/></td>
+                                        <td><t t-esc="account.name"/></td>
+                                        <td t-foreach="months" t-as="month" class="text-right">
+                                            <t t-if="account.monthly_balances[month + '_formatted']">
+                                                <t t-esc="account.monthly_balances[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!account.monthly_balances[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </td>
+
+                                    </tr>
+                                </t>
+
+                                <tr class="fits-total">
+                                    <td colspan="2"><strong>Total Equity</strong></td>
+                                    <td t-foreach="months" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-if="equity_totals[month + '_formatted']">
+                                                <t t-esc="equity_totals[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!equity_totals[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </strong>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Profit Loss Row -->
+                                <tr class="fits-profit-loss">
+                                    <td colspan="2"><strong>PROFIT (LOSS) TO REPORT</strong></td>
+                                    <td t-foreach="months" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-if="profit_loss_totals[month + '_formatted']">
+                                                <t t-esc="profit_loss_totals[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!profit_loss_totals[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </strong>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Balance Row -->
+                                <tr class="fits-balance">
+                                    <td colspan="2"><strong>BALANCE</strong></td>
+                                    <td t-foreach="months" t-as="month" class="text-right">
+                                        <strong>
+                                            <t t-if="balance_totals[month + '_formatted']">
+                                                <t t-esc="balance_totals[month + '_formatted']"/>
+                                            </t>
+                                            <t t-if="!balance_totals[month + '_formatted']">
+                                                0.00
+                                            </t>
+                                        </strong>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

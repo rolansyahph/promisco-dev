@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: hr_payslip_monthly_report (1 views) -->
+
+        <record id="hr_employee_form_inherit_bank_promis" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.bank.promis</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[2]" position="inside">
+                                 <group>
+                                        <group string="Personal Account Bank">
+                                            <field name="no_rek"/>
+                                            <field name="nama_bank"/>
+                                        </group>
+                                        <group string="Payroll Account Bank">
+                                            <field name="no_rek_pay"/>
+                                           <field name="nama_bank_pay"/>
+                                        </group>
+                                 </group>   
+                                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

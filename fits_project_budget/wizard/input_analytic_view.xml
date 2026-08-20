@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_input_analytic_wizard" model="ir.ui.view">
+            <field name="name">Input Analytic Budget</field>
+            <field name="model">input.analytic.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Input Analytic Budget">
+                <group>
+                        <field name="analytic_account_id"  options="{'no_create': True }"/>                 
+                 </group>
+                    <footer>
+                        <button name="input_analytic" string="_Validate" type="object" class="btn-primary"/>
+                        <button string="_Cancel" class="btn-default" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+
+        <record id="action_view_input_wizard" model="ir.actions.act_window">
+            <field name="name">Input Analytic Budget</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">input.analytic.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_input_analytic_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>
+

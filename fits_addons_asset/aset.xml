@@ -1,0 +1,43 @@
+<odoo>
+	<data>
+
+		<record model="ir.ui.view" id="asset_asset_form_view">
+			<field name="name">asset_asset_form</field>
+			<field name="model">asset.asset</field>
+			<field name="inherit_id" ref="asset.assets_form_view" />
+			<field name="arch" type="xml">
+				
+						<xpath expr="//form/sheet/notebook/page/group[1]/group[2]" position="inside">
+						
+										
+								<field name='colour'/>
+								<field name='machine_number'/>
+								<field name='chassiss'/>
+								<field name='fill_in_the_slider'/>
+								<field name='bpkb_no'/>
+															
+									
+						</xpath>	
+				
+				
+				
+				
+				<field name='asset_number' position='replace'>
+				<field name='asset_number'/>
+				</field>	
+							
+				<field name='active' position='after'>
+					<field name='item_type_id' />
+				</field>
+				<field name='serial' position='after'>
+					<field name='many_units' />	
+					<field name='year'/>			
+				</field>
+				
+			</field>
+		</record>
+
+
+
+	</data>
+</odoo>

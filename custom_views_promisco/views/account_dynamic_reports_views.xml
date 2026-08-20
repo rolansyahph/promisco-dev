@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: account_dynamic_reports (4 views) -->
+
+        <record id="res_currency_form_inherit" model="ir.ui.view">
+            <field name="name">res.currency.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.currency</field>
+            <field name="inherit_id" ref="base.view_currency_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='active']" position="after">
+                                    <field name="excel_format"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="account_inherit" model="ir.ui.view">
+            <field name="name">Account Inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_type_id']" position="after">
+                                    <field name="cash_flow_category" options="{'no_create_edit': True,'no_create': True, 'no_quick_create': True}"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="res_company_form_inherit" model="ir.ui.view">
+            <field name="name">res.company.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[1]" position="inside">
+                                     <group string="Dynamic Reports">
+                                         <group>
+                                             <field name="strict_range" groups="base.group_system"/>
+                                             <field name="date_range" groups="base.group_system"/>
+                                             <field name="financial_year" groups="base.group_system"/>
+                                         </group>
+                                         <group col="6">
+                                                <label for="bucket_5" string="Ageing Bucket" groups="base.group_system"/>
+                                                <field name="bucket_1" class="oe_inline" nolabel="1" groups="base.group_system"/>
+                                                <field name="bucket_2" class="oe_inline" nolabel="1" groups="base.group_system"/>
+                                                <field name="bucket_3" class="oe_inline" nolabel="1" groups="base.group_system"/>
+                                                <field name="bucket_4" class="oe_inline" nolabel="1" groups="base.group_system"/>
+                                                <field name="bucket_5" class="oe_inline" nolabel="1" groups="base.group_system"/>
+                                         </group>
+                                     </group>
+                                 </xpath>
+            </field>
+        </record>
+
+        <record id="account_dynamic_reports_assets" model="ir.ui.view">
+            <field name="name">account_dynamic_reports assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link rel="stylesheet" type="text/scss" href="/account_dynamic_reports/static/src/scss/dynamic_common_style.scss"/>
+                            <script type="text/javascript" src="/account_dynamic_reports/static/src/js/select2.full.min.js"/>
+                            <script type="text/javascript" src="/account_dynamic_reports/static/src/js/script.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

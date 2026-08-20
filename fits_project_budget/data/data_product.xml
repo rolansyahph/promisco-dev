@@ -1,0 +1,12 @@
+<odoo>
+    <data noupdate="1">
+        <record model="product.product" id="product_other_01">
+		      <field name="name">Other</field>
+		      <field name="other">True</field>
+		      <field name="sale_ok">False</field>
+		      <field name="purchase_ok">False</field>
+		      <field name="type">service</field>
+    	</record>
+        
+    </data>
+</odoo>

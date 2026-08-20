@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: project_native (6 views) -->
+
+        <record id="resource_calendar_form_ihr_project_native" model="ir.ui.view">
+            <field name="name">resource.calendar.form.ihr.project.native</field>
+            <field name="type">form</field>
+            <field name="model">resource.calendar</field>
+            <field name="inherit_id" ref="resource.resource_calendar_form"/>
+            <field name="arch" type="xml">
+                <field name="attendance_ids" position="replace">
+                
+                                    <notebook colspan="2">
+                                        <page string="Working Hours">
+                                            <field name="attendance_ids"/>
+                                        </page>
+                                        <page string="Global Leaves">
+                                            <field name="global_leave_ids">
+                                                <tree editable="top">
+                                                    <field name="name"/>
+                                                    <field name="date_from"/>
+                                                    <field name="date_to"/>
+                                                </tree>
+                                            </field>
+                                        </page>
+                                    </notebook>
+                
+                
+                                </field>
+            </field>
+        </record>
+
+        <record id="project_project_ganttaps_edit_inherited" model="ir.ui.view">
+            <field name="name">project.project.ganttaps.edit.inherited</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[1]" position="after">
+                
+                                    <page string="Gantt View">
+                                        <group>
+                                            <group string="Tasks in Auto Mode">
+                                                 <field name="scheduling_type"/>
+                                                 <field name="date_start" attrs="{'invisible':[('scheduling_type','=', 'backward')]}"/>
+                                                 <field name="date_end" attrs="{'invisible':[('scheduling_type','=', 'forward')]}"/>
+                                                 <field name="use_calendar"/>
+                                                 <field name="tz" widget="timezone_mismatch" options="{'tz_offset_field': 'tz_offset'}" readonly="0"/>
+                                                 <field name="tz_offset" invisible="1"/>
+                                            </group>
+                
+                                            <group string="Default for Task">
+                                                <field name="task_default_duration" widget="time_delta"/>
+                                                <field name="task_default_start" widget="time_delta"/>
+                                                <field name="detail_plan"/>
+                                            </group>
+                
+                                            <!--<group>-->
+                                            <!--<field name="fold_group"/>-->
+                                            <!--</group>-->
+                
+                
+                                            <field name="task_default_start_end"/>
+                
+                                            <group name="duration_scale" string="Duration Scale">
+                                                <field name="duration_scale"/>
+                                                <field name="duration_picker"/>
+                                            </group>
+                
+                                            <group name="critical_path" string="Critical Path">
+                                                <field name="cp_shows"/>
+                                                <field name="cp_detail"/>
+                
+                                            </group>
+                
+                
+                                        </group>
+                                    </page>
+                
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="resource_resource_form_aps" model="ir.ui.view">
+            <field name="name">>resource.resource.form.aps</field>
+            <field name="type">form</field>
+            <field name="model">resource.resource</field>
+            <field name="inherit_id" ref="resource.resource_resource_form"/>
+            <field name="arch" type="xml">
+                <field name="user_id" position="replace">
+                                    <field name="user_id" attrs="{'readonly':[('resource_type','=','material')]}"/>
+                                </field>
+            </field>
+        </record>
+
+        <record id="project_project_access_edit_inherited" model="ir.ui.view">
+            <field name="name">project.project.access.edit.inherited</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='misc']" position="replace">
+                
+                                    <group name="misc">
+                                        <group string="Configuration" groups="project.group_project_manager">
+                                            <field name="sequence" groups="project.group_project_manager"/>
+                                        </group>
+                                        <group string="Time Scheduling" groups="project.group_project_manager">
+                                            <field name="resource_calendar_id" groups="project.group_project_manager"/>
+                                        </group>
+                                    </group>
+                
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="view_task_form2_inherit_task_detail_plan" model="ir.ui.view">
+            <field name="name">view.task.form2.inherit.task.detail.plan</field>
+            <field name="type">ganttaps</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project_native.ganttaps_view_task_form2"/>
+            <field name="arch" type="xml">
+                <button name="toggle_active" position="after">
+                                    <button name="607" type="action" class="oe_stat_button" icon="fa-tasks" attrs="{'invisible': [('detail_plan_count', '=', 0)]}">
+                                        <field string="Detail-Plan" name="detail_plan_count" widget="statinfo"/>
+                                    </button>
+                                </button>
+            </field>
+        </record>
+
+        <record id="project_task_tree_gantt" model="ir.ui.view">
+            <field name="name">project.task.tree.gantt</field>
+            <field name="type">tree</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+                <field name="stage_id" position="after">
+                                    <field name="duration" widget="time_delta"/>
+                                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

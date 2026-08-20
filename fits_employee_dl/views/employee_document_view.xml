@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model='ir.ui.view' id='custom_employee_document_form_view'>
+        <field name="name">custom.employee.document.form</field>
+        <field name="model">employee.document</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="document" widget='image' height="125" width="250"/>
+                            <field name="employee_id" invisible="1"/>
+                        </group>
+                        <group>
+                           
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model='ir.ui.view' id='custom_employee_document_tree_view'>
+        <field name="name">employee.document.tree</field>
+        <field name="model">employee.document</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="custom_employee_document_inherit_form_view">
+        <field name="name">custom.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <div class="oe_button_box" position="inside">
+                <button class="oe_stat_button" name="document_view" type="object" icon="fa-list-ol">
+                    <field string="Documents" name="document_count" widget="statinfo"/>
+                </button>
+            </div>
+             <div class="oe_button_box" name="button_box" position="inside">
+                <button name="compute_project_count" type="object" class="oe_stat_button" icon="fa-puzzle-piece">
+                    <field name="project_count" string="Projects" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

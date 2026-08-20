@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <!--
+    <record model="ir.ui.view" id="fits_addons_field.list">
+      <field name="name">fits_addons_field list</field>
+      <field name="model">fits_addons_field.fits_addons_field</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+    -->
+
+    <!-- actions opening views on models -->
+    <!--
+    <record model="ir.actions.act_window" id="fits_addons_field.action_window">
+      <field name="name">fits_addons_field window</field>
+      <field name="res_model">fits_addons_field.fits_addons_field</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+    -->
+
+    <!-- server action to the one above -->
+    <!--
+    <record model="ir.actions.server" id="fits_addons_field.action_server">
+      <field name="name">fits_addons_field server</field>
+      <field name="model_id" ref="model_fieldbpjs_fieldbpjs"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": self._name,
+        }
+      </field>
+    </record>
+    -->
+
+    <!-- Top menu item -->
+    <!--
+    <menuitem name="fits_addons_field" id="fits_addons_field.menu_root"/>
+    -->
+    <!-- menu categories -->
+    <!--
+    <menuitem name="Menu 1" id="fits_addons_field.menu_1" parent="fits_addons_field.menu_root"/>
+    <menuitem name="Menu 2" id="fits_addons_field.menu_2" parent="fits_addons_field.menu_root"/>
+    -->
+    <!-- actions -->
+    <!--
+    <menuitem name="List" id="fits_addons_field.menu_1_list" parent="fits_addons_field.menu_1"
+              action="fits_addons_field.action_window"/>
+    <menuitem name="Server to list" id="fits_addons_field" parent="fits_addons_field.menu_2"
+              action="fits_addons_field.action_server"/>
+    -->
+  </data>
+</odoo>

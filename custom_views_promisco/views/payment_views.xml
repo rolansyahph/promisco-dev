@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: payment (5 views) -->
+
+        <record id="view_account_payment_form_inherit_payment" model="ir.ui.view">
+            <field name="name">view.account.payment.form.inherit.payment</field>
+            <field name="type">form</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[2]" position="inside">
+                                        <field name="payment_transaction_id"/>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="view_res_partner_form_payment_defaultcreditcard" model="ir.ui.view">
+            <field name="name">view.res.partner.form.payment.defaultcreditcard</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="account.partner_view_buttons"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name=&quot;banks&quot;]" position="inside">
+                                        <button type="action" class="btn-link" name="271" context="{'search_default_partner_id': active_id}">
+                                            <field name="payment_token_count" widget="statinfo" string="Credit card(s)"/>
+                                        </button>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="account_config_settings_form" model="ir.ui.view">
+            <field name="name">account.config.settings form</field>
+            <field name="type">form</field>
+            <field name="model">account.config.settings</field>
+            <field name="inherit_id" ref="account.view_account_config_settings"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='payment_acquirer']" position="inside">
+                                    <div name="configure_payments_button">
+                                        <button name="268" type="action" string="Configure payment acquiring methods" class="oe_link"/>
+                                    </div>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="view_account_payment_invoice_form_inherit_payment" model="ir.ui.view">
+            <field name="name">view.account.payment.invoice.form.inherit.payment</field>
+            <field name="type">form</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_invoice_form"/>
+            <field name="arch" type="xml">
+                <field name="payment_method_id" position="after">
+                                        <field name="payment_method_code" invisible="1"/>
+                                        <field name="payment_token_id" options="{'no_create': True}" attrs="{'invisible': [('payment_method_code', '!=', 'electronic')],                                     'required': [('payment_method_code', '=', 'electronic')]}"/>
+                                    </field>
+            </field>
+        </record>
+
+        <record id="payment_assets_backend" model="ir.ui.view">
+            <field name="name">Payment Assets Backend</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link rel="stylesheet" href="/payment/static/src/less/payment_acquirer.less"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

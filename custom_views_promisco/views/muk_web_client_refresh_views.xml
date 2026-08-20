@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: muk_web_client_refresh (1 views) -->
+
+        <record id="assets_backend" model="ir.ui.view">
+            <field name="name">assets_backend</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr=".">	        
+                	        <script type="text/javascript" src="/muk_web_client_refresh/static/src/js/client_refresh.js"/>
+                	    </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data> 
+
+    <report
+        id="hr_employee_print_cv_writer"
+        model="hr.employee"
+        string="Print CV Writer"
+        report_type="qweb-pdf"
+        name="fits_employee_dl.print_employee_cv_writer"
+        file="fits_employee_dl.print_employee_cv_writer"
+    />
+
+    <record id="laporan_cvwriter_paper" model="report.paperformat">
+      <field name="name">Kertas Custom Laporan CV Writer</field>
+      <field name="default" eval="True" />
+      <field name="format">A4</field>
+      <field name="page_height">0</field>
+      <field name="page_width">0</field>
+      <field name="orientation">Landscape</field>
+      <field name="margin_top">10</field>
+      <field name="margin_bottom">5</field>
+      <field name="margin_left">1</field>
+      <field name="margin_right">1</field>
+      <field name="header_line" eval="False"/>
+      <field name="header_spacing">10</field>
+      <field name="footer_spacing">0</field>
+      <field name="dpi">90</field>
+    </record>
+
+    <record id="fits_employee_dl.hr_employee_print_cv_writer" model="ir.actions.report.xml">
+      <field name="paperformat_id" ref="fits_employee_dl.laporan_cvwriter_paper"/>
+    </record>
+
+
+    <template id="print_employee_cv_writer">
+      <t t-call="report.html_container">
+          <t t-foreach="docs" t-as="o">
+
+              <!-- Header Laporan Saleorder -->
+              
+
+              <div class="page">
+                  <div class="oe_structure"/>
+
+                  <div class="row">
+
+                    <div class="col-xs-6" style="page-break-inside: avoid;">
+                      
+                      <!-- Header atas untuk nama dan jabatan -->
+                      <div class="row">
+                        <div class="col-xs-6">
+                            <span style="color:white;">-</span>
+                        </div>
+                        <div class="col-xs-6 text-right" style="font-size:12px;">
+                              <strong><span t-field="o.name"/> - <span t-field="o.job_id.name"/></strong>
+                        </div>
+                      </div>
+                      <br/><br/>
+
+                      <!-- Judul -->
+                      <div class="row">
+                      <div class="col-xs-12">
+                        <div class="row text-right" style="font-size:14px;">
+                          <strong>
+                              <h3>CURICULUM VITAE</h3>
+                          </strong>
+                        </div> 
+                      </div>
+                      </div>
+
+                      <!-- Gambar dan Nama + Jabatan -->
+                      <div class="row">
+                      <div class="col-xs-2">
+                        <span style="color:white;">-</span>
+                      </div>
+                      <div class="col-xs-4">
+                      <!-- <div style="color:white;"> - </div> -->
+                        <t t-if="o.image">
+                            <img class="img-responsive" t-att-src="'data:image/png;base64,'+ o.image" style="max-height: 45px;"/>
+                        </t>
+                      </div>
+                      <div class="col-xs-6 text-right" style="font-size:15px;">
+                        <div class="col-xs-12">
+                          <strong><span t-field="o.name"/></strong>
+                        </div><br/>
+                        <div class="col-xs-12">
+                          <strong><span t-field="o.job_id"/></strong>
+                        </div>
+                      </div>
+                      </div>
+                      <br/><br/><br/><br/>
+
+                      <!-- Logo Company, alamat serta atribut company -->
+                      <div class="row">
+                      <div class="row">
+                        <div class="col-xs-6">
+                            <span style="color:white;">-</span>
+                        </div>
+                        <div class="col-xs-6 text-right">
+                          <t t-if="o.company_id.logo">
+                              <img class="img-responsive" t-att-src="'data:image/png;base64,'+ o.company_id.logo" style="max-height: 45px;"/>
+                          </t>
+                        </div>
+                      <div class="col-xs-12 text-right"> 
+                              <div class="col-xs-12">
+                                <span t-field="o.company_id.street"/>
+                              </div>
+                              <div class="col-xs-12">
+                                <span t-field="o.company_id.street2"/>,
+                              </div>
+                              <div class="col-xs-12">
+                                <span t-field="o.company_id.city"/>
+                                <span t-field="o.company_id.state_id"/>
+                                <span t-field="o.company_id.zip"/>
+                              </div>
+                              <div class="col-xs-12">
+                                <span t-field="o.company_id.country_id"/>
+                              </div>
+                              <div class="col-xs-12">
+                                P <span t-field="o.company_id.phone"/>
+                                F <span t-field="o.company_id.fax"/>
+                              </div>
+                              <div class="col-xs-12">
+                                <span t-field="o.company_id.website"/>
+                              </div>     
+                        </div>
+                      </div>
+                      </div>
+
+                    </div>
+
+                    <div class="col-xs-6" style="page-break-inside: avoid;">
+
+                      <div class="row">
+                        <div class="col-xs-12">
+                          <div style="font-weight: bold; font-size:13px;">Education</div> 
+                          <hr style="border-color: black; margin-top:3px;margin-bottom:3px"/>
+                          <div class="col-xs-12">
+                            <ul t-foreach="o.line_study_ids" t-as="l">
+                              <li style="font-size:13px;">
+                                 <span t-if="l.jenjang_pendidikan == 'sd'">SD</span>
+                                 <span t-if="l.jenjang_pendidikan == 'smp'">SMP</span>
+                                 <span t-if="l.jenjang_pendidikan == 'sma'">SMA</span>
+                                 <span t-if="l.jenjang_pendidikan == 'd1'">D1</span>
+                                 <span t-if="l.jenjang_pendidikan == 'd2'">D2</span>
+                                 <span t-if="l.jenjang_pendidikan == 'd3'">D3</span>
+                                 <span t-if="l.jenjang_pendidikan == 's1'">S1</span>
+                                 <span t-if="l.jenjang_pendidikan == 's2'">S2</span>
+                                 <span t-if="l.jenjang_pendidikan == 's3'">S3</span>
+                                 <span t-field="l.name"/>
+                                 <span t-field="l.kota"/>
+                                 (<span t-field="l.year_start"/>)
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <br/>
+
+                      <div class="row">
+                        <div class="col-xs-12">
+                          <div style="font-weight: bold; font-size:13px;">Professional Qualification</div> 
+                          <hr style="border-color: black; margin-top:3px;margin-bottom:3px"/>
+                          <div class="col-xs-12">
+                            
+                          </div>
+                        </div>
+                      </div>
+                      <br/>
+
+                      <div class="row">
+                        <div class="col-xs-12">
+                          <div style="font-weight: bold; font-size:13px;">Non DDI Project and Career Highlights</div> 
+                          <hr style="border-color: black; margin-top:3px;margin-bottom:3px"/>
+                          <div class="col-xs-12">
+                            <ul t-foreach="o.line_work_ids" t-as="l">
+                              <li style="font-size:13px;">
+                                 <span t-field="l.jabatan"/>,
+                                 <span t-field="l.perusahaan"/>,
+                                 (<span t-field="l.date_start" t-options='{"format": "yyyy"}'/> - <span t-field="l.date_finish" t-options='{"format": "yyyy"}'/>)
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <br/>
+
+                      <div class="row">
+                        <div class="col-xs-12">
+                          <div style="font-weight: bold; font-size:13px;">Projects</div> 
+                          <hr style="border-color: black; margin-top:3px;margin-bottom:6px"/>
+                          <div class="row">
+                            <div class="col-xs-12">
+                            <div class="col-xs-2" style="font-weight: bold; font-size:13px;">
+                              Year
+                            </div>
+                            <div class="col-xs-4" style="font-weight: bold; font-size:13px;">
+                              Client
+                            </div>
+                            <div class="col-xs-6" style="font-weight: bold; font-size:13px;">
+                              Role &amp; Project Specification
+                            </div> 
+                            </div>
+                          </div>
+                          <hr style="border-color: black; margin-top:3px;margin-bottom:0px"/>
+                          <div class="row">
+                            <div class="col-xs-12" t-foreach="o.project_ids" t-as="l">
+                              <div class="col-xs-2">
+                                <span t-field="l.date_start" t-options='{"format": "yyyy"}'/>
+                              </div>
+                              <div class="col-xs-4">
+                                <span t-field="l.partner_id"/>
+                              </div>
+                              <div class="col-xs-6">
+                                 <span t-field="l.name"/> : <span t-field="l.description"/>
+                              </div> 
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <br/>
+
+                    </div>
+
+                  </div>  
+
+                  <div class="oe_structure"/>
+              </div>
+          </t>
+      </t>
+    </template>
+
+  </data>
+</odoo>

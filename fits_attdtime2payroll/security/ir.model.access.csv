@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_site_office_employee_officer,site_office_employee_officer,model_site_office_employee,hr.group_hr_user,1,1,1,1
+access_site_office_employee_user,site_office_employee_user,model_site_office_employee,base.group_user,1,1,1,1

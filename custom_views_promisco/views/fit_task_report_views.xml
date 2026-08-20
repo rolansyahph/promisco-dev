@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fit_task_report (1 views) -->
+
+        <record id="task_report_form_view_inherit" model="ir.ui.view">
+            <field name="name">task.report.form.view.inherit</field>
+            <field name="type">form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="asa_project.view_task_inherit_form"/>
+            <field name="arch" type="xml">
+                <button name="recompute_bobot" position="after">
+                			<button name="530" string="Create Report" type="action"/>
+                        </button>
+            </field>
+        </record>
+
+    </data>
+</odoo>

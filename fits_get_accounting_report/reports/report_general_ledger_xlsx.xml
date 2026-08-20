@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <report
+            id="action_fits_general_ledger_xlsx"
+            model="fits.general.ledger"
+            string="General Ledger XLSX"
+            report_type="xlsx"
+            name="fits_get_accounting_report.general_ledger_xlsx"
+            file="fits_get_accounting_report.general_ledger_xlsx"
+            attachment="False"
+        />
+    </data>
+</openerp>

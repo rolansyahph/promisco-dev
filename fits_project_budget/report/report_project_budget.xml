@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	
+	  <report 
+            id="project_budget_qweb_report"
+            string="Report Project Budget"  
+            model="fits.project.budget"  
+            report_type="qweb-pdf"
+            file="report.project.budget"   
+            name="fits_project_budget.report_project_budget_document"   
+        /> 
+    
+	
+	<template id="report_project_budget_document">
+            <t t-call="report.html_container"> 
+              <t t-foreach="docs" t-as="o">
+                <t t-call="report.external_layout">
+                  <div class="page">
+                  <div class="row">
+                  <div class="col-xs-12">
+                      	<div class="row text-center" style="font-size:12px;">
+                      		<h3>
+                      			Project Budget
+                      			<br/>
+                      			(<span t-field="o.name"/>)
+                      		</h3>
+                  		</div>
+                       
+                   </div>
+                 </div>
+				 <br/><br/>
+              
+                    <table style="font-size:12px;" width="50%">
+                        <tr>
+                          <td>Printed On</td>
+                          <td>:<span style="color:white;">-</span><span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y (%H:%M:%S)')"/></td>
+                        </tr>
+                        <tr>
+                          <td><span style="color:white;">-</span></td>
+                          <td><span style="color:white;">-</span></td>
+                        </tr>
+                        <tr>
+                          <td>Project</td>
+                          <td>:<span style="color:white;">-</span><span t-field="o.analytic_account_id.name"/></td>
+                        </tr>
+                        <tr>
+                          <td>Responsible</td>
+                          <td>:<span style="color:white;">-</span><span t-field="o.creating_user_id.name"/></td>
+                        </tr>
+                        <tr>
+                          <td>Date</td>
+                          <td>:<span style="color:white;">-</span><span t-field="o.date" t-options='{"format": "dd/MM/yyyy"}'/></td>
+                        </tr>
+                        <tr>
+                          <td>Total Budget</td>
+                          <td>:<span style="color:white;">-</span>Rp <span t-field="o.total_budget"/></td>
+                        </tr>
+                        <tr>
+                          <td>Proposed Price</td>
+                          <td>:<span style="color:white;">-</span>Rp <span t-field="o.proposed_price"/></td>
+                        </tr>
+                        <tr>
+                          <td>Profit (%)</td>
+                          <td>:<span style="color:white;">-</span><span t-field="o.percen_royalty"/> %&#160;&#160;(Amount : Rp <span t-field="o.royalty_amount"/>)</td>
+                        </tr>
+                        <tr>
+                          <td>Marketing Cost (%)</td>
+                          <td>:<span style="color:white;">-</span><span t-field="o.percen_commision"/> %&#160;&#160;(Amount : Rp <span t-field="o.commision_amount"/>)</td>
+                        </tr>
+                        <tr>
+                          <td>Operasional</td>
+                          <td>:<span style="color:white;">-</span>Rp <span t-field="o.margin"/></td>
+                        </tr>
+                        <tr>
+                          <td>Operasional (%)</td>
+                          <td>:<span style="color:white;">-</span><span t-field="o.persen_margin"/> %</td>
+                        </tr>
+                    </table>
+                 <br/>
+                 <div style="page-break-inside: avoid;">
+                 <div style="font-weight: bold; font-size:12px;">TIMESHEET</div> 
+					<table class="table table-condensed" style="font-size:12px;" width="100%">
+							<thead>
+								<tr>
+									<th class="text-center" style="width:15%; border: solid 1px #000;">Manpower</th>
+									<!--th class="text-center" style="width:15%; border: solid 1px #000;">User</th-->
+									<th class="text-center" style="width:30%; border: solid 1px #000;">Job Title</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Rate (Hours)</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Quantity</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Subtotal Amount</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Practical Amount</th>
+								</tr>
+						   </thead>
+						   <tbody class="sale_tbody">
+								<tr t-foreach="o.internal_budget_line" t-as="l">
+                                    <td class="text-left" style="border: solid 1px #000;">
+                                        <span t-field="l.employee_id"/>
+                                    </td>
+                                    <!--td class="text-left" style="border: solid 1px #000;">
+                                        <span t-field="l.user_id"/>
+                                    </td-->
+                                    <td class="text-left" style="border: solid 1px #000;">
+                                        <span t-field="l.job_id"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.rate_employee"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.internal_qty"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.subtotal_internal"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.practical_amount"/>
+                                    </td>
+                                </tr>
+                                <tr>
+									<td colspan="4" class="text-center" style="border-left:solid 1px #000;  border-bottom:solid 1px #000; font-weight: bold; border-top:solid 1px #000;">Total Amount And Practical</td>
+									<td class="text-right" style="border: solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_amount_internal"/>
+									</td>
+									<td class="text-right" style="border-bottom:solid 1px #000; border-top:solid 1px #000; border-right:solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_practical_internal"/>
+									</td>
+								</tr>
+								<tr>
+									<td colspan="4" class="text-center" style="border-left:solid 1px #000; border-bottom:solid 1px #000; font-weight: bold; border-top:solid 1px #000;">Total Timesheet</td>
+									<td colspan="2" class="text-right" style="border: solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_internal"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+				</div>  
+				<br/>
+				<div style="page-break-inside: avoid;">
+                 <div style="font-weight: bold; font-size:12px;">VENDOR BILL</div> 
+					<table class="table table-condensed" style="font-size:12px;" width="100%">
+							<thead>
+								<tr>
+									<th class="text-center" style="width:15%; border: solid 1px #000;">Product</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Unit Price</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Quantity</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Subtotal Amount</th>
+                                    <th class="text-center" style="width:10%; border: solid 1px #000;">Practical Amount</th>
+								</tr>
+						   </thead>
+						   <tbody class="sale_tbody">
+								<tr t-foreach="o.external_budget_line" t-as="l">
+                                    <td class="text-left" style="border: solid 1px #000;">
+                                        <span t-field="l.product_id"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.price_external"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.qty_external"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.subtotal_external"/>
+                                    </td>
+                                     <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.practical_amount"/>
+                                    </td>
+                                </tr>
+                                <tr>
+									<td colspan="3" class="text-center" style="border-left:solid 1px #000;  border-bottom:solid 1px #000; font-weight: bold; border-top:solid 1px #000;">Total Amount And Practical</td>
+									<td class="text-right" style="border: solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_amount_external"/>
+									</td>
+									<td class="text-right" style="border-bottom:solid 1px #000; border-top:solid 1px #000; border-right:solid 1px #000; font-weight: bold;">
+										<span t-field="o.other_external"/>
+									</td>
+								</tr>
+								<tr>
+									<td colspan="4" class="text-center" style="border-left:solid 1px #000; border-bottom:solid 1px #000; font-weight: bold; border-top:solid 1px #000;">Total Vendor Bill</td>
+									<td colspan="2" class="text-right" style="border: solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_external"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+				</div>  
+				<br/>
+                 <div style="page-break-inside: avoid;">
+                 <div style="font-weight: bold; font-size:12px;">EXPENSE REPORTS</div> 
+					<table class="table table-condensed" style="font-size:12px;" width="100%">
+							<thead>
+								<tr>
+									<th class="text-center" style="width:30%; border: solid 1px #000;">COA</th>
+                                    <th class="text-center" style="width:30%; border: solid 1px #000;">Description</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Price Unit</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Quantity</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Subtotal Amount</th>
+									<th class="text-center" style="width:10%; border: solid 1px #000;">Practical Amount</th>
+								</tr>
+						   </thead>
+						   <tbody class="sale_tbody">
+								<tr t-foreach="o.facilities_budget_line" t-as="l">
+                                    <td class="text-left" style="border: solid 1px #000;">
+                                        <span t-field="l.coa_id"/>
+                                    </td>
+                                     <td class="text-left" style="border: solid 1px #000;">
+                                        <span t-field="l.description"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.price_unit"/>
+                                    </td>
+                   	               <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.qty"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.subtotal_amount"/>
+                                    </td>
+                                    <td class="text-right" style="border: solid 1px #000;">
+                                        <span t-field="l.practical_amount"/>
+                                    </td>
+                                </tr>
+                                <tr>
+									<td colspan="4" class="text-center" style="border-left:solid 1px #000;  border-bottom:solid 1px #000; font-weight: bold; border-top:solid 1px #000;">Total Amount And Practical</td>
+									<td class="text-right" style="border: solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_amount_facilities"/>
+									</td>
+									<td class="text-right" style="border-bottom:solid 1px #000; border-top:solid 1px #000; border-right:solid 1px #000; font-weight: bold;">
+										<span t-field="o.total_practical_facilities"/>
+									</td>
+								</tr>
+								<tr>
+									<td colspan="4" class="text-center" style="border-left:solid 1px #000; border-bottom:solid 1px #000; font-weight: bold; border-top:solid 1px #000;">Total Expense Report</td>
+									<td colspan="2" class="text-right" style="border: solid 1px #000; font-weight: bold;">
+										Rp <span t-field="o.total_facilities"/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+<!-- 					<div class="row">
+						<div class="col-xs-12">
+		                    <div class="col-xs-3" style="text-align:center;border: 1px solid ; font-size:12px;">
+		                    <strong>Dibuat Oleh,</strong>
+		                    <br/>
+		                        <br/>
+		                        <br/>
+		                        (<span t-field="o.employee_id"/>)<br/>
+		                    </div>
+		                    <div class="col-xs-3" style="text-align:center;border: 1px solid ;border-left:0px; font-size:12px;">
+		                    <strong>Disetujui Oleh,</strong>
+		                    <br/>
+		                        <br/>
+		                        <br/>
+		                         (<span t-field="o.manager_id"/>)<br/>
+		                    </div>
+		                    <div class="col-xs-3" style="text-align:center;border: 1px solid ;border-left:0px; font-size:12px;">
+		                    <strong>Mengetahui,</strong>
+		                    <br/>
+		                        <br/>
+		                        <br/>
+		                        (Dir Ops)<br/>
+		                    </div>
+		                    <div class="col-xs-3" style="text-align:center;border: 1px solid;border-left:0px; font-size:12px;">
+		                    <strong>Disposisi,</strong>
+		                    <br/>
+		                        <br/>
+		                        <br/>
+		                        (HRD)<br/>
+		                    </div>
+		                </div>    
+				    </div> -->				
+                 </div>
+
+                </div>
+                </t>
+              </t>
+            </t>
+       
+        </template>
+
+</odoo>

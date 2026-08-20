@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+	<record id = "idea_wizard_form" model = "ir.ui.view">
+		<field name = "name">Comments &amp; Ratings</field>
+		<field name = "model">idea.wizard</field>
+		<field name = "arch" type = "xml">
+			<form>
+				<group string  = "Comments">
+					<field name="comments" nolabel="1" placeholder="Post your comments here.." required="1"/>
+	          	</group>
+	          	<group>
+	          		<group string="Rating">
+	          			<field name="rating" widget="priority" nolabel="1"/>
+	          		</group>
+	          		<group string="Attachments">
+	          			<field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+	          		</group>
+	          	</group>
+	          	<footer>
+	          		<button name="submit" string="Submit" type="object" class="oe_highlight"/> or
+	          		<button string="Cancel" special = "cancel"/>
+	          	</footer>
+		    </form>
+		</field>
+	</record>	
+	
+	<record id = "idea_wizard_greetings_form" model = "ir.ui.view">
+		<field name = "name">Voting Thanks</field>
+		<field name = "model">idea.wizard</field>
+		<field name = "arch" type = "xml">
+			<form>
+				<p><h2>Thanks for Voting</h2></p>
+				<footer>
+					<button string="Ok" type="object" class="oe_highlight" name="ok"/>
+				</footer>
+		    </form>
+		</field>
+	</record>		
+	
+	<record id = "idea_wizard_settings_form" model = "ir.ui.view">
+		<field name = "name">Changes Applied</field>
+		<field name = "model">idea.wizard</field>
+		<field name = "arch" type = "xml">
+			<form>
+				<p><h2>Changes applied successfully.</h2></p>
+				<footer>
+					<button string="Ok" type="object" class="oe_highlight" name="ok"/>
+				</footer>
+		    </form>
+		</field>
+	</record>		
+	
+</data>
+</odoo>

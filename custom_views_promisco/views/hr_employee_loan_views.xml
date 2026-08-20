@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: hr_employee_loan (4 views) -->
+
+        <record id="loan_employee_loan_form" model="ir.ui.view">
+            <field name="name">loan.employee.loan.form</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee.category</field>
+            <field name="inherit_id" ref="hr.view_employee_category_form"/>
+            <field name="arch" type="xml">
+                <!--<separator string="Employees" colspan="4" position="replace"/> -->
+                					<!--<field name="employee_ids" colspan="4" nolabel="1" position="replace"/> -->
+                					<xpath expr="//field[@name='name']" position="replace">
+                                        <group string="Tags" cols="4">
+                                            <field name="name"/>
+                						    <field name="allow_multiple_loan"/>
+                                        </group>
+                                        <group>
+                						<!-- <separator string="Employees" colspan="4"/> <field name="employee_ids" 
+                							colspan="4" nolabel="1"/> -->
+                						<separator string="Loan Policies" colspan="4"/>
+                						<field name="loan_policy" nolabel="1" colspan="4"/>
+                                        </group>
+                					</xpath>
+            </field>
+        </record>
+
+        <record id="account_payment_form_inherit" model="ir.ui.view">
+            <field name="name">account.payment.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='communication']" position="after">
+                                        <field name="installment" attrs="{'readonly' : [('state' ,'=', 'approve')], 'invisible': [('partner_type', '!=', 'customer')]}" domain="[('state', '!=', 'paid')]"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_salary_rule_form_inherit" model="ir.ui.view">
+            <field name="name">hr.salary.rule.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">hr.salary.rule</field>
+            <field name="inherit_id" ref="hr_payroll.hr_salary_rule_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/group/field[@name='appears_on_payslip']" position="after">
+                                <field name="is_loan_payment"/>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="loan_employee_extd_form" model="ir.ui.view">
+            <field name="name">loan.employee.extd.form</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                						<newline/>
+                						<field name="allow_multiple_loan"/>
+                						<field name="loan_defaulter"/>
+                					</xpath>
+                <!--					<page string="HR Settings" position="before"-->
+                					    <xpath expr="//sheet/notebook/page[3]" position="before">
+                						<page string="Loan Details">
+                							<group col="4" colspan="4">
+                								<field name="loan_ids" height="360" nolabel="1" colspan="4">
+                									<tree string="Loans">
+                										<field name="name"/>
+                										<field name="date_applied"/>
+                										<field name="date_approved"/>
+                										<field name="loan_type"/>
+                										<field name="int_rate" string="Rate"/>
+                										<field name="principal_amount"/>
+                										<field name="final_total"/>
+                										<field name="total_amount_paid"/>
+                										<field name="total_amount_due"/>
+                										<field name="state"/>
+                									</tree>
+                								</field>
+                							</group>
+                						</page>
+                						<page string="Loan Policies">
+                							<group col="4" colspan="4">
+                								<separator string="Loan Policies" colspan="4"/>
+                								<field name="loan_policy" nolabel="1" colspan="4"/>
+                							</group>
+                						</page>
+                						</xpath>
+                <!--					</page-->
+            </field>
+        </record>
+
+    </data>
+</odoo>

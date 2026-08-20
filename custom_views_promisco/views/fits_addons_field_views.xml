@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fits_addons_field (4 views) -->
+
+        <record id="hr_employee_form_inherit_timesheet_cost_new" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.timesheet.cost.new</field>
+            <field name="type">form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='active_group']" position="before">
+                                <group string="Timesheets Non OSA">
+                                    <field name="timesheet_cost_2"/>
+                                </group>
+                            </xpath>
+            </field>
+        </record>
+
+        <record id="hr_contract_form" model="ir.ui.view">
+            <field name="name">hr.contract.form</field>
+            <field name="type">form</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <!--                <field name="wage2"  position="after">-->
+                <!--                    <field name="tjgn_bpjs"/>-->
+                <!--                </field>-->
+                                <xpath expr="//group[@name='salary_and_advantages']" position="inside">
+                                    <field name="tjgn_bpjs"/>
+                                    <field name="asuransi"/>
+                                    <field name="advantages" nolabel="1" placeholder="Advantages..." colspan="2"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_payslip_form_inherit_potabsen" model="ir.ui.view">
+            <field name="name">hr.payslip.form.inherit.potabsen</field>
+            <field name="type">form</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='credit_note']" position="before">
+                                    <field name="potongan_absensi"/>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="report_payslip_inherit_absensi" model="ir.ui.view">
+            <field name="name">report_payslip_inherit_absensi</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="hr_payroll.report_payslip"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tr[td/strong[contains(text(),'Date To')]]" position="after">
+                            <tr>
+                                <td><strong>Potongan Absensi</strong></td>
+                                <td colspan="3">
+                                    <span t-field="o.potongan_absensi" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                                </td>
+                            </tr>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

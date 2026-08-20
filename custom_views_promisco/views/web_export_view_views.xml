@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_export_view (1 views) -->
+
+        <record id="web_export_view_assets" model="ir.ui.view">
+            <field name="name">web_export_view assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <script type="text/javascript" src="/web_export_view/static/src/js/web_export_view.js"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

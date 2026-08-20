@@ -1,0 +1,119 @@
+<openerp>
+    <data>
+        
+    	<!--record id="view_employee_form_inherit_attendance" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.attendance</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <field name="address_home_id" position="after">
+                      <field name="kehadiran"/>
+                      <field name="lbh_awal"/>
+                      <field name="terlambat"/>
+                      <field name="half_time"/>
+                </field>
+            </field>
+        </record-->
+        
+        <record id="view_attendance_form_inherit_month" model="ir.ui.view">
+            <field name="name">hr.attendance.form.inherit.month</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+            <field name="arch" type="xml">
+                <field name="check_out" position="after">
+                	  <field name="site_office" invisible="1"/>
+                      <field name="month_attendance" invisible="1"/>
+                      <field name="checkin_float" invisible="1"/>
+                      <field name="checkout_float" invisible="1"/>
+                      <field name="hari" invisible="1"/>
+                      <field name="lambat" invisible="0"/>
+                      <field name="pla" invisible="0"/>
+                      <field name="no_checkout" invisible="0"/>
+                    <!-- Penambahan Field Keterlambatan & PLA  -->
+                      <field name="lambat_15" invisible="0"/>
+                      <field name="lambat_lebih_15" invisible="0"/>
+<!--					  <field name="lambat_60" invisible="0"/>-->
+<!--					  <field name="lambat_75" invisible="0"/>-->
+<!--					  <field name="lambat_90" invisible="0"/>-->
+<!--					  <field name="lambat_105" invisible="0"/>-->
+<!--					  <field name="lambat_120" invisible="0"/>-->
+                      <field name="pla_15" invisible="0"/>
+                      <field name="pla_lebih_15" invisible="0"/>
+<!--					  <field name="pla_60" invisible="0"/>-->
+<!--					  <field name="pla_75" invisible="0"/>-->
+<!--					  <field name="pla_90" invisible="0"/>-->
+<!--					  <field name="pla_105" invisible="0"/>-->
+<!--					  <field name="pla_120" invisible="0"/>-->
+                </field>
+            </field>
+        </record>
+        
+        <record id="view_attendance_tree_inherit_month" model="ir.ui.view">
+            <field name="name">hr.attendance.tree.inherit.month</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+            <field name="arch" type="xml">
+                <field name="check_out" position="after">
+                	  <field name="site_office" invisible="1"/>
+                      <field name="month_attendance" invisible="1"/>
+                      <field name="tgl_attendance" invisible="1"/>
+                      <field name="checkin_float" invisible="1"/>
+                      <field name="checkout_float" invisible="1"/>
+                      <field name="hari" invisible="1"/>
+                      <field name="lambat" invisible="1"/>
+                      <field name="pla" invisible="1"/>
+                      <field name="no_checkout" invisible="0"/>
+                      <field name="hari_kerja" invisible="1"/>
+                      <field name="hari_libur" invisible="1"/>
+                    <!-- Penambahan Field Keterlambatan & PLA  -->
+                      <field name="lambat_15" invisible="0"/>
+                      <field name="lambat_lebih_15" invisible="0"/>
+<!--					  <field name="lambat_60" invisible="0"/>-->
+<!--					  <field name="lambat_75" invisible="0"/>-->
+<!--					  <field name="lambat_90" invisible="0"/>-->
+<!--					  <field name="lambat_105" invisible="0"/>-->
+<!--					  <field name="lambat_120" invisible="0"/>-->
+                      <field name="pla_15" invisible="0"/>
+                      <field name="pla_lebih_15" invisible="0"/>
+<!--					  <field name="pla_60" invisible="0"/>-->
+<!--					  <field name="pla_75" invisible="0"/>-->
+<!--					  <field name="pla_90" invisible="0"/>-->
+<!--					  <field name="pla_105" invisible="0"/>-->
+<!--					  <field name="pla_120" invisible="0"/>-->
+                </field>
+            </field>
+        </record>
+
+         <record id="hr_contract_koef_form_inherit" model="ir.ui.view">
+            <field name="name">hr.contract.koef.form.inherit</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <field name="wage" position="after">
+                    <field name="koef_lembur1"/>
+                    <field name="koef_lembur2"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="hr_ot_lembur_form_inherit" model="ir.ui.view">
+            <field name="name">hr.ot.lembur.form.inherit</field>
+            <field name="model">hr.overtime</field>
+            <field name="inherit_id" ref="hr_overtime_request.edit_ot_new"/>
+            <field name="arch" type="xml">
+                <field name="number_of_hours" position="after">
+                    <field name="jumlah_lembur1"/>
+                    <field name="jumlah_lembur2"/>
+                    <field name="amount_lembur1" invisible="1"/>
+                    <field name="amount_lembur2" invisible="1"/>
+                </field>
+                <field name="category_id" position="after">
+                    <!-- <field name="lembur_backup" groups="base.group_hr_manager"/> -->
+                    <field name="is_current_user_manager" invisible="1"/>
+                    <field name="lembur_backup" attrs="{'invisible': [('is_current_user_manager', '=', False)]}"/>
+                </field>
+            </field>
+        </record>
+        
+    </data>
+</openerp>

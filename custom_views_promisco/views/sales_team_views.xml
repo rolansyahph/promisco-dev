@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: sales_team (1 views) -->
+
+        <record id="sales_team_assets" model="ir.ui.view">
+            <field name="name">sales_team assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/sales_team/static/src/css/sales_team.css"/>
+                                <link rel="stylesheet" href="/sales_team/static/src/less/sales_team_dashboard.less"/>
+                                <script type="text/javascript" src="/sales_team/static/src/js/sales_team.js"/>
+                                <script type="text/javascript" src="/sales_team/static/src/js/sales_team_dashboard.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

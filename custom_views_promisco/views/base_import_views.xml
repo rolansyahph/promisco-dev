@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: base_import (1 views) -->
+
+        <record id="base_import_assets" model="ir.ui.view">
+            <field name="name">base_import assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/base_import/static/src/less/base_import.less"/>
+                                <script type="text/javascript" src="/base_import/static/lib/javascript-state-machine/state-machine.js"/>
+                                <script type="text/javascript" src="/base_import/static/src/js/base_import.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

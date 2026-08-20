@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+          <!--Import Log Attandance Finger-->
+         <record id="form_wizard_import_log_attandance" model="ir.ui.view">
+            <field name="name">form.wizard.log.attandance.form</field>
+            <field name="model">wizard.import.attandance</field>
+            <field name="arch" type="xml">
+                <form string="Import .XLS(x)">
+
+                    <group>
+                        <group>
+                            <field name="file_data" filename="file_name" widget="binary" required="1" class="oe_inline"/>
+                        </group>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                    
+                    <footer>
+                        <button string="Import" name="import_button" type="object" context="{'open_order': True}" class="btn-primary"/>
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_import_attandance_wiz" model="ir.actions.act_window">
+            <field name="name">Import Log Attandance Wizard</field>
+            <field name="res_model">wizard.import.attandance</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+     <menuitem id="menu_import_att"
+            name="Import Attandance Finger"  
+            action="action_import_attandance_wiz"
+            parent="add_log_attandance" 
+            sequence="1"/>	
+
+
+
+
+
+
+  </data>
+</odoo>

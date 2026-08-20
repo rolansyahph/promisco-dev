@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: project (3 views) -->
+
+        <record id="res_partner_task_buttons" model="ir.ui.view">
+            <field name="name">res.partner.task.buttons</field>
+            <field name="type">form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                                    <button class="oe_stat_button" type="action" name="144" context="{'search_default_partner_id': active_id, 'default_partner_id': active_id}" icon="fa-tasks">
+                                        <field string="Tasks" name="task_count" widget="statinfo"/>
+                                    </button>
+                                </div>
+            </field>
+        </record>
+
+        <record id="account_analytic_account_form_inherit" model="ir.ui.view">
+            <field name="name">account.analytic.account.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">account.analytic.account</field>
+            <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name=&quot;project&quot;]" position="inside">
+                                    <field name="use_tasks" groups="base.group_no_one"/>
+                                    <label for="use_tasks" groups="base.group_no_one"/>
+                                </xpath>
+                                <xpath expr="//div[@name='button_box']" position="inside">
+                                    <button class="oe_stat_button" type="object" name="projects_action" icon="fa-puzzle-piece" attrs="{'invisible': [('project_count', '=', 0)]}">
+                                        <field string="Projects" name="project_count" widget="statinfo"/>
+                                    </button>
+                                </xpath>
+            </field>
+        </record>
+
+        <record id="project_assets" model="ir.ui.view">
+            <field name="name">project assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/project/static/src/css/project.css"/>
+                                <script type="text/javascript" src="/project/static/src/js/project.js"/>
+                                <script type="text/javascript" src="/project/static/src/js/tour.js"/>
+                                <link rel="stylesheet" href="/project/static/src/less/project_dashboard.less"/>
+                
+                                <script type="text/javascript" src="/project/static/src/js/web_planner_project.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

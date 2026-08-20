@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+
+
+		<!-- Template for the Settings When Idea Junction is allowed to Create-->
+        <record id="template_settings_idea_activated" model="mail.template">
+            <field name="name">Idea Junction allowed to create</field>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="email_to">${(object.work_email or '')}</field>
+            <field name="subject">Idea Junction allowed to Create</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="user_signature" eval="True"/>
+            <field name="body_html"><![CDATA[
+				<div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; "> 
+					Hi ${object.name},<br><br>
+					The Idea Junction is allowed to create.<br>
+					Post your Ideas through Idea Junction. And receive the votings with Comments, ratings and muchmore.<br><br>
+					Thanks &amp; Regards,<br>
+					${user.name}
+				</div>
+            ]]></field>
+		</record> 
+		
+		<!-- Template for the Settings when Idea Junction is not allowed to Create -->
+        <record id="template_settings_idea_inactive" model="mail.template">
+            <field name="name">Idea Junction Not allowed to Create</field>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="email_to">${(object.work_email or '')}</field>
+            <field name="subject">Idea Junction Closed</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="user_signature" eval="True"/>
+            <field name="body_html"><![CDATA[
+				<div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; "> 
+					Hi ${object.name},<br><br>
+					The Idea Junction is closed and not allowed to create.<br>
+					Further pending actions can be continued until the Idea is closed.<br><br>
+					Thanks &amp; Regards,<br>
+					${user.name}
+				</div>
+            ]]></field>
+		</record> 		
+		
+        <!--Template to send Idea for Manager Approval-->
+        <record id="template_idea_approval" model="mail.template">
+            <field name="name">Idea sent for Approval</field>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="email_to">${(object.work_email or '')}</field>
+            <field name="subject">Approval request-Idea- ${ctx['name']} -by ${ctx['emp_name']}</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="user_signature" eval="True"/>
+            <field name="body_html"><![CDATA[
+				<div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; "> 
+					Hi,<br><br>
+					Following idea requires your approval for voting.<br>
+					Please approve/refuse the idea.<br><br>
+					Employee:${ctx['emp_name']}<br>
+					Idea title:${ctx['name']}<br>
+					Created on: ${ctx['date_created']}<br><br>
+					Thanks &amp; Regards,<br>
+					${user.name}
+				</div>
+            ]]></field>
+        </record>
+        
+        <!--Template for an Idea Approved by Manager-->
+        <record id="template_idea_approved_opened" model="mail.template">
+            <field name="name">Idea Request Approved and Opened</field>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="email_to">${(object.work_email or '')}</field>
+            <field name="subject">Vote for -${ctx['name']}- by ${ctx['emp_name']}</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="user_signature" eval="True"/>
+            <field name="body_html"><![CDATA[
+				<div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; "> 
+					Hi,<br><br>
+					Following idea is available for voting. Please log in to ERP to cast your vote.<br><br>
+					Idea Title: ${ctx['name']}<br>
+					Employee name: ${ctx['emp_name']}<br><br>
+					Thanks &amp; Regards,<br>
+					${user.name}					
+				</div>
+            ]]></field>
+        </record>        
+        
+        <!--Template for an Idea Rejected by Manager-->
+        <record id="template_idea_rejected" model="mail.template">
+            <field name="name">Idea Request Rejected</field>
+            <field name="email_from">${(user.email or '')|safe}</field>
+            <field name="email_to">${(object.employee_id.email or '')}</field>
+            <field name="subject">Idea Rejected -${object.name}- created by ${object.employee_id.name}</field>
+            <field name="model_id" ref="model_idea_junction"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="user_signature" eval="True"/>
+            <field name="body_html"><![CDATA[
+				<div style="font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; "> 
+					Hi,<br><br>
+					Following idea is Rejected.<br><br>
+					Idea Title: ${object.name}<br>
+					Employee name: ${object.employee_id.name}<br><br>
+					Thanks &amp; Regards,<br>
+					${user.name}
+				</div>
+            ]]></field>
+        </record>              
+        
+        
+
+</data>
+</odoo>

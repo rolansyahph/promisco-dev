@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: account_accountant (1 views) -->
+
+        <record id="account_assets" model="ir.ui.view">
+            <field name="name">account assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <script type="text/javascript" src="/account_accountant/static/src/js/tour.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

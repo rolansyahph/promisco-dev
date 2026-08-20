@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fits_project_budget_user,fits.project.budget,model_fits_project_budget,project.group_project_user,1,0,0,0
+access_fits_project_budget_manager,fits.project.budget,model_fits_project_budget,project.group_project_manager,1,1,1,1
+access_budget_line_internal_user,budget.line.internal,model_budget_line_internal,project.group_project_user,1,0,0,0
+access_budget_line_internal_manager,budget.line.internal,model_budget_line_internal,project.group_project_manager,1,1,1,1
+access_budget_line_external_user,budget.line.external,model_budget_line_external,project.group_project_user,1,0,0,0
+access_budget_line_external_manager,budget.line.external,model_budget_line_external,project.group_project_manager,1,1,1,1
+access_budget_line_facilities_user,budget.line.facilities,model_budget_line_facilities,project.group_project_user,1,0,0,0
+access_budget_line_facilities_manager,budget.line.facilities,model_budget_line_facilities,project.group_project_manager,1,1,1,1
+

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: hr (1 views) -->
+
+        <record id="hr_assets" model="ir.ui.view">
+            <field name="name">hr assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                            <link rel="stylesheet" href="/hr/static/src/less/hr.less"/>
+                        </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

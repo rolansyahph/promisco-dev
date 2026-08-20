@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <template id="balance_sheet_report">
+            <t t-call="report.external_layout">
+                <t t-set="data_report_margin_top" t-value="12"/>
+                <t t-set="data_report_header_spacing" t-value="9"/>
+                <t t-set="data_report_dpi" t-value="110"/>
+                <div class="page">
+                    <style type="text/css">
+                        .fits_report_content{
+                            font-size: 14px;
+                            font-family: 'Arial';
+                        }
+
+                        .fits_report_line_table {
+                            width:100%;
+                        }
+                        .fits_report_summary_table {
+                            width:100%;
+                            font-weight: bold;
+                        }
+
+                        .fits_report_line_main_tr {
+                            font-weight:bold;
+                            font-size: 14px;
+                            font-family: 'Arial';
+                            border-bottom:1px solid grey;
+                        }
+
+                        .fits_report_line_initial_tr {
+                            font-style:italic;
+                        }
+
+                        .fits_report_line_subtotal {
+                            font-weight:bold;
+                            background-color: white;
+                            border:1px solid grey;
+                        }
+
+                        .fits_report_line_section_header {
+                            background-color: #4472C4;
+                            color: white;
+                            font-weight: bold;
+                        }
+
+                        .fits_report_line_total {
+                            background-color: #D9E1F2;
+                            font-weight: bold;
+                        }
+
+                        .fits_report_line_balance {
+                            background-color: #A9D08E;
+                            font-weight: bold;
+                        }
+                    </style>
+
+                    <!-- Header -->
+                    <h2 class="text-center">Balance Sheet</h2>
+                    <p class="text-center">
+                        <t t-if="data and data.get('date_from') and data.get('date_to')">
+                            <span t-esc="data['date_from']"/> to <span t-esc="data['date_to']"/>
+                        </t>
+                        <t t-else="">
+                            Date range not specified
+                        </t>
+                    </p>
+
+                    <!-- Balance Sheet Table -->
+                    <table class="fits_report_line_table">
+                        <thead>
+                            <tr class="fits_report_line_main_tr">
+                                <th>Account Code</th>
+                                <th>Account Name</th>
+                                <t t-foreach="months" t-as="month">
+                                    <th class="text-right"><t t-esc="month"/></th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Assets Section -->
+                            <tr class="fits_report_line_section_header">
+                                <td colspan="2"><strong>ASSETS</strong></td>
+                                <td t-foreach="months" t-as="month" class="text-right"></td>
+                            </tr>
+
+                            <!-- Asset Accounts -->
+                            <t t-foreach="asset_accounts" t-as="account">
+                                <tr>
+                                    <td><t t-esc="account['code']"/></td>
+                                    <td><t t-esc="account['name']"/></td>
+                                    <t t-foreach="months" t-as="month">
+                                        <td class="text-right">
+                                            <t t-esc="account['monthly_balances'].get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+
+                            <!-- Asset Total -->
+                            <tr class="fits_report_line_total">
+                                <td colspan="2"><strong>Total Assets</strong></td>
+                                <t t-foreach="months" t-as="month">
+                                    <td class="text-right">
+                                        <strong t-esc="asset_totals.get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                    </td>
+                                </t>
+                            </tr>
+
+                            <!-- Liabilities Section -->
+                            <tr class="fits_report_line_section_header">
+                                <td colspan="2"><strong>LIABILITIES</strong></td>
+                                <td t-foreach="months" t-as="month" class="text-right"></td>
+                            </tr>
+
+                            <!-- Liability Accounts -->
+                            <t t-foreach="liability_accounts" t-as="account">
+                                <tr>
+                                    <td><t t-esc="account['code']"/></td>
+                                    <td><t t-esc="account['name']"/></td>
+                                    <t t-foreach="months" t-as="month">
+                                        <td class="text-right">
+                                            <t t-esc="account['monthly_balances'].get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+
+                            <!-- Liability Total -->
+                            <tr class="fits_report_line_total">
+                                <td colspan="2"><strong>Total Liabilities</strong></td>
+                                <t t-foreach="months" t-as="month">
+                                    <td class="text-right">
+                                        <strong t-esc="liability_totals.get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                    </td>
+                                </t>
+                            </tr>
+
+                            <!-- Equity Section -->
+                            <tr class="fits_report_line_section_header">
+                                <td colspan="2"><strong>EQUITY</strong></td>
+                                <td t-foreach="months" t-as="month" class="text-right"></td>
+                            </tr>
+
+                            <!-- Equity Accounts -->
+                            <t t-foreach="equity_accounts" t-as="account">
+                                <tr>
+                                    <td><t t-esc="account['code']"/></td>
+                                    <td><t t-esc="account['name']"/></td>
+                                    <t t-foreach="months" t-as="month">
+                                        <td class="text-right">
+                                            <t t-esc="account['monthly_balances'].get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+
+                            <!-- Equity Total -->
+                            <tr class="fits_report_line_total">
+                                <td colspan="2"><strong>Total Equity</strong></td>
+                                <t t-foreach="months" t-as="month">
+                                    <td class="text-right">
+                                        <strong t-esc="equity_totals.get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                    </td>
+                                </t>
+                            </tr>
+
+                            <!-- Final Balance -->
+                            <tr class="fits_report_line_balance">
+                                <td colspan="2"><strong>BALANCE</strong></td>
+                                <t t-foreach="months" t-as="month">
+                                    <td class="text-right">
+                                        <strong t-esc="balance_totals.get(month, 0.0)" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                    </td>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </template>
+
+        <report
+            id="fits_balance_sheet_pdf"
+            model="fits.balance.sheet"
+            string="Balance Sheet"
+            report_type="qweb-pdf"
+            name="fits_get_accounting_report_bs.balance_sheet_report"
+            file="fits_get_accounting_report_bs.balance_sheet_report"
+        />
+    </data>
+</odoo>

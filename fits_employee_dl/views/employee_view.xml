@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<openerp>
+    <data>
+        
+         <record id="view_employee_form_dl" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.dl</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+            	<field name="address_home_id" position="after">
+            		<label for="alamat_surat" string="Mailing Address"/>
+            		 <div class="o_address_format">
+                         <field name="alamat_surat" placeholder="Street..." class="o_address_street"/>
+                         <field name="kota_surat" placeholder="City" class="o_address_city"/>
+                         <field name="zip_surat" placeholder="ZIP" class="o_address_zip"/>
+                      </div>
+                </field>
+                <field name="identification_id" position="after">
+                	  <field name="tgl_habis_ktp"/>
+                	  <field name="nik" />
+                	  <field name="nid" invisible ="1"/>
+                      <field name="no_npwp"/>
+                      <field name="no_dplk" invisible ="1"/>
+                      <field name="no_sim"/>
+                </field>
+                <field name="calendar_id" position="before">
+                	  <field name="tgl_bergabung"/>
+                </field>
+                <field name="user_id" position="after">
+                	  <field name="status_employee"/>
+                </field>
+                <field name="marital" position="before">
+                	  <field name="status_sipil"/>
+					  <field name="field_officer"/>
+                </field>
+              
+                <field name="department_id" position="before"> 
+                	  <field name="devisi_id"/>
+                	  <field name="jabatan_id"/>
+                </field>
+            
+			<xpath expr="//notebook" position="inside">
+                    <page string="Account Bank">
+                    	<group string="Personal Number" invisible="1">
+                    		<group>
+                    		  <field name="no_pkwtt"/>
+		                	  <field name="tgl_pkwtt"/>
+		                	  <field name="no_pkwt"/>
+		                	  <field name="tgl_pkwt"/>
+		                	  <field name="no_pkwt_plus"/>
+		                	  <field name="tgl_pkwt_plus"/>	
+                    		</group>
+                    		<group >
+		                	  <field name="no_pkwt_update"/>
+		                	  <field name="tgl_pkwt_update"/>
+		                	  <field name="no_pmk"/>
+		                	  <field name="tgl_pmk"/>
+		                    </group>  
+		                </group>
+		                <group string="Account Bank">
+		                   <group>
+		                   	  <field name="bank_account_id"/>
+		                   </group>
+		                   <group>
+		                   	
+		                   </group>
+		                </group>
+	                         <!--group string="Account Bank">
+	                        	<field name="nama_rek"/>
+			                	<field name="no_rek"/>
+			                	<field name="bank_transfer"/>
+			                	<field name="cabang_bank"/>
+			                	<field name="kota_bank"/>
+	                         </group-->
+                
+                    </page>
+                </xpath>
+			<xpath expr="//notebook" position="inside">
+                    <page string="BPJS &amp; Insurance">
+                    	<group>
+<!--                     		<group string="Jamsostek"> 
+	                    		<field name="status_jamsostek"/>
+		                        <field name="no_jamsostek"/>
+                    			</group> -->
+                    		<group string="BPJS">
+	                    		<field name="status_bpjskes"/>
+		                        <field name="no_bpjs"/>
+		                        <field name="status_bpjstk"/>
+		                        <field name="no_bpjs_tk"/>
+                    		</group>
+                    		
+	                        <group string="Insurance">
+	                        	<field name="status_asuransi"/>
+		                        <field name="jenis_asuransi"/>
+		                        <field name="no_asuransi"/>
+		                        <field name="no_peserta"/>
+	                        </group>
+	                        <group>
+	                        <group>
+                    			
+	                        	
+	                        </group>
+                    		</group>
+                    	</group>
+                    </page>
+                </xpath>
+			<xpath expr="//notebook" position="inside">
+                    <page string="Experience">
+                    	   <group string="Education" >
+	                    		 <field name="line_study_ids" nolabel="1">    
+	                                <tree string="Education" editable="bottom">
+	                                    <field name="jenjang_pendidikan"/>
+	                                    <field name="year_start"/>
+									    <field name="year_to"/>
+									    <field name="name"/>
+									    <field name="gelar"/>
+									    <field name="kota"/>
+									    <field name="negara"/>
+	                              </tree> 
+                          		</field>  
+                    		</group>
+	                        <group string="Work Experience" >
+	                    		 <field name="line_work_ids" nolabel="1">    
+	                                <tree string="Work Experience" editable="bottom">
+									    <field name="date_start"/>
+									    <field name="date_finish"/>
+									    <field name="jabatan"/>
+									    <field name="perusahaan"/>
+									    <field name="keterangan"/>
+	                              </tree> 
+                          		</field>  
+                    		</group>
+                    		<group string="Training Experience" >
+	                    		 <field name="line_training_ids" nolabel="1">    
+	                                <tree string="Training Experience" editable="bottom">
+									    <field name="nama_training"/>
+									    <field name="penyelenggara"/>
+									    <field name="tahun_training"/>
+									    <field name="nilai"/>
+									    <field name="keterangan1"/>
+	                              </tree> 
+                          		</field>  
+                    		</group>
+                    		<group string="Certificate of Expertise" >
+	                    		 <field name="line_certificate_ids" nolabel="1">    
+	                                <tree string="Certificate of Expertise" editable="bottom">
+									    <field name="jenis"/>
+									    <field name="lembaga"/>
+									    <field name="tahun_sertifikasi"/>
+									    <field name="predikat"/>
+									    <field name="klasifikasi"/>
+	                              </tree> 
+                          		</field>  
+                    		</group>
+                    		
+                    </page>
+                    <page string="Internal Work Experience" invisible="1">
+                    	   <group>
+	                    		 <field name="line_work_internal_ids" nolabel="1">    
+	                                <tree string="Internal Work" editable="bottom">
+	                                    <field name="date_start"/>
+									    <field name="date_finish"/>
+									    <field name="jabatan"/>
+									    <field name="perusahaan"/>
+	                              </tree> 
+                          		</field>  
+                    		</group>
+                    </page>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Other Information">
+                    	<group>
+                    		 <group>
+		                      <field name="agama"/>
+		                	  <field name="gol_darah"/>
+		                	  <field name="pendidikan_terakhir"/>
+		                	  <field name="tgl_pensiun"/>
+		                	  <field name="tgl_keluar"/>
+		                    </group> 
+	                        <group invisible="1">
+	                     	  <field name="capability_id"/>
+		                	  <field name="grade_id"/>
+		                	  <field name="keahlian_id"/>
+		                	  <field name="project_ids" invisible="1"/>
+	                        </group>
+                    	</group>
+                    	<group string="Emergency Contact" >
+	                    		 <field name="emergency_ids" nolabel="1">    
+	                                <tree string="Contact Person" editable="bottom">
+	                                    <field name="name"/>
+									    <field name="hubungan"/>
+									    <field name="no_telp"/>
+									    <field name="alamat"/>
+	                              </tree> 
+                          		</field>  
+                    	   </group>
+                    </page>
+                    <page string ="Resume Biografi">
+                    	<group string="Resume Biografi">
+							<field name= "resume_biografi" nolabel="1"/>
+						</group>	
+					</page>
+                </xpath>
+            </field>
+        </record>
+        
+         <record id="view_employee_form_inherit_contract" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.contract</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr_contract.hr_hr_employee_view_form2"/>
+            <field name="arch" type="xml">
+                 <field name="bank_account_id" position="replace"/>
+            </field>
+        </record>
+        
+    </data>
+</openerp>

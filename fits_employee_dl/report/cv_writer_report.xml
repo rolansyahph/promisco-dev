@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="hr_employee_print_cv_writer"
+        string="Print CV Writer" 
+        model="hr.employee"
+        report_type="qweb-pdf"
+        name="fits_employee_dl.print_employee_cv_writer"
+        file="fits_employee_dl.print_employee_cv_writer"/>   
+
+    <template id="print_employee_cv_writer">
+            <t t-call="report.html_container"> 
+                <t t-foreach="docs" t-as="o">
+                     <t t-call="report.external_layout">
+                     	
+                        <div class="page">
+                   
+                    
+                    <u><h3 class="text-center">
+                       BIODATA KARYAWAN
+                    </h3></u>
+                    <br/>
+                    <div style=" background-color: #3498DB; color:#fff !important; font:15px lucida-console,sans-serif !important;">
+		               <strong>&#160;&#160;<span>Data Pribadi</span></strong>
+		            </div>
+		            <div class="row">
+						   <div style="padding-left:20px;">
+							  <div  class="col-xs-3">
+			                      <div class="row">Nama </div>
+			                      <div class="row">No.KTP </div>
+			                      <div class="row">Jenis Kelamin</div>
+			                      <div class="row">Tempat Lahir</div>
+			                      <div class="row">Tgl Lahir</div>
+			                      <div class="row">Agama</div>
+			                      <div class="row">Status Pernikahan</div>
+			                      <div class="row">Alamat Rumah</div>
+			                      <div class="row">No.Telp.Genggam</div>
+			                      <div class="row">Alamat Email</div>
+		                      </div>
+		                      <div class="col-xs-6">
+			                      <div class="row">:&#160;<span t-field="o.name"/></div>
+			                      <div class="row">:&#160;<span t-field="o.identification_id"/></div>
+			                      <div class="row">:&#160;<span t-field="o.gender"/></div>
+		                          <div class="row">:&#160;<span t-field="o.place_of_birth"/></div>
+		                           <div class="row">:&#160;<span t-field="o.birthday"/></div>
+			                      <div class="row">:&#160;<span t-field="o.agama"/></div>
+			                      <div class="row">:&#160;<span t-field="o.marital"/></div>
+		                          <div class="row">:&#160;<span t-field="o.address_home_id.street"/></div>
+		                          <div class="row">:&#160;<span t-field="o.mobile_phone"/></div>
+		                          <div class="row">:&#160;<span t-field="o.work_email"/></div>
+			                  </div>
+			                   <div class="col-xs-3">
+			                   	  <br/>
+			                      <div style="padding-right:20px;"><span t-field="o.image_medium" t-field-options="{&quot;widget&quot;: &quot;image&quot;}"/></div>
+			                  </div>
+						    </div>					
+						</div>
+						<br/>
+						   <div style="page-break-inside: avoid;">
+				           <div style=" background-color: #3498DB; color:#fff !important; font:15px lucida-console,sans-serif !important;">
+		               		<strong>&#160;&#160;<span>Data Kepegawaian</span></strong>
+				            </div>
+				            <div class="row">
+								   <div style="padding-left:20px;">
+									  <div  class="col-xs-3">
+					                      <div class="row">NID</div>
+					                      <div class="row">Tanggal Masuk</div>
+					                      <!--div class="row">Divisi</div-->
+					                      <div class="row">Department</div>
+					                      <div class="row">Jabatan</div>
+					                      <div class="row">Status Karyawan</div>
+					                      <div class="row">Catatan</div>
+				                      </div>
+				                      <div class="col-xs-9">
+					                      <div class="row">:&#160;<span t-field="o.nid"/></div>
+					                      <div class="row">:&#160;<span t-field="o.tgl_bergabung"/></div>
+					                      <!--div class="row">:&#160;<span t-field="o.devisi_id.name"/></div-->
+					                      <div class="row">:&#160;<span t-field="o.department_id.name"/></div>
+				                          <div class="row">:&#160;<span t-field="o.job_id.name"/></div>
+					                      <div class="row">:
+					                        <t t-foreach="o.category_ids" t-as="s">
+												<span t-field="s.name"/>	
+										    </t>
+					                      </div>
+				                          <div class="row">:&#160;<span t-field="o.notes"/></div>
+					                  </div>
+								    </div>					
+								</div>
+								</div>
+                          <br/>
+                           <div style="page-break-inside: avoid;">
+					           <div style=" background-color: #3498DB; color:#fff !important; font:15px lucida-console,sans-serif !important;">
+			               		<strong>&#160;&#160;<span>Data Pendidikan</span></strong>
+					            </div>
+					            <div class="row">
+									   <div style="padding-left:20px;">
+										  <div  class="col-xs-3">
+						                      <div class="row">Pendidikan Terakhir</div>
+						                      <div class="row">Riwayat Pendidikan</div>
+					                      </div>
+					                      <div class="col-xs-9">
+						                      <div class="row">:&#160;<span t-field="o.pendidikan_terakhir"/></div>
+					                          <div class="row">:&#160;</div>
+					                      </div>
+						                </div>
+						         </div>	<br/>
+					                           <table class="table table-condensed" style="font-size:12px;" width="70%">
+													<thead>
+														<tr>
+															<th class="text-center" style="width:5%; border: solid 1px #000;">No</th>
+															<th class="text-center" style="width:20%; border: solid 1px #000;">Jenjang Pendidikan</th>
+															<th class="text-center" style="width:10%; border: solid 1px #000;">Tahun Masuk</th>
+															<th class="text-center" style="width:10%; border: solid 1px #000;">Tahun Keluar</th>
+															<th class="text-center" style="width:25%; border: solid 1px #000;">Nama Institusi</th>
+															<th class="text-center" style="width:10%; border: solid 1px #000;">Gelar</th>
+															<th class="text-center" style="width:10%; border: solid 1px #000;">Kota</th>
+															<th class="text-center" style="width:10%; border: solid 1px #000;">Negara</th>
+														</tr>
+												   </thead>
+												   <tbody class="sale_tbody">
+															<t t-foreach="o.line_study_ids" t-as="s">
+																<tr>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-esc="s_index + 1"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.jenjang_pendidikan"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.year_start"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.year_to"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.name"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.gelar"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.kota"/>
+																	</td>
+																	<td class="text-center" style="border: solid 1px #000;">
+																		<span t-field="s.negara"/>
+																	</td>
+																</tr>
+															</t>
+															<tr t-if="len(o.line_study_ids)== 0" >
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+																	<td style="border: solid 1px #000;">&#160;</td>
+															</tr>
+													</tbody>
+											</table>
+						              			
+									</div>
+					
+								<br/>
+							<div style="page-break-inside: avoid;">
+						 <div style=" background-color: #3498DB; color:#fff !important; font:15px lucida-console,sans-serif !important;">
+		               		<strong>&#160;&#160;<span>Kontak Pada Saat Darurat</span></strong>
+			            </div>
+			             <br/>
+					 		<table class="table table-condensed" style="font-size:12px;" width="70%">
+								<thead>
+									<tr>
+										<th class="text-center" style="width:5%; border: solid 1px #000;">No</th>
+										<th class="text-center" style="width:30%; border: solid 1px #000;">Nama</th>
+										<th class="text-center" style="width:15%; border: solid 1px #000;">Hubungan</th>
+										<th class="text-center" style="width:15%; border: solid 1px #000;">No Telp</th>
+										<th class="text-center" style="width:35%; border: solid 1px #000;">Alamat</th>
+									</tr>
+										</thead>
+											<tbody class="sale_tbody">
+												<t t-foreach="o.emergency_ids" t-as="c">
+													<tr>
+														<td class="text-center" style="border: solid 1px #000;">
+															<span t-esc="c_index + 1"/>
+														</td>
+														<td class="text-left" style="border: solid 1px #000;">
+															<span t-field="c.name"/>
+														</td>
+														<td class="text-center" style="border: solid 1px #000;">
+															<span t-field="c.hubungan"/>
+														</td>
+														<td class="text-right" style="border: solid 1px #000;">
+															<span t-field="c.no_telp"/>
+														</td>
+														<td class="text-left" style="border: solid 1px #000;">
+															<span t-field="c.alamat"/>
+														</td>
+														</tr>
+													</t>
+														<tr t-if="len(o.emergency_ids)== 0" >
+															<td style="border: solid 1px #000;">&#160;</td>
+															<td style="border: solid 1px #000;">&#160;</td>
+															<td style="border: solid 1px #000;">&#160;</td>
+															<td style="border: solid 1px #000;">&#160;</td>
+															<td style="border: solid 1px #000;">&#160;</td>
+														</tr>
+													</tbody>
+											</table>
+										</div>					
+							<br/>
+							<div style="page-break-inside: avoid;">
+								<div style=" background-color: #3498DB; color:#fff !important; font:15px lucida-console,sans-serif !important;">
+			               		<strong>&#160;&#160;<span>Lampiran</span></strong>
+					            </div>
+					            <br/>
+					            <div class="row">
+									   <div style="padding-left:20px;">
+										  <div  class="col-xs-7">
+						                      <t t-foreach="o.document_ids" t-as="d">
+						                      	<div><span t-field="d.name"/></div>
+						                      	<div><span t-field="d.document" t-field-options="{&quot;widget&quot;: &quot;image&quot;}"/></div>
+										        <br/>
+						                      	</t>
+					                      </div>
+									    </div>					
+								</div>
+							</div>
+							<p style="page-break-before:always;"> 
+							<u><h3 class="text-center">
+				                       PENGALAMAN KERJA
+				                </h3></u>
+				                <br/>
+
+									<div class="row" t-foreach="o.project_ids" t-as="l">
+										<div style="padding-left:20px;">
+											<div  class="col-xs-3">
+									           <div class="row">Project Name</div>
+									           <div class="row">Start</div>
+									           <div class="row">Finish</div>
+									           <div class="row">Deskripsi Project</div>
+									           <div class="row">&#160;</div>
+								            </div>
+								            <div class="col-xs-9">
+									           <div class="row">:&#160;<span t-field="l.name"/></div>
+									           <div class="row">:&#160;<span t-field="l.date_start"/></div>
+									           <div class="row">:&#160;<span t-field="l.date"/></div>
+								               <div class="row">:&#160;<span t-field="l.description"/></div>
+								               <div class="row">&#160;</div>      
+									         </div>
+										</div>					
+								    </div>
+							</p>
+                		</div>
+                    </t>
+                </t>
+            </t>
+       
+        </template>
+</odoo>

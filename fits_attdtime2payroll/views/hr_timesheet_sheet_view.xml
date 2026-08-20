@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+         <record id="hr_timesheet_sheet_sheet_view_forms" model="ir.ui.view">
+            <field name="name">Inherit : Summary Sign In Info</field>
+            <field name="model">hr_timesheet_sheet.sheet</field>
+            <field name="inherit_id" ref="hr_timesheet_sheet.hr_timesheet_sheet_form"/>
+            <field name="arch" type="xml">
+            	<xpath expr="/form/sheet/notebook/page[3]/field[@name='period_ids']/tree/field[@name='name']" position="after">
+            		<field name="first_sign_in" invisible ='0'/>
+        			<field name="last_sign_out" invisible ='0'/>	
+        		</xpath>
+        		<xpath expr="/form/sheet/notebook/page[3]/field[@name='period_ids']/tree/field[@name='total_attendance']" position="after">
+        			<field name="attendance_float" invisible ='1'/>
+            		<field name="hadir" invisible ='1' sum="Total Hadir"/>
+            		<field name="site_office" invisible ='1' sum="Total Site"/>
+            		<field name="work_day" invisible ='0' sum="Total Workday"/>
+            		<field name="holiday" invisible ='0' sum="Total Holiday"/>
+            		<field name="no_checkout" invisible ='1' sum="Total Checkout"/>
+            		<field name="lambat" invisible ='1' sum="Total T"/>
+            		<field name="pla" invisible ='1' sum="Total PLA"/>
+        			<field name="hdl" invisible ='1' sum="Total HDL"/>
+					<!-- Penambahan Field Keterlambatan & PLA  -->
+					<field name="lambat_15" invisible="0"/>
+					<field name="lambat_lebih_15" invisible="0"/>
+<!--					<field name="lambat_60" invisible="0"/>-->
+<!--					<field name="lambat_75" invisible="0"/>-->
+<!--					<field name="lambat_90" invisible="0"/>-->
+<!--					<field name="lambat_105" invisible="0"/>-->
+<!--					<field name="lambat_120" invisible="0"/>-->
+					<field name="pla_15" invisible="0"/>
+					<field name="pla_lebih_15" invisible="0"/>
+<!--					<field name="pla_60" invisible="0"/>-->
+<!--					<field name="pla_75" invisible="0"/>-->
+<!--					<field name="pla_90" invisible="0"/>-->
+<!--					<field name="pla_105" invisible="0"/>-->
+<!--					<field name="pla_120" invisible="0"/>-->
+        		</xpath>
+            </field>
+        </record>
+
+	</data>
+</openerp>

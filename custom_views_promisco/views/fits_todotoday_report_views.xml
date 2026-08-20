@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: fits_todotoday_report (1 views) -->
+
+        <record id="project_planned_form_view_inherit" model="ir.ui.view">
+            <field name="name">project.planned.form.view.inherit</field>
+            <field name="type">form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <field name="user_id" position="after">
+                                    <field name="total_planned"/>
+                                    <field name="total_efective"/>
+                			</field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: report (4 views) -->
+
+        <record id="ir_actions_report_xml_form_inherit" model="ir.ui.view">
+            <field name="name">ir.actions.report.xml.form.inherit</field>
+            <field name="type">form</field>
+            <field name="model">ir.actions.report.xml</field>
+            <field name="inherit_id" ref="base.act_report_xml_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='report_name']" position="after">
+                                        <field name="print_report_name"/>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="act_report_xml_view_inherit" model="ir.ui.view">
+            <field name="name">act_report_xml_view_inherit</field>
+            <field name="type">form</field>
+            <field name="model">ir.actions.report.xml</field>
+            <field name="inherit_id" ref="base.act_report_xml_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='report_type']" position="after">
+                                        <field name="paperformat_id" attrs="{'invisible':[('report_type','not in',['qweb-pdf'])]}"/>
+                                    </xpath>
+                                    <xpath expr="//div[@class='oe_button_box']" position="inside">
+                                        <button type="object" class="oe_stat_button" string="QWeb views" name="associated_view" attrs="{'invisible':[('report_type', 'not in', ['qweb-pdf', 'qweb-html'])]}" icon="fa-code"/>
+                                    </xpath>
+            </field>
+        </record>
+
+        <record id="base_config_settings_inherited" model="ir.ui.view">
+            <field name="name">base.config.settings.inherited</field>
+            <field name="type">form</field>
+            <field name="model">base.config.settings</field>
+            <field name="inherit_id" ref="base_setup.view_general_configuration"/>
+            <field name="arch" type="xml">
+                <group name="report" position="inside">
+                                    <label for="paperformat_id"/>
+                                    <div>
+                                        <field name="paperformat_id" class="oe_inline" required="1"/>
+                                        <button name="94" string="Preview Internal Report" type="action"/>
+                                        <button name="95" string="Preview External Report" type="action"/>
+                                        <button name="edit_external_header" string="Edit external header" type="object" class="oe_link"/>
+                                        <button name="edit_external_footer" string="Edit external footer" type="object" class="oe_link"/>
+                                        <button name="edit_internal_header" string="Edit internal header" type="object" class="oe_link"/>
+                                    </div>
+                                </group>
+            </field>
+        </record>
+
+        <record id="report_assets" model="ir.ui.view">
+            <field name="name">report assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <script type="text/javascript" src="/report/static/src/js/qwebactionmanager.js"/>
+                                <script type="text/javascript" src="/report/static/src/js/utils.js"/>
+                                <script type="text/javascript" src="/report/static/src/js/client_action.js"/>
+                                <link rel="stylesheet" type="text/less" href="/report/static/src/less/report_backend.less"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

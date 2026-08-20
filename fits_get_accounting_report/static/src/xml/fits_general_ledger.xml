@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="FitsDynamicGlMain">
+        <div class="fits-main-container">
+            <div class="fits-filter-container">
+                <div class="fits-control-panel">
+                </div>
+            </div>
+            <div class="fits-data-container">
+                <div class="fits-data-container-orig">
+                </div>
+                <div id="fits-loader" class="fits-loader">
+                    <div id="fits-top" class="fits-top"></div>
+                    <div id="fits-bottom" class="fits-bottom"></div>
+                    <div id="fits-line" class="fits-line"></div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="FitsFilterSection">
+        <div class="fits-search-view">
+            <div class="fits-search-options">
+                <div class="fits-search-date">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                        <span class="fa fa-calendar" title="Dates" role="img" aria-label="Dates"></span>
+                        Custom
+                    </a>
+                    <div class="dropdown-menu fits-filters-menu" role="menu">
+                        <div class="o_foldable_menu o_closed_menu o_account_report_search" data-filter="custom_filter_date">
+                            <label class="custom-date" for="date_from">Start Date :</label>
+                            <div class="form-group custom-date">
+                                <div class="o_datepicker" aria-atomic="true" id="datepicker10" data-target-input="nearest">
+                                    <input type="text" id="date_from"></input>
+                                </div>
+                            </div>
+                            <label class="custom-date" for="date_to">End Date :</label>
+                            <div class="form-group custom-date">
+                                <div class="o_datepicker" aria-atomic="true" id="datepicker11" data-target-input="nearest">
+                                    <input type="text" id="date_to"></input>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fits-search-journal">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="fa fa-book"></span>
+                        Journals:
+                    </a>
+                    <select class="dropdown-menu fits-filters-menu journal-multiple" name="states[]" multiple="multiple">
+                        <t t-foreach="filter_data.journals_list" t-as="journal">
+                            <option t-attf-value="{{journal[0]}}"><t t-esc="journal[1]"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="fits-search-account">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="fa fa-user"></span>
+                        Accounts:
+                    </a>
+                    <select class="dropdown-menu fits-filters-menu account-multiple" name="states[]" multiple="multiple">
+                        <t t-foreach="filter_data.accounts_list" t-as="account">
+                            <option t-attf-value="{{account[0]}}"><t t-esc="account[1]"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="fits-search-partner">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="fa fa-users"></span>
+                        Partners:
+                    </a>
+                    <select class="dropdown-menu fits-filters-menu partner-multiple" name="states[]" multiple="multiple">
+                        <t t-foreach="filter_data.partners_list" t-as="partner">
+                            <option t-attf-value="{{partner[0]}}"><t t-esc="partner[1]"/></option>
+                        </t>
+                    </select>
+                </div>
+                <div class="fits-search-divisi">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="fa fa-building"></span>
+                        Division:
+                    </a>
+                    <select class="dropdown-menu py-filters-menu divisi-multiple" name="states[]" multiple="multiple">
+                        <t t-if="filter_data.divisi_list">
+                            <t t-foreach="filter_data.divisi_list" t-as="divisi">
+                                <option t-attf-value="{{divisi[0]}}"><t t-esc="divisi[1]"/></option>
+                            </t>
+                        </t>
+                    </select>
+                </div>
+                <div class="fits-search-branch">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="fa fa-sitemap"></span>
+                        Branch:
+                    </a>
+                    <select class="dropdown-menu py-filters-menu branch-multiple" name="states[]" multiple="multiple">
+                        <t t-if="filter_data.branch_list">
+                            <t t-foreach="filter_data.branch_list" t-as="branch">
+                                <option t-attf-value="{{branch[0]}}"><t t-esc="branch[1]"/></option>
+                            </t>
+                        </t>
+                    </select>
+                </div>
+                <div class="fits-search-extra">
+                    <a type="button" class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="fa fa-filter"></span>
+                        Options:
+                    </a>
+                    <select class="dropdown-menu py-filters-menu extra-multiple" name="states[]" multiple="multiple">
+                        <option value="include_details" selected="selected">Include Details</option>
+                        <option value="initial_balance">Initial Balance</option>
+                        <option value="bal_not_zero">With Balance not Zero</option>
+                    </select>
+                </div>
+            </div>
+            <div class="fits-search-buttons">
+                <button type="button" id="filter_apply_button" class="btn fits-btn-secondary" action="apply_filter" style="position: relative;">Apply</button>
+                <button type="button" id="xlsx" class="btn fits-btn-xlsx" action="export_xlsx" style="position: relative;">XLSX</button>
+            </div>
+        </div>
+    </t>
+    <t t-name="FitsDataSection">
+        <div class="fits-data-table-div">
+            <table id="data-lines" class="fits-data-table" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th>COA</th>
+                        <th>Account Name</th>
+                        <th class="fits-amt-head">Debit</th>
+                        <th class="fits-amt-head">Credit</th>
+                        <th class="fits-amt-head">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="account_data" t-as="account">
+                        <tr class="fits-mline py-mline" data-toggle="collapse"
+                            t-att-data-account-id="account_data[account]['id']"
+                            t-attf-data-target=".a{{account_data[account]['id']}}">
+                            <td><t t-esc="account_data[account]['code']"/></td>
+                            <td><t t-esc="account_data[account]['name']"/></td>
+                            <td class="fits-amt">
+                                <t t-raw="account_data[account]['debit']"/>
+                            </td>
+                            <td class="fits-amt">
+                                <t t-raw="account_data[account]['credit']"/>
+                            </td>
+                            <td class="fits-amt">
+                                <t t-raw="account_data[account]['balance']"/>
+                            </td>
+                        </tr>
+                        <tr t-attf-class="a{{account_data[account]['id']}} collapse">
+                            <td colspan="5">
+                                <t t-if="account_data[account]['company_currency_id']">
+                                    <t t-set="company_currency_id" t-value="account_data[account]['company_currency_id']"/>
+                                </t>
+                                <div class="fits-mline-table-div">
+                                    <t t-if="account_data[account]['lines'] and account_data[account]['lines'].length > 0">
+                                        <table class="fits-mline-data-table display compact">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>JRNL</th>
+                                                    <th>Partner</th>
+                                                    <th>No Transaksi</th>
+                                                    <th>Division</th>
+                                                    <th>Branch</th>
+                                                    <th>Analytic Account</th>
+                                                    <th>Reference</th>
+                                                    <th>Move</th>
+                                                    <th>Entry Label</th>
+                                                    <th class="fits-amt-head">Debit</th>
+                                                    <th class="fits-amt-head">Credit</th>
+                                                    <th class="fits-amt-head">Balance</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="account_data[account]['lines']" t-as="line">
+                                                    <t t-set="style" t-value="''"/>
+                                                    <t t-if="line.move_name == 'Initial Balance'">
+                                                        <t t-set="style" t-value="'font-style: italic;'"/>
+                                                    </t>
+                                                    <t t-if="line.move_name == 'Ending Balance'">
+                                                        <t t-set="style" t-value="'font-style: italic;'"/>
+                                                    </t>
+                                                    <tr>
+                                                        <td>
+                                                            <t t-if="line.ldate">
+                                                                <div class="dropdown">
+                                                                    <a data-toggle="dropdown" href="#">
+                                                                        <span data-id="17">
+                                                                            <t t-esc="line.ldate"/>
+                                                                        </span>
+                                                                        <i class="fa fa-caret-down" role="img" aria-label="Unfolded" title="Unfolded"></i>
+                                                                    </a>
+                                                                    <span data-id="17"></span>
+                                                                    <ul class="dropdown-menu" role="menu">
+                                                                        <t t-if="line.move_name">
+                                                                            <li role="presentation">
+                                                                                <a role="menuitem" class="view-source" tabindex="-1"
+                                                                                   action="open_document" t-att-data-move-id="line.move_id">
+                                                                                    View Source move
+                                                                                </a>
+                                                                            </li>
+                                                                        </t>
+                                                                    </ul>
+                                                                </div>
+                                                            </t>
+                                                        </td>
+                                                        <td><t t-esc="line.lcode"/></td>
+                                                        <td><t t-esc="line.partner_name"/></td>
+                                                        <td><t t-esc="line.no_transaksi"/></td>
+                                                        <td><t t-esc="line.divisi_name"/></td>
+                                                        <td><t t-esc="line.branch_name"/></td>
+                                                        <td><t t-esc="line.analytic_name || ''"/></td>
+                                                        <td><t t-esc="line.lref"/></td>
+                                                        <td t-att-style="style"><t t-esc="line.move_name"/></td>
+                                                        <td t-att-style="style"><t t-esc="line.lname"/></td>
+                                                        <td class="fits-amt" t-att-style="style">
+                                                            <t t-raw="line.debit"/>
+                                                        </td>
+                                                        <td class="fits-amt" t-att-style="style">
+                                                            <t t-raw="line.credit"/>
+                                                        </td>
+                                                        <td class="fits-amt" t-att-style="style">
+                                                            <t t-raw="line.balance"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                </div>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+    <t t-name="FitsSubSection">
+        <div class="fits-mline-table-div">
+            <table class="fits-mline-data-table display compact">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>JRNL</th>
+                        <th>Partner</th>
+                        <th>No Transaksi</th>
+                        <th>Division</th>
+                        <th>Branch</th>
+                        <th>Analytic Account</th>
+                        <th>Reference</th>
+                        <th>Move</th>
+                        <th>Entry Label</th>
+                        <th class="fits-amt-head">Debit</th>
+                        <th class="fits-amt-head">Credit</th>
+                        <th class="fits-amt-head">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="account_data" t-as="account_line">
+                        <t t-set="style" t-value="''"/>
+                        <t t-if="account_line.move_name == 'Initial Balance'">
+                            <t t-set="style" t-value="'font-style: italic;'"/>
+                        </t>
+                        <t t-if="account_line.move_name == 'Ending Balance'">
+                            <t t-set="style" t-value="'font-style: italic;'"/>
+                        </t>
+                        <tr>
+                            <td>
+                                <t t-if="account_line.ldate">
+                                    <div class="dropdown">
+                                        <a data-toggle="dropdown" href="#">
+                                            <span data-id="17">
+                                                <t t-esc="account_line.ldate"/>
+                                            </span>
+                                            <i class="fa fa-caret-down" role="img" aria-label="Unfolded" title="Unfolded"></i>
+                                        </a>
+                                        <span data-id="17"></span>
+                                        <ul class="dropdown-menu" role="menu">
+                                            <t t-if="account_line.move_name">
+                                                <li role="presentation">
+                                                    <a role="menuitem" class="view-source" tabindex="-1"
+                                                       action="open_document" t-att-data-move-id="account_line.move_id">
+                                                        View Source move
+                                                    </a>
+                                                </li>
+                                            </t>
+                                        </ul>
+                                    </div>
+                                </t>
+                            </td>
+                            <td><t t-esc="account_line.lcode"/></td>
+                            <td><t t-esc="account_line.partner_name"/></td>
+                            <td><t t-esc="account_line.no_transaksi"/></td>
+                            <td><t t-esc="account_line.divisi_name"/></td>
+                            <td><t t-esc="account_line.branch_name"/></td>
+                            <td><t t-esc="account_line.analytic_name || ''"/></td>
+                            <td><t t-esc="account_line.lref"/></td>
+                            <td t-att-style="style"><t t-esc="account_line.move_name"/></td>
+                            <td t-att-style="style"><t t-esc="account_line.lname"/></td>
+                            <td class="fits-amt" t-att-style="style">
+                                <t t-raw="account_line.debit"/>
+                            </td>
+                            <td class="fits-amt" t-att-style="style">
+                                <t t-raw="account_line.credit"/>
+                            </td>
+                            <td class="fits-amt" t-att-style="style">
+                                <t t-raw="account_line.balance"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+            <t t-if="count &gt; 0">
+                <div class="fits-mline-footer">
+                    <span>
+                        <t t-esc="offset"/>
+                    </span>
+                    <span>/</span>
+                    <span>
+                        <t t-esc="Math.ceil(count / 80)"/>
+                    </span>
+                    <span>
+                        <ul class="fits-pagination" style="margin:0;">
+                            <t t-foreach="_.range(Math.ceil(count / 80))" t-as="page">
+                                <t t-if="page == offset">
+                                    <li class="active">
+                                        <a t-att-data-page-number="page + 1" t-att-data-count="count" t-att-data-account-id="account_data[0].account_id" class="fits-mline-page">
+                                            <t t-esc="page + 1"/>
+                                        </a>
+                                    </li>
+                                </t>
+                                <t t-if="page != offset">
+                                    <li>
+                                        <a t-att-data-page-number="page + 1" t-att-data-count="count" t-att-data-account-id="account_data[0].account_id" class="fits-mline-page">
+                                            <t t-esc="page + 1"/>
+                                        </a>
+                                    </li>
+                                </t>
+                            </t>
+                        </ul>
+                    </span>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

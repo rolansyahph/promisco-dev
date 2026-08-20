@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Module: web_calendar (1 views) -->
+
+        <record id="web_calendar_assets" model="ir.ui.view">
+            <field name="name">web_calendar assets</field>
+            <field name="type">qweb</field>
+            <field name="inherit_id" ref="web.assets_backend"/>
+            <field name="arch" type="xml">
+                <xpath expr="." position="inside">
+                                <link rel="stylesheet" href="/web_calendar/static/src/less/web_calendar.less"/>
+                                <link rel="stylesheet" href="/web_calendar/static/lib/fullcalendar/css/fullcalendar.css"/>
+                
+                                <script type="text/javascript" src="/web_calendar/static/lib/fullcalendar/js/fullcalendar.js"/>
+                                <script type="text/javascript" src="/web_calendar/static/src/js/widgets.js"/>
+                                <script type="text/javascript" src="/web_calendar/static/src/js/web_calendar.js"/>
+                            </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

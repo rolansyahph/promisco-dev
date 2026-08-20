@@ -1,0 +1,59 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <!--
+    <record model="ir.ui.view" id="fits_get_accounting_report_bs.list">
+      <field name="name">fits_get_accounting_report_bs list</field>
+      <field name="model">fits_get_accounting_report_bs.fits_get_accounting_report_bs</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+    -->
+
+    <!-- actions opening views on models -->
+    <!--
+    <record model="ir.actions.act_window" id="fits_get_accounting_report_bs.action_window">
+      <field name="name">fits_get_accounting_report_bs window</field>
+      <field name="res_model">fits_get_accounting_report_bs.fits_get_accounting_report_bs</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+    -->
+
+    <!-- server action to the one above -->
+    <!--
+    <record model="ir.actions.server" id="fits_get_accounting_report_bs.action_server">
+      <field name="name">fits_get_accounting_report_bs server</field>
+      <field name="model_id" ref="model_fits_get_accounting_report_bs_fits_get_accounting_report_bs"/>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": self._name,
+        }
+      </field>
+    </record>
+    -->
+
+    <!-- Top menu item -->
+    <!--
+    <menuitem name="fits_get_accounting_report_bs" id="fits_get_accounting_report_bs.menu_root"/>
+    -->
+    <!-- menu categories -->
+    <!--
+    <menuitem name="Menu 1" id="fits_get_accounting_report_bs.menu_1" parent="fits_get_accounting_report_bs.menu_root"/>
+    <menuitem name="Menu 2" id="fits_get_accounting_report_bs.menu_2" parent="fits_get_accounting_report_bs.menu_root"/>
+    -->
+    <!-- actions -->
+    <!--
+    <menuitem name="List" id="fits_get_accounting_report_bs.menu_1_list" parent="fits_get_accounting_report_bs.menu_1"
+              action="fits_get_accounting_report_bs.action_window"/>
+    <menuitem name="Server to list" id="fits_get_accounting_report_bs" parent="fits_get_accounting_report_bs.menu_2"
+              action="fits_get_accounting_report_bs.action_server"/>
+    -->
+  </data>
+</odoo>

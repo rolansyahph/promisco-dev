@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <template id="fits_assets_backend" name="fits_get_accounting_report assets" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" href="/fits_get_accounting_report/static/src/css/general_ledger.css"/>
+                <link rel="stylesheet" href="/fits_get_accounting_report/static/src/css/fits_gl.css"/>
+                <script type="text/javascript" src="/fits_get_accounting_report/static/src/js/fits_general_ledger.js"></script>
+            </xpath>
+        </template>
+    </data>
+</openerp>

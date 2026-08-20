@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<odoo>
+    
+    <record id="view_delivery_form_project_desc" model="ir.ui.view">
+            <field name="name">view_delivery_form_project_desc</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+            	<field name="origin" position="after">
+                    <field name="project_description"/>
+				</field>
+				
+            </field>
+     </record>
+    
+    
+
+</odoo>

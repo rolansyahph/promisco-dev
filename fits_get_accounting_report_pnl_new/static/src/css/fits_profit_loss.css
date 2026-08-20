@@ -1,0 +1,124 @@
+.fits-main-container {
+    padding: 20px;
+    position: relative;
+}
+
+.fits-filter-container {
+    margin-bottom: 20px;
+}
+
+.fits-search-view {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.fits-search-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.fits-search-date, .fits-search-target, .fits-search-buttons {
+    margin-bottom: 10px;
+    padding: 0 10px;
+}
+
+.fits-search-date {
+    display: flex;
+    gap: 15px;
+}
+
+.fits-btn-filter {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 22px;
+    margin-right: 10px;
+}
+
+.fits-btn-filter:hover {
+    background-color: #2980b9;
+}
+
+.fits-btn-xlsx {
+    background-color: #1f7e50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.fits-btn-xlsx:hover {
+    background-color: #166b42;
+}
+
+.fits-data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fits-data-table th, .fits-data-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.fits-data-table th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.fits-section td {
+    background-color: #4472C4;
+    color: black;
+    font-weight: bold;
+}
+
+.fits-total td {
+    background-color: #D9E1F2;
+}
+
+.fits-profit-loss td {
+    background-color: #FFD966;
+    font-weight: bold;
+}
+
+.fits-balance td {
+    background-color: #A9D08E;
+    font-weight: bold;
+}
+
+.fits-blur-div {
+    filter: blur(1.5px);
+}
+
+.fits-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+.fits-top {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #3498db;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
